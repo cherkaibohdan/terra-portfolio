@@ -22,3 +22,11 @@ Known gaps, stated on the site:
   - Actual costs (AI subscriptions, server, domain) have no invoices in the records. Left blank, not estimated.
   - Per-person details for cavers C4-C9 were not recorded in the source account. Left as "not recorded".
   - Live counts of accounts, pins and files are in the hosted database under Ian's account and were not read.
+
+Update, 2026-12-10 evening: AI membership cost changed to $200 a month per founder
+(stated by Bohdan; no receipts kept). Model rebuilt and recalculated in Excel for all
+three scenarios; Checks!B15 TRUE in each.
+  Conservative: revenue $890,    cash result -$4,288,  with founder time -$10,788, break-even 180 individuals
+  Base:         revenue $4,572,  cash result -$2,159,  with founder time -$9,284,  break-even 110 individuals (2,745 free accounts, 27%)
+  Bullish:      revenue $20,800, cash result +$11,149, with founder time +$3,649,  break-even 0 individuals
+Memo re-exported from Word: 2 pages.

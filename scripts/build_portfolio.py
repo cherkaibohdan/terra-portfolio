@@ -257,10 +257,10 @@ def contours():
 
 
 def chart_scenarios():
-    vals = [("Conservative", -2368, "10 individuals, 5 grottos"), ("Base", -239, "48 individuals, 15 grottos"), ("Bullish", 13069, "200 individuals, 30 grottos")]
+    vals = [("Conservative", -4288, "10 individuals, 5 grottos"), ("Base", -2159, "48 individuals, 15 grottos"), ("Bullish", 11149, "200 individuals, 30 grottos")]
     w = 380
-    zero = 190 + w * 3000 / 17000
-    out = ['<svg viewBox="0 0 700 176" role="img" aria-label="Bar chart of year-one cash result by scenario: conservative minus 2,368 dollars, base minus 239 dollars, bullish plus 13,069 dollars.">']
+    zero = 190 + w * 5000 / 17000
+    out = ['<svg viewBox="0 0 700 176" role="img" aria-label="Bar chart of year-one cash result by scenario: conservative minus 4,288 dollars, base minus 2,159 dollars, bullish plus 11,149 dollars.">']
     out.append(f'<line x1="{zero:.1f}" y1="8" x2="{zero:.1f}" y2="150" stroke="#93a9a7" stroke-width="1"/>')
     out.append(f'<text x="{zero:.1f}" y="168" font-size="11" fill="#93a9a7" text-anchor="middle">$0</text>')
     for i, (name, v, note) in enumerate(vals):
@@ -278,14 +278,14 @@ def chart_scenarios():
 
 def chart_share():
     w = 700
-    need = 0.137 * w
-    return f"""<svg viewBox="0 0 700 104" role="img" aria-label="Of about 10,000 organized US cavers, break-even needs about 1,370 free accounts, 14 percent, of which 55 pay.">
-<text x="0" y="14" font-size="12.5" fill="#e9f0ed" font-weight="600">1,370 free accounts needed (14%)</text>
+    need = 0.275 * w
+    return f"""<svg viewBox="0 0 700 104" role="img" aria-label="Of about 10,000 organized US cavers, break-even needs about 2,750 free accounts, 27 percent, of which 110 pay.">
+<text x="0" y="14" font-size="12.5" fill="#e9f0ed" font-weight="600">2,750 free accounts needed (27%)</text>
 <text x="{w}" y="14" font-size="12.5" fill="#93a9a7" text-anchor="end">about 10,000 organized US cavers</text>
 <rect x="0" y="26" width="{w}" height="20" rx="4" fill="#193038" stroke="#28414b"><title>About 10,000 organized US cavers (National Speleological Society membership)</title></rect>
-<rect x="0" y="26" width="{need:.0f}" height="20" rx="4" fill="#00a888"><title>1,370 free accounts needed at 4% conversion: 14% of organized cavers</title></rect>
-<rect x="0" y="26" width="4" height="20" fill="#d28e05"><title>55 paying individuals</title></rect>
-<text x="0" y="70" font-size="12" fill="#93a9a7">The thin amber line at the left edge is the 55 who would need to pay.</text>
+<rect x="0" y="26" width="{need:.0f}" height="20" rx="4" fill="#00a888"><title>2,750 free accounts needed at 4% conversion: 27% of organized cavers</title></rect>
+<rect x="0" y="26" width="8" height="20" fill="#d28e05"><title>110 paying individuals</title></rect>
+<text x="0" y="70" font-size="12" fill="#93a9a7">The thin amber line at the left edge is the 110 who would need to pay.</text>
 <text x="0" y="90" font-size="12" fill="#93a9a7">Today: 9 people have tried it and 3 use it.</text>
 </svg>"""
 
@@ -349,7 +349,7 @@ def page():
 </div></div>
 <div class="intro"><div class="wrap">
 <div class="verdict"><div><p class="call">Our call</p><strong>Close.</strong></div>
-<div><p>Terra works, and three cavers still keep their pins in it. We are closing it anyway. The cavers most worth serving oppose publishing cave locations, the whole market is about 10,000 people, and breaking even would take 14% of them.</p>
+<div><p>Terra works, and three cavers still keep their pins in it. We are closing it anyway. The cavers most worth serving oppose publishing cave locations, the whole market is about 10,000 people, and breaking even would take 27% of them.</p>
 <p>This site is the full company package: what we built, what the records show, and what someone would need to pick it up.</p></div></div>
 <p class="key">How to read this site: {REC} a file, commit or log backs the claim. {ASM} our estimate, not a result. {OPN} broken, unverified or missing, and we say so. The main repository is private, so the <a href="evidence.html">evidence index</a> quotes the exact line behind each key claim.</p>
 <figure class="shot"><a href="{APP}"><img src="assets/terra-map.png" width="1400" height="875" alt="The Terra map of North America. Round teal markers count catalog records by region, such as 41,917 in the Southwest and 22,067 in the Appalachians. Amber diamonds mark pins that users added."></a>
@@ -388,7 +388,7 @@ def page():
 <div class="viz"><h4>What breaking even would take</h4><p class="sub">Base case, cash costs only {ASM}</p>{chart_share()}</div>
 <div class="viz"><h4>Year-one cash result by scenario</h4><p class="sub">Revenue less card fees, hosting, AI subscriptions, server and marketing {ASM}</p>{chart_scenarios()}</div>
 </div>
-<div class="note">This is why we are closing. The margins are fine: a membership keeps 90 cents of each dollar. The problem is the count. Covering $361 a month needs 15 paying grottos and 55 paying individuals, drawn from a community of about 10,000, most of whom guard their locations. Paying ourselves $25 an hour raises it to 259 paying individuals.</div>
+<div class="note">This is why we are closing. The margins are fine: a membership keeps 90 cents of each dollar. The problem is the count. Covering $521 a month needs 15 paying grottos and 110 paying individuals, drawn from a community of about 10,000, most of whom guard their locations. Paying ourselves $25 an hour raises it to 314 paying individuals.</div>
 <h3>Unit economics</h3>
 <div class="scroll"><table><thead><tr><th>Measure</th><th class="num">Conservative</th><th class="num">Base</th><th class="num">Bullish</th><th>Status</th></tr></thead><tbody>
 <tr><td>Individual membership, per year</td><td class="num">$29</td><td class="num">$39</td><td class="num">$59</td><td>{ASM} Gaia GPS Premium lists near $40</td></tr>
@@ -397,20 +397,21 @@ def page():
 <tr><td><strong>Cost to acquire an individual</strong></td><td class="num">$0</td><td class="num">$25.00</td><td class="num">$15.00</td><td>{ASM} Actual to date: $0, all word of mouth {REC}</td></tr>
 <tr><td>Cost to acquire a grotto (founder time)</td><td class="num">$100</td><td class="num">$75</td><td class="num">$50</td><td>{ASM} hours at $25</td></tr>
 <tr><td><strong>AI cost per transaction, at run time</strong></td><td class="num">$0.00</td><td class="num">$0.00</td><td class="num">$0.00</td><td>{REC} the app calls no AI model</td></tr>
-<tr><td>AI cost to build one reviewed search area</td><td class="num">$0.15</td><td class="num">$0.15</td><td class="num">$0.15</td><td>List-price subscriptions over 4,781 areas</td></tr>
+<tr><td>AI cost to build one reviewed search area</td><td class="num">$0.25</td><td class="num">$0.25</td><td class="num">$0.25</td><td>Two $200-a-month memberships for three months, over 4,781 areas</td></tr>
 <tr><td>Lifetime value of an individual</td><td class="num">$63</td><td class="num">$116</td><td class="num">$272</td><td>{ASM} churn was never measured</td></tr>
 <tr><td>Paying individuals in year one</td><td class="num">10</td><td class="num">48</td><td class="num">200</td><td>{ASM}</td></tr>
 <tr><td>Paying grottos in year one</td><td class="num">5</td><td class="num">15</td><td class="num">30</td><td>{ASM} of about 250 grottos</td></tr>
 <tr><td>Year-one revenue</td><td class="num">$890</td><td class="num">$4,572</td><td class="num">$20,800</td><td>Formula</td></tr>
-<tr><td>Year-one cash result</td><td class="num">-$2,368</td><td class="num">-$239</td><td class="num">$13,069</td><td>Formula</td></tr>
-<tr><td>Result if founders are paid $25 an hour</td><td class="num">-$8,868</td><td class="num">-$7,364</td><td class="num">$5,569</td><td>Formula</td></tr>
-<tr><td><strong>Break-even, paying individuals</strong> on top of the grottos above</td><td class="num">104</td><td class="num">55</td><td class="num">0</td><td>Formula, cash costs only</td></tr>
+<tr><td>Year-one cash result</td><td class="num">-$4,288</td><td class="num">-$2,159</td><td class="num">$11,149</td><td>Formula</td></tr>
+<tr><td>Result if founders are paid $25 an hour</td><td class="num">-$10,788</td><td class="num">-$9,284</td><td class="num">$3,649</td><td>Formula</td></tr>
+<tr><td><strong>Break-even, paying individuals</strong> on top of the grottos above</td><td class="num">180</td><td class="num">110</td><td class="num">0</td><td>Formula, cash costs only</td></tr>
 </tbody></table></div>
 <h3>Actuals</h3>
 <div class="scroll"><table><thead><tr><th>Actual</th><th class="num">Value</th><th>Record</th></tr></thead><tbody>
 <tr><td>Revenue and paid orders</td><td class="num">$0 and 0</td><td>{REC} {blob("notes/ian/company-readiness-20261028/cost-and-evidence-record.json", "cost-and-evidence-record.json")}</td></tr>
 <tr><td>Marketing spend</td><td class="num">$0</td><td>{REC} Same record. No paid campaign ran.</td></tr>
-<tr><td>What we paid for AI, server and domain</td><td class="num">Not verified</td><td>{OPN} No invoices are in the records. The spreadsheet leaves these cells blank instead of guessing.</td></tr>
+<tr><td>What we paid for AI</td><td class="num">$200 a month each</td><td>{ASM} Stated by the founders. No receipts were kept, so this is our word, not a record.</td></tr>
+<tr><td>What the server and domain cost</td><td class="num">Not known</td><td>{OPN} Not in the records. The spreadsheet leaves these cells blank instead of guessing.</td></tr>
 <tr><td>Claude Code usage measured on Bohdan's Mac, December only</td><td class="num">13.6M tokens</td><td>{REC} <a href="data/ai_usage.csv">data/ai_usage.csv</a>. Earlier months are not on this machine.</td></tr>
 <tr><td>AI model calls made by the app per customer action</td><td class="num">0</td><td>{REC} {blob("apps/public_explore/requirements.txt")} has no model client</td></tr>
 </tbody></table></div>
@@ -490,7 +491,7 @@ def page():
 <div class="cols">
 <div class="card"><h4>What you get</h4><ul><li>All source, tests and history in one repository</li><li>A live map with 262,221 records and 4,781 sourced search areas</li><li>Written run instructions and release notes for every deploy</li><li>This package: memo, model, records</li></ul></div>
 <div class="card"><h4>What you must get from Ian</h4><ul><li>The ChatGPT hosting project that serves the live map</li><li>The server login, with the catalog database and backups</li><li>Introductions to the three cavers who still use it</li></ul></div>
-<div class="card"><h4>First week</h4><ul><li>Merge the team branch to main: ten pull requests are still open</li><li>Rewrite the last three failing browser-code tests</li><li>Move hosting to an account the company owns</li><li>Enter real bills in the model's Actuals sheet</li></ul></div>
+<div class="card"><h4>First week</h4><ul><li>Merge the team branch to main: ten pull requests are still open</li><li>Rewrite the last three failing browser-code tests</li><li>Move hosting to an account the company owns</li><li>Enter the server bill in the model's Actuals sheet</li></ul></div>
 </div>
 </div></section>""")
 
@@ -541,7 +542,7 @@ def page():
 <tr><td>{OPN} <strong>Private grotto sharing was never built</strong></td><td>It was the top request from reviewers</td></tr>
 <tr><td>{OPN} <strong>The scan-to-map pipeline misses its accuracy targets</strong></td><td>All four benchmark cases fail, with 11 known volume failures. Parked in September</td></tr>
 <tr><td>{OPN} <strong>Ten pull requests were never merged to main</strong></td><td>Main still holds the October 5 code. The live site runs from the team branch</td></tr>
-<tr><td>{OPN} <strong>Actual costs were never reconciled</strong></td><td>No invoices are in the records</td></tr>
+<tr><td>{OPN} <strong>Actual costs were never reconciled</strong></td><td>AI memberships are founder-stated at $200 a month each, with no receipts. The server bill is not in the records</td></tr>
 </tbody></table></div>
 </div></section>""")
 

@@ -116,7 +116,7 @@ def main():
 <h3>Claims that come from Ian's written accounts</h3>
 <p>The nine cavers, their referrals, what they asked for, the Austin contributor and the 14.2 ft and 21.6 ft LiDAR returns are documented in Ian's two accounts, which are public here in full: <a href="records/Terra-Traction-Evidence.docx">Terra-Traction-Evidence.docx</a> and <a href="records/Terra-Experiments-Failures-and-Fixes.docx">Terra-Experiments-Failures-and-Fixes.docx</a>.</p>
 <h3>What has no record</h3>
-<p>Two things on the site are marked as open because no record exists. We paid for AI subscriptions and a server, but no invoices were kept with the project, so the model's actual-cost cells are blank. Ian's account names what the three direct cavers did, but not which of the six referred cavers uploaded pins or how each answered on privacy, so those cells say "not recorded".</p>
+<p>Two things on the site are marked as open because no record exists. Each founder paid for a $200-a-month AI membership, but no receipts were kept, so that figure is the founders' statement. The server bill is not in the records, so its cell in the model is blank. Ian's account names what the three direct cavers did, but not which of the six referred cavers uploaded pins or how each answered on privacy, so those cells say "not recorded".</p>
 </div></section></main></body></html>"""
     (P / "evidence.html").write_text(out, encoding="utf-8")
     print("wrote evidence.html with", len(rows), "claims and", len(prs), "pull requests")
