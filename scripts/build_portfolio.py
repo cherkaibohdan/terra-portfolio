@@ -5,6 +5,7 @@ Run:  python3 scripts/build_final_memo.py && python3 scripts/build_portfolio.py
 Tables come from portfolio/data/*.csv and the memo text comes from the memo
 .docx, so the page and the records cannot drift apart.
 """
+import re
 import csv
 import html
 import math
@@ -85,14 +86,43 @@ h3{font-weight:700;font-size:1.22rem;margin:3rem 0 .6rem;letter-spacing:-.008em}
 h4{font-weight:700;font-size:.98rem;margin:0 0 .45rem}
 .ask{color:var(--mute);font-size:.95rem;margin:0 0 2.2rem;max-width:44rem}
 .lede{font-family:"Newsreader",Georgia,serif;font-size:1.42rem;line-height:1.45;max-width:35rem;color:#d6e2de}
-.hero{position:relative;overflow:hidden;cursor:crosshair;min-height:min(92vh,920px);display:flex;align-items:flex-end;padding:7rem 0 4.2rem;background:#060d11;border-bottom:1px solid var(--line)}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,13,17,.82) 0%,rgba(6,13,17,.35) 36%,rgba(6,13,17,0) 56%),linear-gradient(0deg,rgba(6,13,17,.9) 0%,rgba(6,13,17,0) 30%)}
-.hero .wrap{position:relative;flex:1 1 auto;min-width:0;box-sizing:border-box}
-.hero h1{font-size:clamp(2.7rem,6.2vw,5.6rem);line-height:.98;max-width:9.5em;margin-bottom:1.6rem;text-shadow:0 2px 40px rgba(6,13,17,.9)}
-.hero .lede{max-width:30em;text-shadow:0 1px 20px rgba(6,13,17,.9)}
+.hero{position:relative;overflow:hidden;min-height:min(92vh,920px);display:flex;align-items:flex-end;padding:7rem 0 4.2rem;background:#05090c;border-bottom:1px solid var(--line)}
+.wall{position:absolute;left:0;right:0;top:50%;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;background:#05090c;transform:translateY(-50%);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(-53%)}to{transform:translateY(-47%)}}
+.sweep{position:absolute;top:0;bottom:0;left:0;width:22vw;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.05) 70%,rgba(255,255,255,.22) 99%,#fff 100%);mix-blend-mode:screen;animation:sweep 7s linear infinite}
+@keyframes sweep{from{transform:translateX(-22vw)}to{transform:translateX(100vw)}}
+.site::before{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:glint 7s linear infinite;animation-delay:calc(var(--c) * 0.96s + 0.55s)}
+@keyframes glint{0%{opacity:0}2%{opacity:.5}12%{opacity:0}100%{opacity:0}}
+.site{display:grid;grid-template-columns:1fr 1fr;gap:2px;position:relative;filter:brightness(.2) contrast(1.2);transition:filter 1.1s ease}
+.site[data-i]{cursor:pointer;filter:brightness(.5) contrast(1.12)}
+.site img{display:block;width:100%;height:auto;aspect-ratio:1}
+.site[data-i]:hover{filter:brightness(.75) contrast(1.08)}
+.site.on,.site.on:hover,.site.peek{filter:brightness(1.02) contrast(1.05)}
+.site.on{outline:1px solid rgba(255,255,255,.75);outline-offset:-1px;z-index:1}
+.site.on::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#fff;box-shadow:0 0 18px 4px rgba(255,255,255,.55);animation:scan 1.6s ease-in-out infinite}
+@keyframes scan{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
+.site:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.hero .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,9,12,.95) 0%,rgba(5,9,12,.86) 40%,rgba(5,9,12,.1) 52%,rgba(5,9,12,0) 82%,rgba(5,9,12,.75) 100%),linear-gradient(0deg,rgba(5,9,12,.85) 0%,rgba(5,9,12,0) 26%)}
+.hero .wrap{position:relative;flex:1 1 auto;min-width:0;box-sizing:border-box;pointer-events:none}
+.hero .wrap a{pointer-events:auto}
+.hero h1{font-size:clamp(2.5rem,4.45vw,4.2rem);line-height:1;max-width:8.6em;margin-bottom:1.6rem;text-shadow:0 2px 40px rgba(5,9,12,.9)}
+.hero .lede{max-width:22em;text-shadow:0 1px 20px rgba(5,9,12,.9)}
 .hero .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
-.hero .lightnote{font-size:.78rem;color:var(--mute);margin:2.2rem 0 0;opacity:.8}
+.hero .lightnote{font-size:.78rem;color:var(--mute);margin:2.2rem 0 0;max-width:34em}
+.readout{position:absolute;right:0;top:50%;transform:translateY(-50%);width:calc(16.666% - 1.4rem);min-width:190px;margin:0 .7rem;border-radius:10px;overflow:hidden;background:#0a1114;border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 70px rgba(0,0,0,.7);transition:opacity .25s}
+.readout.swap{opacity:.25}
+.readout .px.draw{animation:plot .9s ease-out both}
+@keyframes plot{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.readout .px{aspect-ratio:309/273;background-size:200% 100%;background-repeat:no-repeat;filter:invert(.93) hue-rotate(180deg) saturate(1.25)}
+.readout .px.we{background-position:left top}.readout .px.sn{background-position:right top}
+.readout figcaption{border-top:1px solid rgba(255,255,255,.14);padding:.7rem .9rem .8rem;font-size:.8rem;color:#b8c6c8;line-height:1.45}
+.readout figcaption b{display:block;font-weight:800;font-stretch:118%;font-size:1.7rem;color:#fff;letter-spacing:-.01em}
+.readout figcaption span{color:var(--mute)}
+.readout .rn{display:block;font-size:.74rem;color:var(--mute);margin-bottom:.2rem}
+.finds{display:grid;gap:.9rem;margin:1.4rem 0 0}
+.finds figure{margin:0;background:#fff;border-radius:8px;overflow:hidden}
+.finds img{display:block;width:100%;height:auto}
+.finds figcaption{background:var(--panel);color:var(--ink,#e9f0ed);border-top:0;font-size:.84rem;padding:.6rem .9rem}
 .intro{padding:4rem 0 4.5rem;border-bottom:1px solid var(--line)}
 .intro .verdict{margin-top:0}
 .intro .shot{margin-top:3rem}
@@ -178,7 +208,7 @@ details>.src{padding:.6rem 1.2rem 0}
 footer{padding:2.6rem 0 4rem;font-size:.84rem;color:var(--mute)}
 footer p{max-width:46rem}
 @media (max-width:900px){.verdict{grid-template-columns:1fr;gap:1.6rem}.tl{grid-template-columns:1fr 1fr;row-gap:1.4rem}.tl::before{display:none}
-section{padding:3.6rem 0}header.bar .btn{display:none}.hero{min-height:86vh;padding-bottom:3rem}.hero .shade{background:linear-gradient(0deg,rgba(6,13,17,.96) 0%,rgba(6,13,17,.55) 55%,rgba(6,13,17,.15) 100%)}}
+section{padding:3.6rem 0}header.bar .btn{display:none}.hero{min-height:86vh;padding-bottom:3rem}.wall{grid-template-columns:repeat(3,1fr)}.sweep{width:40vw}.readout{display:none}.hero .shade{background:linear-gradient(0deg,rgba(5,9,12,.97) 0%,rgba(5,9,12,.72) 55%,rgba(5,9,12,.25) 100%)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{header.bar{display:none}}
 """
@@ -190,62 +220,50 @@ ASM = '<span class="chip asm">Assumption</span>'
 OPN = '<span class="chip open">Open</span>'
 
 
-def hero_script():
-    """Canvas animation: a dot map of North America with lights that bloom at random."""
-    land = (P / "data" / "hero_land.json").read_text()
-    return "<script>(function(){var L=" + land + ";" + HERO_JS + "})();</script>"
+FINDS = [(21.6, 3), (14.2, 9), (5.0, 2), (5.1, 2), (13.9, 9), (5.9, 4), (6.6, 3), (5.5, 2), (7.4, 3), (5.3, 6), (5.7, 2), (6.4, 18), (4.3, 33), (4.3, 26)]
+
+
+def hero_wall():
+    """Mosaic of LiDAR hillshade tiles. Sites 1-14 have a cross-section readout."""
+    rest = list(range(14, 41))
+    order, q = [], 0
+    for r in range(7):
+        row = []
+        for c in range(6):
+            if c in (3, 4):
+                row.append(2 * r + (c - 3))
+            else:
+                row.append(rest[q % len(rest)])
+                q += 1
+        order.append(row)
+    out = []
+    for row in order:
+        for c, n in enumerate(row):
+            k = f"{n + 1:02d}"
+            data = f' data-i="{n}" tabindex="0" role="button" aria-label="Show flagged site {n + 1}"' if n < 14 else ""
+            out.append(f'<div class="site" style="--c:{c}"{data}><img src="assets/hero/s{k}-a.jpg" alt="" width="220" height="220"><img src="assets/hero/s{k}-b.jpg" alt="" width="220" height="220"></div>')
+    return "".join(out)
 
 
 HERO_JS = r"""
-var cv=document.getElementById('lights');if(!cv||!cv.getContext)return;
-var ctx=cv.getContext('2d'),dots=[],land={},i,j,c;
-for(i=0;i<L.runs.length;i++){var r=L.runs[i];for(j=0;j<r.length;j+=2)for(c=r[j];c<r[j]+r[j+1];c++){dots.push([c,i]);land[c+i*L.cols]=1;}}
-var W,H,s,ox,oy,rad=1,base=document.createElement('canvas'),dpr=1;
-var COL=[[236,244,255],[236,244,255],[176,212,255],[176,212,255],[122,176,255]];
-function sprite(rgb){var k=document.createElement('canvas');k.width=k.height=128;var g=k.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);
-gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.07,'rgba('+rgb+',.95)');gr.addColorStop(.25,'rgba('+rgb+',.32)');gr.addColorStop(.6,'rgba('+rgb+',.07)');gr.addColorStop(1,'rgba('+rgb+',0)');
-g.fillStyle=gr;g.fillRect(0,0,128,128);return k;}
-var SP=COL.map(function(c){return sprite(c.join(','));});
-function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
-s=W<800?H/L.rows*.8:Math.max(H/L.rows*1.04,W*.8/L.cols);
-ox=W<800?(W-L.cols*s)*.7:(W-L.cols*s)+s*4;oy=W<800?-s*8:(H-L.rows*s)*.5;
-base.width=cv.width;base.height=cv.height;var b=base.getContext('2d');b.setTransform(dpr,0,0,dpr,0,0);b.fillStyle='rgba(150,170,192,.55)';
-rad=Math.max(.55,s*.2);for(var n=0;n<dots.length;n++){var x=ox+(dots[n][0]+.5)*s,y=oy+(dots[n][1]+.5)*s;if(x<-4||y<-4||x>W+4||y>H+4)continue;b.beginPath();b.arc(x,y,rad,0,6.2832);b.fill();}}
-var lights=[],pulses=[];
-function spawn(now,age){var d;if(lights.length&&Math.random()<.12){var p=lights[(Math.random()*lights.length)|0],t=0;
-do{d=dots[(Math.random()*dots.length)|0];t++;}while(t<40&&(Math.abs(d[0]-p.c)>7||Math.abs(d[1]-p.r)>7));}
-else d=dots[(Math.random()*dots.length)|0];
-var x=ox+(d[0]+.5)*s,y=oy+(d[1]+.5)*s;if(x<0||y<0||x>W||y>H)return;
-var k=(Math.random()*COL.length)|0;lights.push({c:d[0],r:d[1],k:k,t0:now-(age||0),life:4200+Math.random()*4800,z:.55+Math.random()*Math.random()*1.9});}
-function draw(now){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(base,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
-ctx.globalCompositeOperation='lighter';
-for(var m=pulses.length-1;m>=0;m--){var pu=pulses[m],pr=(now-pu.t0)/1000*30,pa=1-pr/46;if(pa<=0){pulses.splice(m,1);continue;}
-ctx.fillStyle='rgb(206,228,255)';var c0=Math.max(0,Math.floor(pu.c-pr-2)),c1=Math.min(L.cols-1,Math.ceil(pu.c+pr+2)),r0=Math.max(0,Math.floor(pu.r-pr-2)),r1=Math.min(L.rows-1,Math.ceil(pu.r+pr+2)),cc,rr;
-for(rr=r0;rr<=r1;rr++)for(cc=c0;cc<=c1;cc++){if(!land[cc+rr*L.cols])continue;var di=Math.abs(Math.sqrt((cc-pu.c)*(cc-pu.c)+(rr-pu.r)*(rr-pu.r))-pr);if(di>2.2)continue;
-ctx.globalAlpha=pa*pa*(1-di/2.2)*.95;ctx.beginPath();ctx.arc(ox+(cc+.5)*s,oy+(rr+.5)*s,rad*1.35,0,6.2832);ctx.fill();}}
-for(var n=lights.length-1;n>=0;n--){var l=lights[n],a=(now-l.t0)/l.life;if(a<0)continue;if(a>=1){lights.splice(n,1);continue;}
-var x=ox+(l.c+.5)*s,y=oy+(l.r+.5)*s,up=Math.min(1,(now-l.t0)/600),e=up*up*(3-2*up)*Math.pow(1-a,1.5);
-var R=s*(5+9*l.z)*(.55+.45*up);ctx.globalAlpha=e*.8;ctx.drawImage(SP[l.k],x-R,y-R,2*R,2*R);
-var q=Math.round(3+4*l.z),dx,dy;ctx.fillStyle='rgb('+COL[l.k].join(',')+')';
-for(dy=-q;dy<=q;dy++)for(dx=-q;dx<=q;dx++){var dd=dx*dx+dy*dy;if(dd>q*q||!land[l.c+dx+(l.r+dy)*L.cols]||l.c+dx<0||l.c+dx>=L.cols)continue;
-ctx.globalAlpha=e*Math.pow(1-Math.sqrt(dd)/(q+.5),1.5)*.9;ctx.beginPath();ctx.arc(x+dx*s,y+dy*s,rad*1.25,0,6.2832);ctx.fill();}
-var ra=(now-l.t0)/1800;if(ra<1){ctx.globalAlpha=(1-ra)*(1-ra)*.45;ctx.strokeStyle='rgb('+COL[l.k].join(',')+')';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,s*(1+ra*(6+9*l.z)),0,6.2832);ctx.stroke();}}
-ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
-var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,on=true,last=0,acc=0;
-function frame(now){if(!on)return;var dt=Math.min(now-last,100);last=now;acc+=dt;var gap=W<800?800:520;while(acc>gap){acc-=gap;spawn(now);}draw(now);requestAnimationFrame(frame);}
-function start(){size();lights=[];var now=performance.now();for(var n=0;n<(still?40:10);n++)spawn(now,600+Math.random()*2500);
-if(still){draw(now);return;}last=now;requestAnimationFrame(frame);}
-cv.parentNode.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('a'))return;var b=cv.getBoundingClientRect(),c=Math.floor((ev.clientX-b.left-ox)/s),r=Math.floor((ev.clientY-b.top-oy)/s),now=performance.now(),n;
-lights.push({c:c,r:r,k:0,t0:now,life:5200,z:2.3});
-for(n=0;n<9;n++){var t=0,d;do{d=[c+Math.round((Math.random()-.5)*44),r+Math.round((Math.random()-.5)*44)];t++;}while(t<30&&!land[d[0]+d[1]*L.cols]);
-if(land[d[0]+d[1]*L.cols]&&d[0]>=0&&d[0]<L.cols)lights.push({c:d[0],r:d[1],k:(Math.random()*COL.length)|0,t0:now+250+Math.random()*900,life:3000+Math.random()*2600,z:.5+Math.random()*1.2});}
-if(still){draw(now+700);return;}pulses.push({c:c,r:r,t0:now});});
-var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();if(still)draw(performance.now());},150);});
-if(!still&&'IntersectionObserver' in window)new IntersectionObserver(function(en){var v=en[0].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(frame);}else if(!v)on=false;}).observe(cv);
-document.addEventListener('visibilitychange',function(){if(still)return;if(document.hidden)on=false;else if(!on){on=true;last=performance.now();requestAnimationFrame(frame);}});
-start();
+var F=%s,wall=document.getElementById('wall');if(!wall)return;
+var sites=[].slice.call(wall.querySelectorAll('.site[data-i]')),rx=document.getElementById('rx'),rx2=document.getElementById('rx2'),rd=document.getElementById('rd'),rp=document.getElementById('rp'),rn=document.getElementById('rn'),box=document.getElementById('readout');
+var cur=-1,timer,still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(i){if(i===cur)return;sites.forEach(function(el){el.classList.toggle('on',+el.dataset.i===i);});cur=i;
+var k=('0'+(i+1)).slice(-2);box.classList.add('swap');setTimeout(function(){rx.style.backgroundImage=rx2.style.backgroundImage='url(assets/hero/s'+k+'-x.jpg)';count(F[i][0]);rp.textContent=F[i][1]+(F[i][1]===1?' laser pulse':' laser pulses')+' reached it.';rn.textContent='Site '+(i+1)+' of 14';box.classList.remove('swap');[rx,rx2].forEach(function(el){el.classList.remove('draw');void el.offsetWidth;el.classList.add('draw');});},still?0:260);}
+function count(v){if(still){rd.textContent=v.toFixed(1)+' ft';return;}var t0=performance.now();(function step(now){var a=Math.min(1,(now-t0)/700);rd.textContent=(v*(1-Math.pow(1-a,3))).toFixed(1)+' ft';if(a<1)requestAnimationFrame(step);})(t0);}
+function next(){var i;do{i=(Math.random()*14)|0;}while(i===cur);show(i);}
+function run(){clearInterval(timer);if(!still)timer=setInterval(next,3000);}
+wall.addEventListener('click',function(ev){var el=ev.target.closest('.site');if(!el)return;if(el.dataset.i){show(+el.dataset.i);run();}else{el.classList.add('peek');setTimeout(function(){el.classList.remove('peek');},1800);}});
+wall.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.dataset&&ev.target.dataset.i){ev.preventDefault();show(+ev.target.dataset.i);run();}});
+for(var n=0;n<14;n++){new Image().src='assets/hero/s'+('0'+(n+1)).slice(-2)+'-x.jpg';}
+show(0);run();
 """
 
+
+def hero_script():
+    import json
+    return "<script>(function(){" + HERO_JS % json.dumps(FINDS) + "})();</script>"
 
 
 def contours():
@@ -350,12 +368,15 @@ def page():
 
     S = []
     S.append(f"""
-<div class="hero" id="top"><canvas id="lights" aria-hidden="true"></canvas><div class="shade"></div><div class="wrap">
+<div class="hero" id="top"><div class="wall" id="wall">{hero_wall()}</div><div class="sweep" aria-hidden="true"></div><div class="shade"></div><div class="wrap">
 <h1>A map for people who go underground.</h1>
 <p class="lede">Terra puts LiDAR terrain, karst geology, 262,221 public cave and mine records, and a caver's own private pins on one map.</p>
 <div class="actions"><a class="btn" href="{APP}">Open the live map</a><a class="btn quiet" href="#memo">Read the memo</a><a class="btn quiet" href="files/Terra-Financial-Model.xlsx">Get the model</a></div>
-<p class="lightnote">Click the map to light it up. The lights are random, not cave locations.</p>
-</div></div>
+<p class="lightnote">Behind this text: real LiDAR terrain from a private ranch survey. Each red cross is a spot our scanner flagged. Click a tile to see its cross-section. Coordinates are removed.</p>
+</div>
+<figure class="readout" id="readout" role="img" aria-label="Cross-sections of LiDAR points through the lit site. Ground returns form the surface line and a few returns sit well below it."><div class="px we" id="rx"></div><div class="px sn" id="rx2"></div>
+<figcaption><span class="rn" id="rn">Site 1 of 14</span><b id="rd">21.6 ft</b>below the surrounding ground. <span id="rp">3 laser pulses reached it.</span></figcaption></figure>
+</div>
 <div class="intro"><div class="wrap">
 <div class="verdict"><div><p class="call">Our call</p><strong>Close.</strong></div>
 <div><p>Terra works, and three cavers still keep their pins in it. We are closing it anyway. The cavers most worth serving oppose publishing cave locations, the whole market is about 10,000 people, and breaking even would take 27% of them.</p>
@@ -432,7 +453,8 @@ def page():
 <section id="traction"><div class="wrap">
 <h2>Traction records</h2>
 <p class="ask">The brief: customer and order logs, campaign data, and conversion at each stage. Show the leads, do not count them.</p>
-<p>We have nine. Each one is a row below, with names removed. The source is Ian's written account of his calls and texts with them: <a href="records/Terra-Traction-Evidence.docx">records/Terra-Traction-Evidence.docx</a>. The original messages are on his phone.</p>
+<p>We have nine. Each one is a row below, with names removed. The source is Ian's written account of his calls and texts with them. The original messages are on his phone.</p>
+<p style="margin:1.2rem 0 1.6rem;max-width:none;display:flex;flex-wrap:wrap;gap:.7rem"><a class="btn" href="traction.html">Read the traction narrative</a><a class="btn quiet" href="records/Terra-Traction-Evidence.docx">Download it (Word)</a></p>
 <div class="viz"><h4>Conversion at each stage</h4><p class="sub">People, mid to late November 2026 {REC}</p>{funnel}</div>
 <p class="src">Record: <a href="data/funnel.csv">data/funnel.csv</a></p>
 <h3>The nine cavers</h3>
@@ -511,13 +533,21 @@ def page():
 <p class="ask">The brief: the frontier experiment and what it showed, what broke and how we fixed it, and the assumption reality challenged most.</p>
 <h3>The assumption reality challenged most</h3>
 <p class="pull">We assumed cavers wanted a public database of caves. Most of the cavers we asked want the opposite: a private place for their own locations.</p>
-<p>Protecting cave locations is a strong norm in caving, and the people most worth having as customers hold it most firmly. We changed the product in response: pins are private by default and sharing is the customer's choice. But the conflict runs deeper than a setting. A public database needs contributions, and the experts who could contribute are the ones who object to it. That conflict is the main reason we are closing. Ian's account: <a href="records/Terra-Experiments-Failures-and-Fixes.docx">records/Terra-Experiments-Failures-and-Fixes.docx</a>.</p>
+<p>Protecting cave locations is a strong norm in caving, and the people most worth having as customers hold it most firmly. We changed the product in response: pins are private by default and sharing is the customer's choice. But the conflict runs deeper than a setting. A public database needs contributions, and the experts who could contribute are the ones who object to it. That conflict is the main reason we are closing.</p>
+<p style="margin:1.2rem 0 1.6rem;max-width:none;display:flex;flex-wrap:wrap;gap:.7rem"><a class="btn" href="experiments.html">Read the experiments narrative</a><a class="btn quiet" href="records/Terra-Experiments-Failures-and-Fixes.docx">Download it (Word)</a></p>
 <h3>Frontier experiment: can AI find cave leads in LiDAR?</h3>
 <p>An experienced caver we work with scans terrain maps by hand for depressions and pins the promising ones. We tested whether a model could rank them for him.</p>
 <div class="stack">
 <div class="viz"><h4>A trained model beats hand-written rules</h4><p class="sub">Ranking mapped sinkholes in regions the model never saw {REC}</p>
 <div class="legend"><span><i style="background:#9c9c9c"></i>Hand-written score</span><span><i style="background:#00a888"></i>Trained model</span></div>{chart_model()}</div>
-<div class="viz"><h4>Raw LiDAR returns show holes the terrain image hides</h4><p class="sub">A schematic drawn from the two depths in our review sheets, not a plot of the original points. The sheets hold real coordinates and stay private.</p>{chart_profile()}</div>
+<div class="viz"><h4>Raw LiDAR returns show holes the terrain image hides</h4><p class="sub">A schematic drawn from the two depths in our review sheets, not a plot of the original points. Four of the real sheets are below.</p>{chart_profile()}</div>
+<div class="finds">
+<figure><img src="assets/lidar-find-1.jpg" width="1200" height="275" loading="lazy" alt="Review sheet: two terrain images with a red cross on a small pit, and two cross-sections where red points drop to about 22 feet below the ground line."><figcaption>21.6 ft below the surrounding ground, 3 laser pulses. The terrain image shows a faint dimple; the raw returns show the depth.</figcaption></figure>
+<figure><img src="assets/lidar-find-2.jpg" width="1200" height="275" loading="lazy" alt="Review sheet: red points about 14 feet below a nearly flat ground line."><figcaption>14.2 ft below, 9 pulses.</figcaption></figure>
+<figure><img src="assets/lidar-find-3.jpg" width="1200" height="275" loading="lazy" alt="Review sheet: red points about 14 feet below flat ground near a cliff edge."><figcaption>13.9 ft below, 9 pulses. The reviewer noted this one is visible on satellite imagery.</figcaption></figure>
+<figure><img src="assets/lidar-find-4.jpg" width="1200" height="275" loading="lazy" alt="Review sheet: red points about 9 feet below ground beside a ledge."><figcaption>6.6 ft below, 3 pulses. The reviewer's note: a great find.</figcaption></figure>
+</div>
+<p class="src">From the reviewer's sheets for a private ranch survey. In the plots, brown points are ground returns and red points are returns classified as below ground. The left title on each sheet held coordinates and is blanked.</p>
 </div>
 <details><summary>All five tests, with baselines and limits</summary>
 <div class="scroll"><table><thead><tr><th>Test</th><th>Baseline</th><th>Result</th><th>What it does not show</th></tr></thead><tbody>
@@ -635,7 +665,23 @@ def memo():
 <p class="back"><a href="index.html">Back to the Terra package</a></p><h1>{e(paras[0])}</h1>{body}</body></html>"""
 
 
+def narrative(docx):
+    """Ian's written account as a readable page, text unchanged."""
+    import zipfile
+    xml = zipfile.ZipFile(P / "records" / docx).read("word/document.xml").decode()
+    paras = []
+    for para in re.findall(r"<w:p[ >].*?</w:p>", xml, flags=re.S):
+        t = "".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", para)).replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+        if t.strip():
+            paras.append(t)
+    body = "".join(f"<p>{e(t)}</p>" for t in paras[1:])
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{e(paras[0])}</title>{FONTS}<style>{MEMO_CSS}</style></head><body>
+<p class="back"><a href="index.html">Back to the Terra package</a> &nbsp; <a href="records/{docx}">Download the original (Word)</a></p><h1>{e(paras[0])}</h1><p class="back">Written by Ian. Text unchanged.</p>{body}</body></html>"""
+
+
 if __name__ == "__main__":
+    (P / "traction.html").write_text(narrative("Terra-Traction-Evidence.docx"), encoding="utf-8")
+    (P / "experiments.html").write_text(narrative("Terra-Experiments-Failures-and-Fixes.docx"), encoding="utf-8")
     (P / "index.html").write_text(page(), encoding="utf-8")
     (P / "memo.html").write_text(memo(), encoding="utf-8")
     print("wrote", P / "index.html", "and memo.html")
