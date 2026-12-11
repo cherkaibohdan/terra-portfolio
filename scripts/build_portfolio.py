@@ -297,7 +297,7 @@ def page():
 <div class="verdict"><div><p class="call">Our call</p><strong>Close.</strong></div>
 <div><p>Terra works, and three cavers still keep their pins in it. We are closing it anyway. The cavers most worth serving oppose publishing cave locations, the whole market is about 10,000 people, and breaking even would take 14% of them.</p>
 <p>This site is the full company package: what we built, what the records show, and what someone would need to pick it up.</p></div></div>
-<p class="key">How to read this site: {REC} a file, commit or log backs the claim. {ASM} our estimate, not a result. {OPN} broken, unverified or missing, and we say so.</p>
+<p class="key">How to read this site: {REC} a file, commit or log backs the claim. {ASM} our estimate, not a result. {OPN} broken, unverified or missing, and we say so. The main repository is private, so the <a href="evidence.html">evidence index</a> quotes the exact line behind each key claim.</p>
 <div class="tl" aria-label="Timeline of the company">
 <div><b>Sep 18</b>Start: software that turns cave scans into survey maps</div>
 <div class="turn"><b>Sep 29</b>The model shows a $900 mapping job loses $116.70. We stop selling jobs</div>
@@ -517,6 +517,7 @@ def page():
 <li><a href="files/Terra-Financial-Model.xlsx">Financial model</a> and <a href="files/Terra-Investor-Memo.docx">investor memo</a></li>
 <li>Records: <a href="data/reviewers.csv">reviewers</a>, <a href="data/funnel.csv">funnel</a>, <a href="data/orders.csv">orders</a>, <a href="data/campaigns.csv">campaigns</a>, <a href="data/feedback.csv">feedback</a>, <a href="data/ai_usage.csv">AI usage</a>, <a href="data/live_vs_repo.csv">live versus repository</a></li></ul></div>
 <div class="card"><h4>Inspect it</h4><ul>
+<li><a href="evidence.html">Evidence index</a>: the quoted line behind each key claim, readable without repository access</li>
 <li><a href="{REPO}">GitHub repository</a>. It is private because it holds cave locations, so source links on this page need an invitation from Bohdan</li>
 <li><a href="{REPO}/commits/{BR}">Version history</a>: 281 commits from September 18 to December 3, 2026</li>
 <li><a href="{REPO}/pulls?q=is%3Apr">All 17 pull requests</a>: 6 merged, 11 open</li>
