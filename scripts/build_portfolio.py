@@ -386,7 +386,7 @@ def page():
 <div class="verdict"><div><p class="call">Our call</p><strong>Close.</strong></div>
 <div><p>Terra works, and three cavers still keep their pins in it. We are closing it anyway. The cavers most worth serving oppose publishing cave locations, the whole market is about 10,000 people, and breaking even would take 27% of them.</p>
 <p>This site is the full company package: what we built, what the records show, and what someone would need to pick it up.</p></div></div>
-<p class="key">How to read this site: {REC} a file, commit or log backs the claim. {ASM} our estimate, not a result. {OPN} broken, unverified or missing, and we say so. The main repository is private, so the <a href="evidence.html">evidence index</a> quotes the exact line behind each key claim.</p>
+<p class="key">How to read this site: {REC} a file, commit or log backs the claim. {ASM} our estimate, not a result. {OPN} broken, unverified or missing, and we say so. The <a href="evidence.html">evidence index</a> quotes the exact line behind each key claim.</p>
 <figure class="shot"><a href="{APP}"><img src="assets/terra-map.png" width="1400" height="875" alt="The Terra map of North America. Round teal markers count catalog records by region, such as 41,917 in the Southwest and 22,067 in the Appalachians. Amber diamonds mark pins that users added."></a>
 <figcaption>The live app on December 10, 2026. Teal circles count public records. Amber diamonds are pins users chose to share.</figcaption></figure>
 {hero_script()}
@@ -520,7 +520,7 @@ def page():
 <tr><td><strong>Public map and private files</strong></td><td>ChatGPT hosting, <a href="{APP}">live</a></td><td>Accounts, pins, uploaded files, recovery codes</td><td>Ian's account</td></tr>
 <tr><td><strong>Full app, crawler and catalog</strong></td><td>A rented server</td><td>Catalog database, 193 MB source cache, backups</td><td>Ian</td></tr>
 <tr><td><strong>Field app and LiDAR lead review</strong></td><td>The caver's own computer</td><td>Private leads, reviews, photos</td><td>Each user</td></tr>
-<tr><td><strong>Code, tests, decisions, this package</strong></td><td>GitHub, private repository</td><td>All source and history</td><td>Bohdan (owner), Ian (collaborator)</td></tr>
+<tr><td><strong>Code, tests, decisions, this package</strong></td><td>GitHub, public repository</td><td>All source and history</td><td>Bohdan (owner), Ian (collaborator)</td></tr>
 </tbody></table></div>
 <div class="note teal">The live site matches the repository. On December 10 we downloaded {len(match)} files from the live map and compared them with the <code>team/class-map-dec2</code> branch: {n_match} of {len(match)} are identical once Windows line endings are normalized. Record: <a href="data/live_vs_repo.csv">data/live_vs_repo.csv</a>.</div>
 <h3>Taking it over on Monday</h3>
@@ -601,10 +601,9 @@ def page():
 <li><a href="files/Terra-Financial-Model.xlsx">Financial model</a> and <a href="files/Terra-Investor-Memo.docx">investor memo</a></li>
 <li>Records: <a href="data/reviewers.csv">reviewers</a>, <a href="data/funnel.csv">funnel</a>, <a href="data/orders.csv">orders</a>, <a href="data/campaigns.csv">campaigns</a>, <a href="data/feedback.csv">feedback</a>, <a href="data/ai_usage.csv">AI usage</a>, <a href="data/live_vs_repo.csv">live versus repository</a></li></ul></div>
 <div class="card"><h4>Inspect it</h4><ul>
-<li><a href="evidence.html">Evidence index</a>: the quoted line behind each key claim, readable without repository access</li>
-<li><a href="https://github.com/cherkaibohdan/terra-portfolio/tree/main/source">Source code and tests</a> (public): the apps, the pipeline, the test suites and the build scripts</li>
-<li><a href="{REPO}">Full GitHub repository</a>. It stays private because its history holds cave survey data and private locations, so links into it need an invitation from Bohdan</li>
-<li><a href="{REPO}/commits/{BR}">Version history</a>: 281 commits from September 18 to December 3, 2026. Readable without access: the <a href="records/commit-log.csv">full commit log</a>, with place names withheld</li>
+<li><a href="evidence.html">Evidence index</a>: the quoted line behind each key claim, with the file it comes from</li>
+<li><a href="{REPO}">Full GitHub repository</a>, public since December 10: source, tests, docs, decisions and the complete version history</li>
+<li><a href="{REPO}/commits/{BR}">Version history</a>: 281 commits from September 18 to December 3, 2026. Also as a file: the <a href="records/commit-log.csv">commit log</a></li>
 <li><a href="{REPO}/pulls?q=is%3Apr">All 17 pull requests</a>, all merged to main on December 10</li>
 <li><a href="{REPO}/actions">Automated test runs</a> and the <a href="records/test-run-2026-12-10.txt">December 10 test run</a> and <a href="records/verification-2026-12-10.txt">verification notes</a></li>
 <li><a href="https://github.com/cherkaibohdan/terra-portfolio">This site's source, records and build scripts</a> (public)</li></ul></div>

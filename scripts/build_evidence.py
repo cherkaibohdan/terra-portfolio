@@ -96,7 +96,7 @@ def main():
 
     e = html.escape
     body = "".join(
-        f'<tr><td><strong>{e(c)}</strong></td><td>&ldquo;{e(q)}&rdquo;</td><td><code>{e(p)}</code><br>line {n}</td></tr>'
+        f'<tr><td><strong>{e(c)}</strong></td><td>&ldquo;{e(q)}&rdquo;</td><td><a href="https://github.com/cherkaibohdan/cave-mapping/blob/main/{e(p)}#L{n}"><code>{e(p)}</code></a><br>line {n}</td></tr>'
         for c, p, n, q in rows)
     pr_rows = "".join(
         f'<tr><td class="num">{r["number"]}</td><td>{e(r["title"])}</td><td>{e(r["state"].title())}</td><td>{r["createdAt"][:10]}</td><td class="num">+{r["additions"]:,}</td><td class="num">{r["changedFiles"]}</td></tr>'
@@ -107,8 +107,8 @@ def main():
 <header class="bar"><div class="in"><a class="brand" href="index.html"><i></i>Terra</a><nav aria-label="Sections"><a href="index.html">Back to the package</a></nav></div></header>
 <main><section><div class="wrap">
 <h2>Evidence index</h2>
-<p class="ask">The main repository is private because it holds cave locations. The code and tests are public at <a href="https://github.com/cherkaibohdan/terra-portfolio/tree/main/source">terra-portfolio/source</a>. This page lets you check the site's key claims without access: each row quotes the exact sentence in the repository file that backs the claim. Quotes are copied by script, not retyped.</p>
-<div class="scroll"><table class="wide"><thead><tr><th>Claim on the site</th><th>The sentence in the record</th><th>File in the private repository</th></tr></thead><tbody>{body}</tbody></table></div>
+<p class="ask">This page lets you check the site's key claims quickly: each row quotes the exact sentence in the repository file that backs the claim. Quotes are copied by script, not retyped.</p>
+<div class="scroll"><table class="wide"><thead><tr><th>Claim on the site</th><th>The sentence in the record</th><th>File in the repository</th></tr></thead><tbody>{body}</tbody></table></div>
 <p class="src">Built by <a href="https://github.com/cherkaibohdan/terra-portfolio/blob/main/scripts/build_evidence.py">scripts/build_evidence.py</a>, which fails if a quoted sentence is not found in its file. {len(rows)} claims.</p>
 <h3>All pull requests</h3>
 <div class="scroll"><table><thead><tr><th class="num">#</th><th>Title</th><th>State</th><th>Opened</th><th class="num">Lines added</th><th class="num">Files</th></tr></thead><tbody>{pr_rows}</tbody></table></div>
