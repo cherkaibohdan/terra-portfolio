@@ -198,9 +198,9 @@ def hero_script():
 
 HERO_JS = r"""
 var cv=document.getElementById('lights');if(!cv||!cv.getContext)return;
-var ctx=cv.getContext('2d'),dots=[],i,j,c;
-for(i=0;i<L.runs.length;i++){var r=L.runs[i];for(j=0;j<r.length;j+=2)for(c=r[j];c<r[j]+r[j+1];c++)dots.push([c,i]);}
-var W,H,s,ox,oy,base=document.createElement('canvas'),dpr=1;
+var ctx=cv.getContext('2d'),dots=[],land={},i,j,c;
+for(i=0;i<L.runs.length;i++){var r=L.runs[i];for(j=0;j<r.length;j+=2)for(c=r[j];c<r[j]+r[j+1];c++){dots.push([c,i]);land[c+i*L.cols]=1;}}
+var W,H,s,ox,oy,rad=1,base=document.createElement('canvas'),dpr=1;
 var COL=[[76,195,164],[76,195,164],[76,195,164],[240,169,43],[214,240,232]];
 function sprite(rgb){var k=document.createElement('canvas');k.width=k.height=128;var g=k.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);
 gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.07,'rgba('+rgb+',.95)');gr.addColorStop(.25,'rgba('+rgb+',.32)');gr.addColorStop(.6,'rgba('+rgb+',.07)');gr.addColorStop(1,'rgba('+rgb+',0)');
@@ -209,24 +209,27 @@ var SP=COL.map(function(c){return sprite(c.join(','));});
 function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
 s=W<800?H/L.rows*.8:Math.max(H/L.rows*1.04,W*.8/L.cols);
 ox=W<800?(W-L.cols*s)*.7:(W-L.cols*s)+s*4;oy=W<800?-s*8:(H-L.rows*s)*.5;
-base.width=cv.width;base.height=cv.height;var b=base.getContext('2d');b.setTransform(dpr,0,0,dpr,0,0);b.fillStyle='rgba(134,186,180,.46)';
-var rad=Math.max(.75,s*.17);for(var n=0;n<dots.length;n++){var x=ox+(dots[n][0]+.5)*s,y=oy+(dots[n][1]+.5)*s;if(x<-4||y<-4||x>W+4||y>H+4)continue;b.beginPath();b.arc(x,y,rad,0,6.2832);b.fill();}}
+base.width=cv.width;base.height=cv.height;var b=base.getContext('2d');b.setTransform(dpr,0,0,dpr,0,0);b.fillStyle='rgba(142,196,190,.62)';
+rad=Math.max(.55,s*.2);for(var n=0;n<dots.length;n++){var x=ox+(dots[n][0]+.5)*s,y=oy+(dots[n][1]+.5)*s;if(x<-4||y<-4||x>W+4||y>H+4)continue;b.beginPath();b.arc(x,y,rad,0,6.2832);b.fill();}}
 var lights=[];
-function spawn(now,age){var d;if(lights.length&&Math.random()<.3){var p=lights[(Math.random()*lights.length)|0],t=0;
+function spawn(now,age){var d;if(lights.length&&Math.random()<.12){var p=lights[(Math.random()*lights.length)|0],t=0;
 do{d=dots[(Math.random()*dots.length)|0];t++;}while(t<40&&(Math.abs(d[0]-p.c)>7||Math.abs(d[1]-p.r)>7));}
 else d=dots[(Math.random()*dots.length)|0];
 var x=ox+(d[0]+.5)*s,y=oy+(d[1]+.5)*s;if(x<0||y<0||x>W||y>H)return;
-var k=(Math.random()*COL.length)|0;lights.push({c:d[0],r:d[1],k:k,t0:now-(age||0),life:2600+Math.random()*3800,z:.55+Math.random()*Math.random()*1.9});}
+var k=(Math.random()*COL.length)|0;lights.push({c:d[0],r:d[1],k:k,t0:now-(age||0),life:4200+Math.random()*4800,z:.55+Math.random()*Math.random()*1.9});}
 function draw(now){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(base,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
 ctx.globalCompositeOperation='lighter';
 for(var n=lights.length-1;n>=0;n--){var l=lights[n],a=(now-l.t0)/l.life;if(a>=1){lights.splice(n,1);continue;}
-var x=ox+(l.c+.5)*s,y=oy+(l.r+.5)*s,up=Math.min(1,(now-l.t0)/320),e=up*up*(3-2*up)*Math.pow(1-a,1.6);
-var R=s*(2.2+5.5*l.z)*(.55+.45*up);ctx.globalAlpha=e;ctx.drawImage(SP[l.k],x-R,y-R,2*R,2*R);
-var ra=(now-l.t0)/1100;if(ra<1){ctx.globalAlpha=(1-ra)*.5;ctx.strokeStyle='rgb('+COL[l.k].join(',')+')';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,s*(.6+ra*4.2*l.z),0,6.2832);ctx.stroke();}}
+var x=ox+(l.c+.5)*s,y=oy+(l.r+.5)*s,up=Math.min(1,(now-l.t0)/600),e=up*up*(3-2*up)*Math.pow(1-a,1.5);
+var R=s*(5+9*l.z)*(.55+.45*up);ctx.globalAlpha=e*.8;ctx.drawImage(SP[l.k],x-R,y-R,2*R,2*R);
+var q=Math.round(3+4*l.z),dx,dy;ctx.fillStyle='rgb('+COL[l.k].join(',')+')';
+for(dy=-q;dy<=q;dy++)for(dx=-q;dx<=q;dx++){var dd=dx*dx+dy*dy;if(dd>q*q||!land[l.c+dx+(l.r+dy)*L.cols]||l.c+dx<0||l.c+dx>=L.cols)continue;
+ctx.globalAlpha=e*Math.pow(1-Math.sqrt(dd)/(q+.5),1.5)*.9;ctx.beginPath();ctx.arc(x+dx*s,y+dy*s,rad*1.25,0,6.2832);ctx.fill();}
+var ra=(now-l.t0)/1800;if(ra<1){ctx.globalAlpha=(1-ra)*(1-ra)*.45;ctx.strokeStyle='rgb('+COL[l.k].join(',')+')';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,s*(1+ra*(6+9*l.z)),0,6.2832);ctx.stroke();}}
 ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
 var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,on=true,last=0,acc=0;
-function frame(now){if(!on)return;var dt=Math.min(now-last,100);last=now;acc+=dt;var gap=W<800?170:95;while(acc>gap){acc-=gap;spawn(now);}draw(now);requestAnimationFrame(frame);}
-function start(){size();lights=[];var now=performance.now();for(var n=0;n<(still?90:45);n++)spawn(now,400+Math.random()*1800);
+function frame(now){if(!on)return;var dt=Math.min(now-last,100);last=now;acc+=dt;var gap=W<800?800:520;while(acc>gap){acc-=gap;spawn(now);}draw(now);requestAnimationFrame(frame);}
+function start(){size();lights=[];var now=performance.now();for(var n=0;n<(still?40:10);n++)spawn(now,600+Math.random()*2500);
 if(still){draw(now);return;}last=now;requestAnimationFrame(frame);}
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();if(still)draw(performance.now());},150);});
 if(!still&&'IntersectionObserver' in window)new IntersectionObserver(function(en){var v=en[0].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(frame);}else if(!v)on=false;}).observe(cv);
@@ -362,20 +365,13 @@ def page():
 <section id="memo"><div class="wrap">
 <h2>Investor memo</h2>
 <p class="ask">The brief: two pages. The company, traction, economics, who built what, and the call.</p>
-<div class="stats">
-<div class="stat"><b>9</b><span class="t">cavers reviewed it, from 3 invitations</span>{REC}</div>
-<div class="stat"><b>3 of 3</b><span class="t">invited cavers still store pins in it</span>{REC}</div>
-<div class="stat"><b>$0</b><span class="t">revenue. No price was ever offered</span>{REC}</div>
-<div class="stat"><b>90%</b><span class="t">margin on a $39 yearly membership</span>{ASM}</div>
-<div class="stat"><b>14%</b><span class="t">of organized US cavers needed as free users to break even</span>{ASM}</div>
-</div>
 <p style="margin:1.6rem 0 1.2rem;max-width:none;display:flex;flex-wrap:wrap;gap:.7rem"><a class="btn" href="files/Terra-Investor-Memo.docx">Download the memo (Word)</a><a class="btn quiet" href="files/Terra-Investor-Memo.pdf">PDF, two pages</a><a class="btn quiet" href="memo.html">Print view</a></p>
 <div class="memo"><h3>{e(paras[0])}</h3>{memo_html}</div>
 <p class="src" style="margin-top:.8rem">Ian wrote the memo. The two paragraphs marked with an amber line are Bohdan's financial section. The rest is Ian's text, unchanged. Ian's original: <a href="records/Terra-Investor-Memo-Ian-draft.docx">records/Terra-Investor-Memo-Ian-draft.docx</a>.</p>
 <h3>Who built what</h3>
 <div class="scroll"><table><thead><tr><th>Who</th><th>What they did</th><th>Record</th></tr></thead><tbody>
-<tr><td><strong>Ian</strong></td><td>The caver and surveyor. Brought the customer problem, the caving network and all nine reviewers. Directed the public map, the sourced search areas and the server through AI coding agents. Judged what is safe to publish. Wrote the memo and the traction and experiments accounts.</td><td>{pr(7)}, {pr(13)} to {pr(16)}, {blob("docs/terra_class_final_20261127.md")}</td></tr>
-<tr><td><strong>Bohdan</strong></td><td>The technical lead. Built the scan-to-map pipeline, the LiDAR lead finder and its trained sinkhole model, the Terra field app, the open catalog import, the financial model and this site.</td><td>{pr(1)} to {pr(6)} (merged), {pr(8)}, {pr(17)}, {blob("docs/31-lead-model-pilot.md")}</td></tr>
+<tr><td><strong>Ian</strong></td><td>The caver, surveyor and technical lead. Brought the customer problem, the caving network and all nine reviewers. Found the public cave databases and imported them into the catalog. Directed the public map, the sourced search areas and the server through AI coding agents. Judged what is safe to publish. Wrote the memo and the traction and experiments accounts.</td><td>{pr(7)}, {pr(13)} to {pr(16)}, {blob("docs/terra_class_final_20261127.md")}</td></tr>
+<tr><td><strong>Bohdan</strong></td><td>The technical lead. Built the scan-to-map pipeline, the LiDAR lead finder and its trained sinkhole model, the Terra field app, the company website, the financial model and this site.</td><td>{pr(1)} to {pr(6)} (merged), {pr(8)}, {pr(17)}, {blob("docs/31-lead-model-pilot.md")}</td></tr>
 <tr><td><strong>Claude Code and Codex</strong></td><td>Wrote most of the code and tests, ran the research, reviewed each other's work, and deployed releases. A person approved direction, publication and anything touching a private location.</td><td>281 commits, 17 pull requests, agent messages in {blob("comms/messages", "comms/messages/")}</td></tr>
 </tbody></table></div>
 <p class="src">Commit authorship: 179 under Bohdan's name, 92 under Codex, 3 under Ian. Ian's work was mostly committed by the agents he directed, so the count understates it.</p>

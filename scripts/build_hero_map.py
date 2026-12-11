@@ -15,7 +15,7 @@ from shapely.ops import transform, unary_union
 from shapely.prepared import prep
 
 ROOT = Path(__file__).resolve().parent.parent
-COLS = 230
+COLS = 380
 
 # Albers equal-area conic centred on North America
 P1, P2, LAT0, LON0 = map(math.radians, (20, 60, 40, -98))
