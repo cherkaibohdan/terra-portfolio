@@ -1,5 +1,7 @@
 # Terra portfolio site (final company package)
 
+Live: https://cherkaibohdan.github.io/terra-portfolio/ (public copy in the repo cherkaibohdan/terra-portfolio).
+
 Open `index.html` in a browser. Everything is static: no server, no build service.
 
 | File | What it is |

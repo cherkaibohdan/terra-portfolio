@@ -521,7 +521,7 @@ def page():
 <li><a href="{REPO}/commits/{BR}">Version history</a>: 281 commits from September 18 to December 3, 2026</li>
 <li><a href="{REPO}/pulls?q=is%3Apr">All 17 pull requests</a>: 6 merged, 11 open</li>
 <li><a href="{REPO}/actions">Automated test runs</a> and the <a href="records/test-run-2026-12-10.txt">December 10 test run</a> and <a href="records/verification-2026-12-10.txt">verification notes</a></li>
-<li><a href="{REPO}/tree/{BR}/portfolio">This site's source and data</a></li></ul></div>
+<li><a href="https://github.com/cherkaibohdan/terra-portfolio">This site's source, records and build scripts</a> (public)</li></ul></div>
 </div>
 <div class="stats">
 <div class="stat"><b>281</b><span class="t">commits in eleven weeks</span>{REC}</div>
