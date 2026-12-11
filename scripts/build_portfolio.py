@@ -407,9 +407,9 @@ def page():
 <div class="scroll"><table><thead><tr><th>Who</th><th>What they did</th><th>Record</th></tr></thead><tbody>
 <tr><td><strong>Ian</strong></td><td>The caver, surveyor and technical lead. Brought the customer problem, the caving network and all nine reviewers. Found the public cave databases and imported them into the catalog. Directed the public map, the sourced search areas and the server through AI coding agents. Judged what is safe to publish. Wrote the memo and the traction and experiments accounts.</td><td>{pr(7)}, {pr(13)} to {pr(16)}, {blob("docs/terra_class_final_20261127.md")}</td></tr>
 <tr><td><strong>Bohdan</strong></td><td>The technical lead. Built the scan-to-map pipeline, the LiDAR lead finder and its trained sinkhole model, the Terra field app, the company website, the financial model and this site.</td><td>{pr(1)} to {pr(6)}, {pr(8)}, {pr(17)}, {blob("docs/31-lead-model-pilot.md")}</td></tr>
-<tr><td><strong>Claude Code and Codex</strong></td><td>Wrote most of the code and tests, ran the research, reviewed each other's work, and deployed releases. A person approved direction, publication and anything touching a private location.</td><td>281 commits, 17 pull requests, agent messages in {blob("comms/messages", "comms/messages/")}</td></tr>
+<tr><td><strong>Claude Code and Codex</strong></td><td>Wrote most of the code and tests, ran the research, reviewed each other's work, and deployed releases. A person approved direction, publication and anything touching a private location.</td><td>About 290 commits, 17 pull requests, agent messages in {blob("comms/messages", "comms/messages/")}</td></tr>
 </tbody></table></div>
-<p class="src">Commit authorship: 179 under Bohdan's name, 92 under Codex, 3 under Ian. Ian's work was mostly committed by the agents he directed, so the count understates it.</p>
+<p class="src">Commit authorship on December 10: about 190 under Bohdan's name (mostly written by Claude Code), 92 under Codex, 3 under Ian. Exact counts are in <a href="records/commit-stats.txt">records/commit-stats.txt</a>. Ian's work was mostly committed by the agents he directed, so the count understates it.</p>
 </div></section>""")
 
     # ---------------- model
@@ -603,13 +603,13 @@ def page():
 <div class="card"><h4>Inspect it</h4><ul>
 <li><a href="evidence.html">Evidence index</a>: the quoted line behind each key claim, with the file it comes from</li>
 <li><a href="{REPO}">Full GitHub repository</a>, public since December 10: source, tests, docs, decisions and the complete version history</li>
-<li><a href="{REPO}/commits/{BR}">Version history</a>: 281 commits from September 18 to December 3, 2026. Also as a file: the <a href="records/commit-log.csv">commit log</a></li>
+<li><a href="{REPO}/commits/{BR}">Version history</a>: about 290 commits from September 18 to December 10, 2026. Also as a file: the <a href="records/commit-log.csv">commit log</a></li>
 <li><a href="{REPO}/pulls?q=is%3Apr">All 17 pull requests</a>, all merged to main on December 10</li>
 <li><a href="{REPO}/actions">Automated test runs</a> and the <a href="records/test-run-2026-12-10.txt">December 10 test run</a> and <a href="records/verification-2026-12-10.txt">verification notes</a></li>
 <li><a href="https://github.com/cherkaibohdan/terra-portfolio">This site's source, records and build scripts</a> (public)</li></ul></div>
 </div>
 <div class="stats">
-<div class="stat"><b>281</b><span class="t">commits in eleven weeks</span>{REC}</div>
+<div class="stat"><b>290</b><span class="t">commits, roughly, in twelve weeks</span>{REC}</div>
 <div class="stat"><b>38,000</b><span class="t">lines of Python across apps, pipeline, scripts and tests</span>{REC}</div>
 <div class="stat"><b>297</b><span class="t">Python tests passing on the public app</span>{REC}</div>
 <div class="stat"><b>76 of 79</b><span class="t">browser-code tests passing</span>{REC}</div>

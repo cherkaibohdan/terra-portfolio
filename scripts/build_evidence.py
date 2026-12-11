@@ -88,8 +88,6 @@ def main():
         "Non-merge commits by author (first name or agent only):",
         authors,
         "",
-        "Note: the memo's count of 281 commits was taken before the last commits of the final package.",
-        "",
         "Non-merge commits by day:",
     ] + [f"  {d}  {n}" for d, n in sorted(by_day.items())]
     (P / "records" / "commit-stats.txt").write_text("\n".join(stats) + "\n")
