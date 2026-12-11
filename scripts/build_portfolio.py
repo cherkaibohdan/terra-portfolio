@@ -403,13 +403,6 @@ def page():
 <p style="margin:1.6rem 0 1.2rem;max-width:none;display:flex;flex-wrap:wrap;gap:.7rem"><a class="btn" href="files/Terra-Investor-Memo.docx">Download the memo (Word)</a><a class="btn quiet" href="files/Terra-Investor-Memo.pdf">PDF, two pages</a><a class="btn quiet" href="memo.html">Print view</a></p>
 <div class="memo"><h3>{e(paras[0])}</h3>{memo_html}</div>
 <p class="src" style="margin-top:.8rem">Ian wrote the memo. The two paragraphs marked with an amber line are Bohdan's financial section. The rest is Ian's text, unchanged. Ian's original: <a href="records/Terra-Investor-Memo-Ian-draft.docx">records/Terra-Investor-Memo-Ian-draft.docx</a>.</p>
-<h3>Who built what</h3>
-<div class="scroll"><table><thead><tr><th>Who</th><th>What they did</th><th>Record</th></tr></thead><tbody>
-<tr><td><strong>Ian</strong></td><td>The caver, surveyor and technical lead. Brought the customer problem, the caving network and all nine reviewers. Found the public cave databases and imported them into the catalog. Directed the public map, the sourced search areas and the server through AI coding agents. Judged what is safe to publish. Wrote the memo and the traction and experiments accounts.</td><td>{pr(7)}, {pr(13)} to {pr(16)}, {blob("docs/terra_class_final_20261127.md")}</td></tr>
-<tr><td><strong>Bohdan</strong></td><td>The technical lead. Built the scan-to-map pipeline, the LiDAR lead finder and its trained sinkhole model, the Terra field app, the company website, the financial model and this site.</td><td>{pr(1)} to {pr(6)}, {pr(8)}, {pr(17)}, {blob("docs/31-lead-model-pilot.md")}</td></tr>
-<tr><td><strong>Claude Code and Codex</strong></td><td>Wrote most of the code and tests, ran the research, reviewed each other's work, and deployed releases. A person approved direction, publication and anything touching a private location.</td><td>About 290 commits, 17 pull requests, agent messages in {blob("comms/messages", "comms/messages/")}</td></tr>
-</tbody></table></div>
-<p class="src">Commit authorship on December 10: about 200 under Bohdan's name (mostly written by Claude Code), 92 under Codex, 3 under Ian. Exact counts are in <a href="records/commit-stats.txt">records/commit-stats.txt</a>. Ian's work was mostly committed by the agents he directed, so the count understates it.</p>
 </div></section>""")
 
     # ---------------- model
