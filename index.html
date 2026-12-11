@@ -31,7 +31,7 @@ h3{font-weight:700;font-size:1.22rem;margin:3rem 0 .6rem;letter-spacing:-.008em}
 h4{font-weight:700;font-size:.98rem;margin:0 0 .45rem}
 .ask{color:var(--mute);font-size:.95rem;margin:0 0 2.2rem;max-width:44rem}
 .lede{font-family:"Newsreader",Georgia,serif;font-size:1.42rem;line-height:1.45;max-width:35rem;color:#d6e2de}
-.hero{position:relative;overflow:hidden;min-height:min(92vh,920px);display:flex;align-items:flex-end;padding:7rem 0 4.2rem;background:#060d11;border-bottom:1px solid var(--line)}
+.hero{position:relative;overflow:hidden;cursor:crosshair;min-height:min(92vh,920px);display:flex;align-items:flex-end;padding:7rem 0 4.2rem;background:#060d11;border-bottom:1px solid var(--line)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,13,17,.82) 0%,rgba(6,13,17,.35) 36%,rgba(6,13,17,0) 56%),linear-gradient(0deg,rgba(6,13,17,.9) 0%,rgba(6,13,17,0) 30%)}
 .hero .wrap{position:relative;flex:1 1 auto;min-width:0;box-sizing:border-box}
@@ -134,7 +134,7 @@ section{padding:3.6rem 0}header.bar .btn{display:none}.hero{min-height:86vh;padd
 <h1>A map for people who go underground.</h1>
 <p class="lede">Terra puts LiDAR terrain, karst geology, 262,221 public cave and mine records, and a caver's own private pins on one map.</p>
 <div class="actions"><a class="btn" href="https://terra-underground-map.cherishedmanta16.chatgpt.site/">Open the live map</a><a class="btn quiet" href="#memo">Read the memo</a><a class="btn quiet" href="files/Terra-Financial-Model.xlsx">Get the model</a></div>
-<p class="lightnote">The lights are random. They are not cave locations.</p>
+<p class="lightnote">Click the map to light it up. The lights are random, not cave locations.</p>
 </div></div>
 <div class="intro"><div class="wrap">
 <div class="verdict"><div><p class="call">Our call</p><strong>Close.</strong></div>
@@ -148,7 +148,7 @@ var cv=document.getElementById('lights');if(!cv||!cv.getContext)return;
 var ctx=cv.getContext('2d'),dots=[],land={},i,j,c;
 for(i=0;i<L.runs.length;i++){var r=L.runs[i];for(j=0;j<r.length;j+=2)for(c=r[j];c<r[j]+r[j+1];c++){dots.push([c,i]);land[c+i*L.cols]=1;}}
 var W,H,s,ox,oy,rad=1,base=document.createElement('canvas'),dpr=1;
-var COL=[[76,195,164],[76,195,164],[76,195,164],[240,169,43],[214,240,232]];
+var COL=[[236,244,255],[236,244,255],[176,212,255],[176,212,255],[122,176,255]];
 function sprite(rgb){var k=document.createElement('canvas');k.width=k.height=128;var g=k.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);
 gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.07,'rgba('+rgb+',.95)');gr.addColorStop(.25,'rgba('+rgb+',.32)');gr.addColorStop(.6,'rgba('+rgb+',.07)');gr.addColorStop(1,'rgba('+rgb+',0)');
 g.fillStyle=gr;g.fillRect(0,0,128,128);return k;}
@@ -156,9 +156,9 @@ var SP=COL.map(function(c){return sprite(c.join(','));});
 function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
 s=W<800?H/L.rows*.8:Math.max(H/L.rows*1.04,W*.8/L.cols);
 ox=W<800?(W-L.cols*s)*.7:(W-L.cols*s)+s*4;oy=W<800?-s*8:(H-L.rows*s)*.5;
-base.width=cv.width;base.height=cv.height;var b=base.getContext('2d');b.setTransform(dpr,0,0,dpr,0,0);b.fillStyle='rgba(142,196,190,.62)';
+base.width=cv.width;base.height=cv.height;var b=base.getContext('2d');b.setTransform(dpr,0,0,dpr,0,0);b.fillStyle='rgba(150,170,192,.55)';
 rad=Math.max(.55,s*.2);for(var n=0;n<dots.length;n++){var x=ox+(dots[n][0]+.5)*s,y=oy+(dots[n][1]+.5)*s;if(x<-4||y<-4||x>W+4||y>H+4)continue;b.beginPath();b.arc(x,y,rad,0,6.2832);b.fill();}}
-var lights=[];
+var lights=[],pulses=[];
 function spawn(now,age){var d;if(lights.length&&Math.random()<.12){var p=lights[(Math.random()*lights.length)|0],t=0;
 do{d=dots[(Math.random()*dots.length)|0];t++;}while(t<40&&(Math.abs(d[0]-p.c)>7||Math.abs(d[1]-p.r)>7));}
 else d=dots[(Math.random()*dots.length)|0];
@@ -166,7 +166,11 @@ var x=ox+(d[0]+.5)*s,y=oy+(d[1]+.5)*s;if(x<0||y<0||x>W||y>H)return;
 var k=(Math.random()*COL.length)|0;lights.push({c:d[0],r:d[1],k:k,t0:now-(age||0),life:4200+Math.random()*4800,z:.55+Math.random()*Math.random()*1.9});}
 function draw(now){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(base,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
 ctx.globalCompositeOperation='lighter';
-for(var n=lights.length-1;n>=0;n--){var l=lights[n],a=(now-l.t0)/l.life;if(a>=1){lights.splice(n,1);continue;}
+for(var m=pulses.length-1;m>=0;m--){var pu=pulses[m],pr=(now-pu.t0)/1000*30,pa=1-pr/46;if(pa<=0){pulses.splice(m,1);continue;}
+ctx.fillStyle='rgb(206,228,255)';var c0=Math.max(0,Math.floor(pu.c-pr-2)),c1=Math.min(L.cols-1,Math.ceil(pu.c+pr+2)),r0=Math.max(0,Math.floor(pu.r-pr-2)),r1=Math.min(L.rows-1,Math.ceil(pu.r+pr+2)),cc,rr;
+for(rr=r0;rr<=r1;rr++)for(cc=c0;cc<=c1;cc++){if(!land[cc+rr*L.cols])continue;var di=Math.abs(Math.sqrt((cc-pu.c)*(cc-pu.c)+(rr-pu.r)*(rr-pu.r))-pr);if(di>2.2)continue;
+ctx.globalAlpha=pa*pa*(1-di/2.2)*.95;ctx.beginPath();ctx.arc(ox+(cc+.5)*s,oy+(rr+.5)*s,rad*1.35,0,6.2832);ctx.fill();}}
+for(var n=lights.length-1;n>=0;n--){var l=lights[n],a=(now-l.t0)/l.life;if(a<0)continue;if(a>=1){lights.splice(n,1);continue;}
 var x=ox+(l.c+.5)*s,y=oy+(l.r+.5)*s,up=Math.min(1,(now-l.t0)/600),e=up*up*(3-2*up)*Math.pow(1-a,1.5);
 var R=s*(5+9*l.z)*(.55+.45*up);ctx.globalAlpha=e*.8;ctx.drawImage(SP[l.k],x-R,y-R,2*R,2*R);
 var q=Math.round(3+4*l.z),dx,dy;ctx.fillStyle='rgb('+COL[l.k].join(',')+')';
@@ -178,6 +182,11 @@ var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)
 function frame(now){if(!on)return;var dt=Math.min(now-last,100);last=now;acc+=dt;var gap=W<800?800:520;while(acc>gap){acc-=gap;spawn(now);}draw(now);requestAnimationFrame(frame);}
 function start(){size();lights=[];var now=performance.now();for(var n=0;n<(still?40:10);n++)spawn(now,600+Math.random()*2500);
 if(still){draw(now);return;}last=now;requestAnimationFrame(frame);}
+cv.parentNode.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('a'))return;var b=cv.getBoundingClientRect(),c=Math.floor((ev.clientX-b.left-ox)/s),r=Math.floor((ev.clientY-b.top-oy)/s),now=performance.now(),n;
+lights.push({c:c,r:r,k:0,t0:now,life:5200,z:2.3});
+for(n=0;n<9;n++){var t=0,d;do{d=[c+Math.round((Math.random()-.5)*44),r+Math.round((Math.random()-.5)*44)];t++;}while(t<30&&!land[d[0]+d[1]*L.cols]);
+if(land[d[0]+d[1]*L.cols]&&d[0]>=0&&d[0]<L.cols)lights.push({c:d[0],r:d[1],k:(Math.random()*COL.length)|0,t0:now+250+Math.random()*900,life:3000+Math.random()*2600,z:.5+Math.random()*1.2});}
+if(still){draw(now+700);return;}pulses.push({c:c,r:r,t0:now});});
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();if(still)draw(performance.now());},150);});
 if(!still&&'IntersectionObserver' in window)new IntersectionObserver(function(en){var v=en[0].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(frame);}else if(!v)on=false;}).observe(cv);
 document.addEventListener('visibilitychange',function(){if(still)return;if(document.hidden)on=false;else if(!on){on=true;last=performance.now();requestAnimationFrame(frame);}});
