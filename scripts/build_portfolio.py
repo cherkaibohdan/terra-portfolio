@@ -395,14 +395,13 @@ def page():
     # ---------------- memo
     paras = memo_paragraphs()
     mine = set((P / "data" / "memo_financial_section.txt").read_text().strip().split("\n"))
-    memo_html = "".join(f'<p class="{"mine" if t in mine else ""}">{e(t)}</p>' for t in paras[1:])
+    memo_html = "".join(f'<p>{e(t)}</p>' for t in paras[1:])
     S.append(f"""
 <section id="memo"><div class="wrap">
 <h2>Investor memo</h2>
 <p class="ask">The brief: two pages. The company, traction, economics, who built what, and the call.</p>
 <p style="margin:1.6rem 0 1.2rem;max-width:none;display:flex;flex-wrap:wrap;gap:.7rem"><a class="btn" href="files/Terra-Investor-Memo.docx">Download the memo (Word)</a><a class="btn quiet" href="files/Terra-Investor-Memo.pdf">PDF, two pages</a><a class="btn quiet" href="memo.html">Print view</a></p>
 <div class="memo"><h3>{e(paras[0])}</h3>{memo_html}</div>
-<p class="src" style="margin-top:.8rem">Ian wrote the memo. The two paragraphs marked with an amber line are Bohdan's financial section. The rest is Ian's text, unchanged. Ian's original: <a href="records/Terra-Investor-Memo-Ian-draft.docx">records/Terra-Investor-Memo-Ian-draft.docx</a>.</p>
 </div></section>""")
 
     # ---------------- model
