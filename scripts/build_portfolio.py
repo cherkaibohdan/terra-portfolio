@@ -87,8 +87,10 @@ h4{font-weight:700;font-size:.98rem;margin:0 0 .45rem}
 .ask{color:var(--mute);font-size:.95rem;margin:0 0 2.2rem;max-width:44rem}
 .lede{font-family:"Newsreader",Georgia,serif;font-size:1.42rem;line-height:1.45;max-width:35rem;color:#d6e2de}
 .hero{position:relative;overflow:hidden;min-height:min(92vh,920px);display:flex;align-items:flex-end;padding:7rem 0 4.2rem;background:#05090c;border-bottom:1px solid var(--line)}
-.wall{position:absolute;left:0;right:0;top:50%;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;background:#05090c;transform:translateY(-50%);animation:drift 26s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translateY(-53%)}to{transform:translateY(-47%)}}
+.wall{position:absolute;inset:0;overflow:hidden;background:#05090c}
+.track{display:grid;grid-template-columns:repeat(6,1fr);column-gap:2px;animation:roll 70s linear infinite;will-change:transform}
+.track .site{margin-bottom:2px}
+@keyframes roll{from{transform:translateY(-50%)}to{transform:translateY(0)}}
 .sweep{position:absolute;top:0;bottom:0;left:0;width:22vw;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.05) 70%,rgba(255,255,255,.22) 99%,#fff 100%);mix-blend-mode:screen;animation:sweep 7s linear infinite}
 @keyframes sweep{from{transform:translateX(-22vw)}to{transform:translateX(100vw)}}
 .site::before{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:glint 7s linear infinite;animation-delay:calc(var(--c) * 0.96s + 0.55s)}
@@ -119,6 +121,7 @@ h4{font-weight:700;font-size:.98rem;margin:0 0 .45rem}
 .readout figcaption b{display:block;font-weight:800;font-stretch:118%;font-size:1.7rem;color:#fff;letter-spacing:-.01em}
 .readout figcaption span{color:var(--mute)}
 .readout .rn{display:block;font-size:.74rem;color:var(--mute);margin-bottom:.2rem}
+@media (prefers-reduced-motion:reduce){.track,.sweep,.site::before,.site.on::after,.readout .px.draw{animation:none}.sweep{display:none}}
 .finds{display:grid;gap:.9rem;margin:1.4rem 0 0}
 .finds figure{margin:0;background:#fff;border-radius:8px;overflow:hidden}
 .finds img{display:block;width:100%;height:auto}
@@ -208,7 +211,7 @@ details>.src{padding:.6rem 1.2rem 0}
 footer{padding:2.6rem 0 4rem;font-size:.84rem;color:var(--mute)}
 footer p{max-width:46rem}
 @media (max-width:900px){.verdict{grid-template-columns:1fr;gap:1.6rem}.tl{grid-template-columns:1fr 1fr;row-gap:1.4rem}.tl::before{display:none}
-section{padding:3.6rem 0}header.bar .btn{display:none}.hero{min-height:86vh;padding-bottom:3rem}.wall{grid-template-columns:repeat(3,1fr)}.sweep{width:40vw}.readout{display:none}.hero .shade{background:linear-gradient(0deg,rgba(5,9,12,.97) 0%,rgba(5,9,12,.72) 55%,rgba(5,9,12,.25) 100%)}}
+section{padding:3.6rem 0}header.bar .btn{display:none}.hero{min-height:86vh;padding-bottom:3rem}.track{grid-template-columns:repeat(3,1fr)}.sweep{width:40vw}.readout{display:none}.hero .shade{background:linear-gradient(0deg,rgba(5,9,12,.97) 0%,rgba(5,9,12,.72) 55%,rgba(5,9,12,.25) 100%)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{header.bar{display:none}}
 """
@@ -242,7 +245,9 @@ def hero_wall():
             k = f"{n + 1:02d}"
             data = f' data-i="{n}" tabindex="0" role="button" aria-label="Show flagged site {n + 1}"' if n < 14 else ""
             out.append(f'<div class="site" style="--c:{c}"{data}><img src="assets/hero/s{k}-a.jpg" alt="" width="220" height="220"><img src="assets/hero/s{k}-b.jpg" alt="" width="220" height="220"></div>')
-    return "".join(out)
+    one = "".join(out)
+    two = re.sub(r' tabindex="0" role="button" aria-label="[^"]*"', ' tabindex="-1"', one)
+    return f'<div class="track">{one}{two}</div>'
 
 
 HERO_JS = r"""
@@ -251,7 +256,7 @@ var sites=[].slice.call(wall.querySelectorAll('.site[data-i]')),rx=document.getE
 var cur=-1,timer,still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function show(i){if(i===cur)return;sites.forEach(function(el){el.classList.toggle('on',+el.dataset.i===i);});cur=i;
 var k=('0'+(i+1)).slice(-2);box.classList.add('swap');setTimeout(function(){rx.style.backgroundImage=rx2.style.backgroundImage='url(assets/hero/s'+k+'-x.jpg)';count(F[i][0]);rp.textContent=F[i][1]+(F[i][1]===1?' laser pulse':' laser pulses')+' reached it.';rn.textContent='Site '+(i+1)+' of 14';box.classList.remove('swap');[rx,rx2].forEach(function(el){el.classList.remove('draw');void el.offsetWidth;el.classList.add('draw');});},still?0:260);}
-function count(v){if(still){rd.textContent=v.toFixed(1)+' ft';return;}var t0=performance.now();(function step(now){var a=Math.min(1,(now-t0)/700);rd.textContent=(v*(1-Math.pow(1-a,3))).toFixed(1)+' ft';if(a<1)requestAnimationFrame(step);})(t0);}
+function count(v){if(still){rd.textContent=v.toFixed(1)+' ft';return;}var t0=performance.now();(function step(now){var a=Math.max(0,Math.min(1,(now-t0)/700));rd.textContent=(v*(1-Math.pow(1-a,3))).toFixed(1)+' ft';if(a<1)requestAnimationFrame(step);})(t0);}
 function next(){var i;do{i=(Math.random()*14)|0;}while(i===cur);show(i);}
 function run(){clearInterval(timer);if(!still)timer=setInterval(next,3000);}
 wall.addEventListener('click',function(ev){var el=ev.target.closest('.site');if(!el)return;if(el.dataset.i){show(+el.dataset.i);run();}else{el.classList.add('peek');setTimeout(function(){el.classList.remove('peek');},1800);}});
@@ -640,9 +645,9 @@ const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){links
 document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
 </script>"""
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Terra: a map for people who go underground</title>
+<title>Terra Portfolio</title>
 <meta name="description" content="Terra company package: investor memo, financial model, traction records, system map, experiments, code and live links.">
-<meta name="color-scheme" content="dark"><meta name="robots" content="noindex"><meta property="og:title" content="Terra: a map for people who go underground"><meta property="og:description" content="The full company package: memo, model, traction records, system map, experiments, code."><meta property="og:image" content="assets/terra-map.png"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230c171c%27/%3E%3Crect x=%2710%27 y=%2710%27 width=%2712%27 height=%2712%27 fill=%27none%27 stroke=%27%234cc3a4%27 stroke-width=%273%27 transform=%27rotate(45 16 16)%27/%3E%3C/svg%3E">
+<meta name="color-scheme" content="dark"><meta name="robots" content="noindex"><meta property="og:title" content="Terra Portfolio"><meta property="og:description" content="The full company package: memo, model, traction records, system map, experiments, code."><meta property="og:image" content="assets/terra-map.png"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230c171c%27/%3E%3Crect x=%2710%27 y=%2710%27 width=%2712%27 height=%2712%27 fill=%27none%27 stroke=%27%234cc3a4%27 stroke-width=%273%27 transform=%27rotate(45 16 16)%27/%3E%3C/svg%3E">
 {FONTS}<style>{CSS}</style></head><body>
 <header class="bar"><div class="in"><a class="brand" href="#top"><i></i>Terra</a><nav aria-label="Sections">{navhtml}</nav><a class="btn" href="{APP}">Open the live map</a></div></header>
 <main>{"".join(S)}</main>{js}</body></html>"""
