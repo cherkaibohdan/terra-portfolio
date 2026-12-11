@@ -112,7 +112,7 @@ def main():
 <p class="src">Built by <a href="https://github.com/cherkaibohdan/terra-portfolio/blob/main/scripts/build_evidence.py">scripts/build_evidence.py</a>, which fails if a quoted sentence is not found in its file. {len(rows)} claims.</p>
 <h3>All pull requests</h3>
 <div class="scroll"><table><thead><tr><th class="num">#</th><th>Title</th><th>State</th><th>Opened</th><th class="num">Lines added</th><th class="num">Files</th></tr></thead><tbody>{pr_rows}</tbody></table></div>
-<p class="src">Records: <a href="records/pull-requests.csv">records/pull-requests.csv</a>, <a href="records/commit-stats.txt">records/commit-stats.txt</a></p>
+<p class="src">Records: <a href="records/pull-requests.csv">records/pull-requests.csv</a>, <a href="records/commit-stats.txt">records/commit-stats.txt</a>, <a href="records/commit-log.csv">records/commit-log.csv</a> (every non-merge commit with date, hash, author and subject; 44 subjects that name a specific place or person are withheld)</p>
 <h3>Claims that come from Ian's written accounts</h3>
 <p>The nine cavers, their referrals, what they asked for, the Austin contributor and the 14.2 ft and 21.6 ft LiDAR returns are documented in Ian's two accounts, which are public here in full: <a href="records/Terra-Traction-Evidence.docx">Terra-Traction-Evidence.docx</a> and <a href="records/Terra-Experiments-Failures-and-Fixes.docx">Terra-Experiments-Failures-and-Fixes.docx</a>.</p>
 <h3>What has no record</h3>

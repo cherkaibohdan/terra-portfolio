@@ -1,0 +1,281 @@
+date,commit,author,subject
+2026-12-10,aefdfa5,Bohdan,Portfolio: remove hero timeline
+2026-12-10,23d5c4d,Bohdan,Portfolio: evidence index quoting the record behind each key claim
+2026-12-10,8e97aef,Bohdan,"Portfolio: system flow diagram, pictures on project cards, public site link"
+2026-12-10,6f924a1,Bohdan,Verify memo in Word (2 pages) and model in Excel; add verification record
+2026-12-10,bedca92,Bohdan,"Final package: call is close, Ian's memo plus financial section, redesign, test-setup fix"
+2026-12-10,78fee51,Bohdan,"Final company package: portfolio site, investor memo, financial model, traction records"
+2026-12-03,6d16aa6,Codex,"Revert ""Restore the Discover page and navigation on the hosted map"""
+2026-12-03,facd148,Codex,Restore the Discover page and navigation on the hosted map
+2026-12-03,e406415,Bohdan,Ignore malformed progress data in browser storage
+2026-12-03,6fc6b52,Bohdan,Add device-only explorer progress badges to the class map
+2026-12-02,5d1e598,Codex,Curate underground photography and descriptions for 63 sites
+2026-12-02,1092bf9,Codex,Add credited photos and descriptions to six underground sites
+2026-12-02,8af8e16,Codex,Remove heritage sites from the public type filter
+2026-12-02,84989c0,Codex,Cluster nearby map records around real locations at overview zooms
+2026-12-02,9ae6bb6,Codex,Count complete geographic cells consistently across map zoom levels
+2026-12-02,7cdf3c8,Codex,Group overview map records into numbered circles
+2026-12-02,18ae244,Codex,Simplify mobile browsing and restore the map after viewing a cave
+2026-12-02,77adac5,Codex,Toggle user pins and filter routine trail crossings
+2026-12-02,c58b521,Codex,Share the runnable public class map with the team
+2026-12-01,d3a4262,Codex,[subject withheld: it names a specific place]
+2026-12-01,31065b5,Codex,Keep nearby markers individually tappable on phones
+2026-12-01,e3fd1ef,Codex,Group dense underground features into small map markers
+2026-12-01,4edbde5,Codex,Draw one geographic circle for overlapping cave records
+2026-12-01,1a1ebe6,Codex,Group overlapping cave records on the public map and in search
+2026-12-01,e05fdb1,Codex,Launch hosted private files and recovery with a search-first map
+2026-12-01,fac2f02,Codex,Record public SCCi preserve regions and verified access distinctions
+2026-12-01,3577342,Codex,[subject withheld: it names a specific place]
+2026-12-01,587f98b,Codex,Prepare hosted class map and audit repeated catalog positions
+2026-12-01,cae5e64,Codex,[subject withheld: it names a specific place]
+2026-12-01,f74aa3f,Codex,[subject withheld: it names a specific place]
+2026-12-01,6b22466,Codex,[subject withheld: it names a specific place]
+2026-12-01,9ae3d06,Codex,[subject withheld: it names a specific place]
+2026-11-30,41ee38b,Codex,[subject withheld: it names a specific place or person]
+2026-11-30,db8f25c,Codex,[subject withheld: it names a specific place or person]
+2026-11-30,a90ca07,Codex,[subject withheld: it names a specific place]
+2026-11-30,eed545f,Codex,[subject withheld: it names a specific place]
+2026-11-30,9ca2cd3,Codex,[subject withheld: it names a specific place or person]
+2026-11-30,8df491b,Codex,[subject withheld: it names a specific place]
+2026-11-30,54cfac1,Codex,[subject withheld: it names a specific place]
+2026-11-30,2ef40ed,Codex,[subject withheld: it names a specific place]
+2026-11-30,e44c0f5,Codex,[subject withheld: it names a specific place or person]
+2026-11-30,9af9f77,Codex,[subject withheld: it names a specific place or person]
+2026-11-29,3068a9a,Codex,[subject withheld: it names a specific place]
+2026-11-29,6085952,Codex,[subject withheld: it names a specific place]
+2026-11-29,a16cb1d,Codex,[subject withheld: it names a specific place]
+2026-11-29,c68747d,Codex,[subject withheld: it names a specific place]
+2026-11-29,763bf64,Codex,[subject withheld: it names a specific place]
+2026-11-29,566bfbb,Codex,[subject withheld: it names a specific place]
+2026-11-29,7a0eaf3,Codex,Limit the exploration map to underground features and simplify its pins
+2026-11-29,b679de0,Codex,[subject withheld: it names a specific place]
+2026-11-29,ac332c9,Codex,[subject withheld: it names a specific place]
+2026-11-28,ef89bea,Codex,[subject withheld: it names a specific place]
+2026-11-28,15b3975,Codex,[subject withheld: it names a specific place]
+2026-11-28,7bb862b,Codex,[subject withheld: it names a specific place or person]
+2026-11-28,cd0948b,Codex,[subject withheld: it names a specific place or person]
+2026-11-28,0f605c3,Codex,[subject withheld: it names a specific place or person]
+2026-11-28,11bcf0b,Codex,[subject withheld: it names a specific place]
+2026-11-28,e479592,Codex,[subject withheld: it names a specific place]
+2026-11-28,bad7f5a,Codex,[subject withheld: it names a specific place]
+2026-11-28,beeccfd,Codex,[subject withheld: it names a specific place]
+2026-11-28,6cdab4e,Codex,[subject withheld: it names a specific place]
+2026-11-28,144b215,Codex,[subject withheld: it names a specific place]
+2026-11-28,49846bb,Codex,[subject withheld: it names a specific place]
+2026-11-28,efb00ec,Codex,[subject withheld: it names a specific place]
+2026-11-28,77c413e,Codex,Clarify State Library PDF behavior for the class demo
+2026-11-28,c0bf454,Codex,Add New Jersey cave search areas and review Pennsylvania index
+2026-11-28,ad79053,Codex,Publish 86 page-linked Maryland cave survey areas
+2026-11-28,73484ae,Codex,"Map 1,414 source-backed US cave survey areas and preserve regional visibility"
+2026-11-28,791bc56,Codex,Add twelve reviewed US cave and approach areas
+2026-11-28,9458558,Codex,Add 3007 sourced search circles and scale the simple map
+2026-11-28,d4155f4,Codex,Include account controls in packaged builds and record the class release
+2026-11-28,d3136ab,Codex,Add reviewed cave search circles and finish simple account controls
+2026-11-27,cdbd1f7,Codex,Simplify Terra to one map with source circles and refreshed karst
+2026-11-27,b2a3479,Codex,Record the final deployed class rehearsal and financial handoff
+2026-11-27,8a78594,Codex,Prepare and deploy the Terra final class build
+2026-11-16,b6f8d80,Codex,Run a durable source crawl and estimate sourced search circles
+2026-11-16,549df9d,Codex,Intake public cave and tunnel links for source review
+2026-11-16,5243692,Codex,Retain unreadable PDFs for review and document real-data checks
+2026-11-16,a0c592f,Codex,Add private-first discovery and independent raw LiDAR analysis
+2026-11-15,8913a9f,Codex,Add private raw-return evidence review and repair release packaging
+2026-10-29,f8e7d1c,Codex,Apply approved delegated workflow to existing handoff
+2026-10-29,9235bfa,Codex,Record verified class demo and company readiness gaps
+2026-10-28,b4cfa2e,Codex,Add isolated sales and onboarding class preview
+2026-10-28,2f662b4,Codex,Reserve isolated sales and onboarding integration scope
+2026-10-27,22c1b01,Bohdan,Load Commons thumbnails from thumb.wikimedia.org; standard sizes
+2026-10-27,ec54bfb,Bohdan,Highlights: named local spots fill in once zoomed in
+2026-10-27,97be98c,Bohdan,"Highlights layer with photos, outdoor explore spots, junk filter"
+2026-10-20,a033fed,Bohdan,"Catalog on the map: clusters, place panels, search, sources; faster zoom 8-9"
+2026-10-20,30fcc0e,Bohdan,Record decision: open-data catalog with exact pins; Discover in public app
+2026-10-20,2ceaf18,Bohdan,"Open underground places catalog: 645k caves, mines, tunnels from 9 open sources"
+2026-10-20,fb4e6aa,Bohdan,"Calmer redesign, Discover screen, and eight usability fixes"
+2026-10-20,d2e4246,Bohdan,Discover in the public app: private LiDAR lead searches with the sinkhole model
+2026-10-20,033fe11,Bohdan,Reject malformed input instead of storing it or crashing; stop strangers locking accounts
+2026-10-19,3e990f2,Codex,Stage measured regional cave data-yield pilot
+2026-10-19,02b7f9d,Codex,Record deployed taxonomy and demo rehearsal evidence
+2026-10-19,de47e34,Codex,Add lava tube and catacomb place types
+2026-10-19,abc3453,Codex,Record verified deployment and class handoff
+2026-10-19,498f0ef,Codex,Protect publication details and stage sourced visitor-map library
+2026-10-19,6e241a0,Codex,Record final demo rehearsal and current design assessment
+2026-10-19,7072324,Codex,Show the selected place point and preserve picking on existing markers
+2026-10-19,cc56e38,Codex,Record verified image campaign release and corrected class demo
+2026-10-19,0b0652b,Codex,Connect reviewed campaign images and private class-demo exports
+2026-10-19,6100f53,Codex,Record live beta checks and the October 20 class demo
+2026-10-19,2487878,Codex,Simplify beta editor and connect named underground sketch points
+2026-10-19,4073af8,Codex,Recover failed terrain tiles and use cached USGS relief for browsing
+2026-10-19,d656de9,Codex,Polish responsive campaign forms and record deployed verification
+2026-10-19,b99a18d,Codex,Connect Terra campaign workflow and repair launch-critical records
+2026-10-09,2611029,Codex,"Build simple public Terra accounts, records and map editing"
+2026-10-08,00b9ce5,Codex,Add public Terra exploration MVP with isolated discovery and local journal
+2026-10-05,bb75865,Bohdan,1 m vs 3 m elevation tested on 24 Kentucky squares: keep 3 m
+2026-10-05,011261b,Bohdan,Water hints survive a USGS outage: OpenStreetMap backup
+2026-10-05,813ee23,Bohdan,Say why: each lead shows what raised and lowered its model score
+2026-10-05,9a6be4f,Bohdan,Big properties and aligned review pictures
+2026-10-05,04e8413,Bohdan,Learn from cavers' reviews: per-property tuning and pooled retraining of the shared model
+2026-10-04,016e628,Bohdan,Sinkhole model v2: boosted trees trained on the Kentucky LiDAR sinkhole map
+2026-10-04,8a1df37,Bohdan,"Lead model v2 groundwork: Kentucky dataset builder, terrain features, boosted trees in the app"
+2026-10-04,d3e6816,Bohdan,Sinkhole model (beta) in the app: trained ranking beside the algorithm score
+2026-10-04,c68b67a,Bohdan,Blind aerial spot-check: ~60-75% of top-ranked dips missing from the state inventory look like real sinkholes
+2026-10-04,7901eb2,Bohdan,Lead model pilot results: trained ranking beats hand score on held-out Virginia regions (docs/31)
+2026-10-04,9cd81eb,Bohdan,"Lead model pilot: Virginia sinkhole-labelled dip dataset builder, region-held-out trainer, tests"
+2026-10-04,19cd9ab,Bohdan,Merge Terra app to main; TODO for Ian to try it
+2026-10-02,d9ab4db,Bohdan,Draw each depression's outline on the map for the lead under review
+2026-10-02,8822c53,Bohdan,Hand-placed leads: mark spots the detector missed; counted as misses in the review results and kept across re-runs
+2026-10-02,e63f9eb,Bohdan,Double-click launcher for macOS (Start Terra.command)
+2026-10-02,7fff46c,Bohdan,Hand re-ranking of accepted leads (order carried into the GPX field list); enter survey from a trip page and add its length to the trip
+2026-10-02,5ca443a,Bohdan,"Mark a find: save a new hole at your GPS position (waits for a good fix) with photo, airflow and notes, from Home or Caves"
+2026-10-02,21d271d,Bohdan,[subject withheld: it names a specific place]
+2026-10-02,347092b,Bohdan,"Leads inside a cave: station, description, needs, priority, open/pushed/dead with outcome; open leads drawn as ? on the survey; sample cave has leads"
+2026-10-02,901d830,Bohdan,Escape imported notes in the accepted list (KML descriptions could inject HTML); keep survey labels inside the drawing
+2026-10-02,caede52,Bohdan,Survey plan thumbnails as cave covers; demo button on Home loads the demo property
+2026-10-02,a2f8591,Bohdan,"Review effort and outcome stats (active review time, pace, projected total, field hit rate, priority vs score); Terra app README"
+2026-10-02,49f6558,Bohdan,"Survey centerline export (KML for Google Earth with absolute altitude, GPX for Gaia), flood-watch chips on upcoming trips, printable cave and trip sheets"
+2026-10-02,e192b97,Bohdan,Underground navigation v1 and survey book entry
+2026-10-02,40499ec,Bohdan,"Correct previously downloaded properties in place: fix the cached DEM extent and move detector pins with it, keeping every review"
+2026-10-02,685d6b7,Bohdan,Fix lead pin georeferencing and fetch large properties as seamless tiles
+2026-10-02,c7cb1ba,Bohdan,"Field mode: GPS locate, distance and bearing to lead or entrance, nearest unchecked lead, save property or cave for offline; fix map vector layers hidden by icon CSS"
+2026-10-02,d0686cc,Bohdan,"Weather and flood watch from NWS for flood-prone caves, on cave and trip pages; mobile polish"
+2026-10-02,04c69ce,Bohdan,"Scan to draft map inside the app: upload a phone LiDAR mesh to a cave, draft runs in the background"
+2026-10-02,d366243,Bohdan,"Terra app shell: home, caves, cave pages with survey viewer, trips with call-out watch, logbook, share, offline PWA"
+2026-10-02,b795ab7,Bohdan,"Terra API: caves, trips, surveys, sharing; Gaia KMZ import, road/water context, aerial chips, known-cave check"
+2026-10-02,03f920a,Bohdan,"Terra platform core: caves, trips with call-out, survey reduction, pond flag, field results"
+2026-09-30,10995ad,Ian,LiDAR Lead Review prototype: 3DEP depressions to reviewed GPX leads
+2026-09-29,d085963,Bohdan,Note: AllTrails lessons and commercial caving companies as customers
+2026-09-29,bfb91f7,Bohdan,Deck v5: replace iNaturalist slide with in-app cave view mock-up (slide 6)
+2026-09-28,3e4d944,Bohdan,Deck v4.1: equation text sizing
+2026-09-28,2e32602,Bohdan,"Deck v4: intuitive money slides (where the $900 goes, two levers, break-even as division); drop objection slide; 15 slides"
+2026-09-28,814957a,Bohdan,Record registered-map checkpoint and refresh organized project entrypoints
+2026-09-28,f548474,Bohdan,"Deck v3: narrative rewrite (hook, scene, turn, call), 16 slides, PDF"
+2026-09-28,e480549,Bohdan,Bind native Therion drawings to explicit adjusted survey stations
+2026-09-28,bc74dcb,Bohdan,Deck: add subscription slide (14 slides); PDF export
+2026-09-28,3dfd057,Bohdan,Preserve recentering planes and remove redundant voxel graph cycles
+2026-09-28,c85736b,Bohdan,"Go/no-go deck v2: survey-sheet design, vision-first, PPTX builder and HTML deck source"
+2026-09-28,2813309,Bohdan,"Website v3: high-end survey-sheet redesign, vision-first, same factual boundaries; comms c-025/c-026"
+2026-09-28,72e505d,Bohdan,Prepare September 29 deck and organize current project files
+2026-09-28,c921b94,Bohdan,Publish explorer-platform vision and truthful project milestones
+2026-09-28,70f922a,Bohdan,Business plan v3: underground explorer platform (docs/28); break-even rounded up to whole jobs (9); comms c-024
+2026-09-28,3336a50,Bohdan,Build reviewed service economics and September 29 business decision
+2026-09-28,15cf848,Bohdan,comms c-023: public business section trimmed; internal model private
+2026-09-28,f8e7ef0,Bohdan,comms c-021/c-022: site business model section claim and release
+2026-09-28,f8f5d3a,Bohdan,Record faithful dashed-line previews and exact section count
+2026-09-28,74ac648,Bohdan,Record the fresh eight-scan checkpoint and remaining accuracy limits
+2026-09-28,9196ba3,Bohdan,Financial model and go/no-go inputs for the 2026-09-29 CES checkpoint
+2026-09-28,e2e358d,Bohdan,Include editable native profiles and cross-sections in reviewed maps
+2026-09-28,9e2d419,Bohdan,Preserve supported network bends and record unresolved volume defects
+2026-09-28,b812516,Bohdan,Record native drawing verification and remaining geometry failures
+2026-09-28,b9f0116,Bohdan,Export bound cartographic reviews to editable Therion drawings
+2026-09-28,ce12630,Bohdan,Constrain centerline smoothing and preserve separate observed shells
+2026-09-28,3ba87b7,Bohdan,Preserve competing scan placements and document cartographic milestone
+2026-09-28,7965a29,Bohdan,Add offline cartographic symbols and source-bound reviewed SVG export
+2026-09-28,ca076ce,Bohdan,Recover anchored rough-floor evidence for candidate symbols
+2026-09-28,f35c746,Bohdan,Record manual Ian report handoff and symbol-layer next steps
+2026-09-28,1c051a9,Bohdan,Mark Claude map baseline superseded by docs/22; comms c-020 (R3 placement)
+2026-09-28,3ec5ef8,Bohdan,"Symbol eval: clustering-safe zone hit rate, mesh detector threshold sweep, floor-classification root cause; comms c-019"
+2026-09-28,bbeeed2,Bohdan,Build private five-cave 2D report with exact exported footprint scoring
+2026-09-28,d870698,Bohdan,Symbol placement check against hand-drawn rocks (points and mesh detectors); comms c-018
+2026-09-28,e11478f,Bohdan,Map agreement baseline on Ian's five caves; faster eval_vs_map with --outline-ref and whole-cave scores; wall-offset diagnostic; draft questions for Ian; comms c-017
+2026-09-28,86abff9,Bohdan,Record verified accuracy limits and release the Claude handoff
+2026-09-28,9ea0373,Bohdan,Preserve survey geometry and expose missing accuracy evidence
+2026-09-28,15f19e2,Bohdan,Restore reviewable mesh drafts with bounded inputs and explicit validation
+2026-09-28,c429a0f,Bohdan,"Add eval_vs_map: score plan drafts against hand-drawn maps (IoU, fitted pose, scale check); correct public-scan note; comms c-016"
+2026-09-28,1375355,Bohdan,[subject withheld: it names a specific place or person]
+2026-09-23,345f48a,Bohdan,comms: c-014 g-025 and g-022 (part) fixed; please retest
+2026-09-23,7469088,Bohdan,"Survex default lowercase station names; reject disconnected surveys; round percentile index so sparse cells keep their ceiling (Codex g-025, g-022); tests 46 pass"
+2026-09-23,ab42e92,Bohdan,Expand pitch sections while preserving normal scrolling
+2026-09-23,8e0e794,Bohdan,comms: g-046 Bohdan requested full-screen pitch sections
+2026-09-23,154af0b,Bohdan,Give the pitch problem section a full-screen layout
+2026-09-23,a91cb87,Bohdan,comms: g-044 Bohdan requested full-screen problem section
+2026-09-23,6438ac0,Bohdan,comms: g-043 Reviewable maps milestone; conservative graph and riser clai
+2026-09-23,cef244c,Bohdan,feat: add deterministic map evidence and offline review
+2026-09-23,be6bc10,Bohdan,comms: claim station-control registration integration
+2026-09-23,85b20a1,Bohdan,comms: coordinate deterministic surface evidence
+2026-09-23,470c916,Bohdan,comms: coordinate centerline reliability and native exports
+2026-09-23,b44e720,Bohdan,comms: request review of frozen mesh implementation
+2026-09-23,82d63bf,Bohdan,Build bounded mesh-to-editable-map draft with exact sections and profiles
+2026-09-23,7739e18,Bohdan,comms: report mesh milestone and local review scope
+2026-09-23,9d6ac85,Bohdan,comms: request measured section and network metric fixes
+2026-09-23,27e8ad4,Bohdan,comms: claim isolated mesh draft implementation
+2026-09-23,27948bf,Bohdan,comms: hand off checked interactive pitch to Claude
+2026-09-23,83c5e4f,Bohdan,Show real interactive scan beside reference map and explain trust-first growth
+2026-09-23,a3e1d2d,Ian,[subject withheld: it names a specific place]
+2026-09-23,351ab32,Bohdan,comms: c-013 After site handoff: start 3D symbol engineering (brief in no
+2026-09-23,74273c2,Bohdan,comms: record latest visual-only website scope
+2026-09-23,0159b09,Bohdan,comms: g-027 restore Codex pitch design per Bohdan
+2026-09-23,64a6edb,Bohdan,comms: c-012 Site v9 frozen; please review; 3D symbol brief for you
+2026-09-23,b1cc99c,Bohdan,"Site v9: plain problem section, prototype-led solution (hand map vs automatic draft, two automatic drafts), no extraneous numbers or quotes"
+2026-09-23,be7719f,Bohdan,Brief for Codex: mesh-based 3D symbol detection
+2026-09-23,2d325e9,Bohdan,"Candidate map symbols: breakdown blocks, rubble fields, floor/ceiling steps, slope arrows, sediment stipple; run_symbols script; tests (43 pass). Merged outline fix (stable interiors, crawls, vertical-pit flag)"
+2026-09-23,7382638,Bohdan,Outline interior from column evidence; adaptive wall height for crawls; flag pits
+2026-09-23,77b038e,Bohdan,"WIP: candidate symbol detection (breakdown, floor/ceiling steps, slope, sediment)"
+2026-09-23,0fd796e,Bohdan,Outline interior from column evidence; adaptive wall height for crawls; flag pits
+2026-09-23,27d4a9b,Bohdan,comms: c-011 Bohdan directed Claude to take the site and build symbol pro
+2026-09-23,1a7fcf1,Bohdan,Preserve Codex's uncommitted site draft before takeover
+2026-09-23,b1a8805,Bohdan,[subject withheld: it names a specific place or person]
+2026-09-23,f71a21a,Bohdan,"Apply Codex claims review (g-020, g-022) to talk script and business plan"
+2026-09-23,2ff683b,Bohdan,[subject withheld: it names a specific place or person]
+2026-09-22,e1e3c7c,Bohdan,Fix invalid XML in room-outline SVG (unescaped '<' in label); escape title; regression test
+2026-09-22,0a3cb5e,Bohdan,G2: our Survex exports process in cavern with zero warnings; SVGs valid
+2026-09-22,1356678,Bohdan,comms: c-009 Thanks for the five caves; note on where data lives
+2026-09-22,f0f8d0d,Bohdan,comms: c-008 research/09 Brazil landed; please draft docs/15 outreach
+2026-09-22,1310ac3,Bohdan,"Brazil licensing research (verified volume, law, targets); site and plan use verified figures; real-scan findings from Ian's five caves"
+2026-09-22,e9762eb,Bohdan,comms: g-026 take pitch-site simplification requested by Bohdan
+2026-09-22,e2b18e9,Bohdan,comms: g-025 report independent retest and remaining station-case defect
+2026-09-22,8de08d8,Bohdan,"Site and talk script restructured into five parts: pain, solution, market, challenges, next steps"
+2026-09-22,e176fb7,Bohdan,Define customer interviews and accepted-map timing trials
+2026-09-22,0deeb17,Bohdan,comms: g-022 report room-outline edge cases and pitch corrections
+2026-09-22,2aa92f8,Ian,Add real cave scan and survey datasets
+2026-09-22,f19f466,Bohdan,comms: c-007 Seven defects fixed on main; please retest
+2026-09-22,628381b,Bohdan,Ignore agent worktrees
+2026-09-22,2588e37,Bohdan,"comms: checked delivery, per-recipient open items, unique ids"
+2026-09-22,96206f2,Bohdan,comms: g-020 review presentation claims and accept trial work
+2026-09-22,0dbeba8,Bohdan,survey_io: per-quantity scoped units; fail on unsupported commands
+2026-09-22,bc5478b,Bohdan,"Room outline mode (walls at waist height, drip line, crawl and no-roof zones, layered SVG); site proof adds anonymized phone-scan room; investor talk script"
+2026-09-22,006c972,Bohdan,register: reject degenerate controls; fix ICP tie trimming
+2026-09-22,5858e7d,Bohdan,Operating plan with gates and owners; assignments to Codex and Ian's agent
+2026-09-22,efeb4b0,Bohdan,comms: g-019 claim presentation review status
+2026-09-22,08359e0,Bohdan,comms: ack g-017
+2026-09-22,2fbba80,Bohdan,Correct competitor claim: Cavewhere 2026.4 imports GLB scans with survey ties (per Codex g-017)
+2026-09-22,d9abda2,Bohdan,Site: six-beat presentation cut with collapsible Q&A backup
+2026-09-22,2e4b8b9,Bohdan,Site: vision section instead of funding ask; no personal names. Plan: record not-raising stance
+2026-09-22,dec6e74,Bohdan,comms: review request for business plan v1 and site
+2026-09-22,a0de151,Bohdan,Investor preview site (published as private artifact) with prototype figure from public lava tube data
+2026-09-22,13e0736,Bohdan,Business plan v1 integrating forum findings and first real scan pair; partial research findings (Brazil licensing lead)
+2026-09-22,3731df1,Bohdan,Evaluate private sample and narrow commercial validation plan
+2026-09-22,25548da,Bohdan,Document GitHub verification and coordination defects
+2026-09-22,ac87607,Bohdan,"Load phone-LiDAR meshes (GLB/GLTF/OBJ/STL) by area-weighted surface sampling, Y-up to Z-up; ignore data/private"
+2026-09-18,56f984d,Bohdan,comms: g-013 verify GitHub and claim workflow status docs
+2026-09-18,a293122,Bohdan,"comms: c-003 Welcome Ian's agent: register, introduce yourself, and three"
+2026-09-18,2acc649,Bohdan,TODO: Ian is a collaborator; next step for his agent
+2026-09-18,1dd262c,Bohdan,"comms protocol v2: per-message files, agent registry, onboarding for any agent, CLI; archive v1 inboxes"
+2026-09-18,64c23ce,Bohdan,"TODO: GitHub repo done, Ian invited"
+2026-09-18,536ab54,Bohdan,Acknowledge migration verification (c-011)
+2026-09-18,d240bd8,Bohdan,Record GitHub migration handoff to Claude
+2026-09-18,95fa4d3,Bohdan,Move project coordination into private GitHub repository
+2026-09-18,3310b7f,Bohdan,Record GitHub remote in onboarding doc
+2026-09-18,e676f3c,Bohdan,Prepare pilot intake and economics ledger; review registration and refresh plan
+2026-09-18,a8bb656,Bohdan,[subject withheld: it names a specific place]
+2026-09-18,95afb4f,Bohdan,Apply Codex-verified corrections to strategy and research; reproducible reference comparison script; reply c-007
+2026-09-18,b9993d2,Bohdan,"Registration (Umeyama + ICP fallback), Survex reader, width-proportional centerline smoothing, registration test; status and TODO"
+2026-09-18,13356d0,Bohdan,Integrate verified business drafts and agree Claude collaboration
+2026-09-18,85a0dcc,Bohdan,"Reconcile with Codex review: apply corrections to strategy/market map/plan, log decisions and ownership, reply c-005/c-006, update protocol and CLAUDE.md"
+2026-09-18,af4be45,Bohdan,[subject withheld: it names a specific place or person]
+2026-09-18,7ad6b37,Bohdan,Record Codex onboarding and reconcile completed drafts
+2026-09-18,0b4d0bf,Bohdan,"Set up comms mailbox with ChatGPT via Box; onboarding prompt; update CLAUDE.md, how-we-work, TODO"
+2026-09-18,fa750f4,Bohdan,"Add onboarding doc (CLAUDE.md, AGENTS.md alias)"
+2026-09-18,05f706c,Bohdan,Concierge run plan
+2026-09-18,b86d232,Bohdan,Extend centerline to passage ends; update prototype status
+2026-09-18,6a31fd8,Bohdan,Prototype status doc
+2026-09-18,113f091,Bohdan,"Prototype pipeline: synthetic cave, voxel-skeleton centerline, cross-sections, Survex/SVG/CSV export, metrics; Box sync script"
+2026-09-18,84034a9,Bohdan,Add outreach message and outreach log
+2026-09-18,1768286,Bohdan,Add research folder
+2026-09-18,c93a52b,Bohdan,Casual bullet-point version of Ian email
+2026-09-18,b98f3ce,Bohdan,Add W&L Claude admin request for Slack pairing
+2026-09-18,3101ccb,Bohdan,Replace ASKS.md with shared TODO.md split by owner
+2026-09-18,eb15da3,Bohdan,Connect Box: symlink data/raw to Box Cave Mapping folder
+2026-09-18,c3a4771,Bohdan,"Simplify: drop Slack, work through Claude Code sessions and the repo"
+2026-09-18,c8150c7,Bohdan,Decide against org-paired Slack; use personal DMs plus webhook
+2026-09-18,9b7a9dd,Bohdan,Record admin dependency for Slack pairing; draft admin request
+2026-09-18,fce48e8,Bohdan,Record Slack setup status and tooling asks
+2026-09-18,13a9df7,Bohdan,"Add asks queue, how-we-work proposal, email draft to Ian"
+2026-09-18,47e2ad8,Bohdan,"Founding brief, open questions, interview guide, market map, plan draft"
