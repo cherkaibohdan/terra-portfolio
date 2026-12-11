@@ -1,0 +1,20 @@
+Test run on 2026-12-10, branch claude/final-package
+
+== python -m pytest apps/public_explore -q
+297 passed, 1 warning in 32.44s
+
+== node --test apps/public_explore/test_*.cjs (per file)
+test_account_actions_ui.cjs: ℹ pass 3 ℹ fail 0 
+test_karst.cjs: ℹ pass 5 ℹ fail 0 
+test_map_grouping_live.cjs: ℹ pass 0 ℹ fail 1 
+test_map_grouping.cjs: ℹ pass 14 ℹ fail 0 
+test_site_footprint.cjs: ℹ pass 7 ℹ fail 0 
+test_site_groups.cjs: ℹ pass 6 ℹ fail 1 
+test_site_search.cjs: ℹ pass 11 ℹ fail 0 
+test_source_areas_ui.cjs: ℹ pass 16 ℹ fail 1 
+test_tiles.cjs: ℹ pass 4 ℹ fail 0 
+test_waypoints.cjs: ℹ pass 10 ℹ fail 0 
+
+Before the harness fix in this branch the same command gave 50 pass, 29 fail.
+Remaining failures: test_map_grouping_live needs a generated export folder passed as an argument;
+test_site_groups and test_source_areas_ui each have one test asserting the wide-zoom clustering that the Dec 2 overview feature replaced.

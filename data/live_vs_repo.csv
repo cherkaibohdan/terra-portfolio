@@ -1,0 +1,13 @@
+file,live_matches_team_branch,live_matches_gamify_branch,differing_lines_vs_team,note,checked
+app.js,yes,no,0,compared after normalizing Windows line endings,2026-12-10
+catalog.js,yes,yes,0,compared after normalizing Windows line endings,2026-12-10
+hosted-workspace.js,yes,yes,0,compared after normalizing Windows line endings,2026-12-10
+source_areas.js,yes,no,0,compared after normalizing Windows line endings,2026-12-10
+site_groups.js,yes,yes,0,compared after normalizing Windows line endings,2026-12-10
+karst_layers.js,yes,yes,0,compared after normalizing Windows line endings,2026-12-10
+waypoints.js,yes,yes,0,compared after normalizing Windows line endings,2026-12-10
+style.css,yes,yes,0,compared after normalizing Windows line endings,2026-12-10
+site_photos.js,yes,yes,0,compared after normalizing Windows line endings,2026-12-10
+austin_pin_cards.js,yes,yes,0,compared after normalizing Windows line endings,2026-12-10
+static-guest.js,yes,yes,0,compared after normalizing Windows line endings,2026-12-10
+tile_recovery.js,yes,yes,0,compared after normalizing Windows line endings,2026-12-10

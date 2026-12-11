@@ -1,0 +1,24 @@
+Verification of the final package, 2026-12-10
+
+Investor memo (portfolio/files/Terra-Investor-Memo.docx)
+  Opened in Microsoft Word: 2 pages, 933 words.
+  PDF copy (Terra-Investor-Memo.pdf): 2 pages.
+  Ian's text is unchanged; the "Bohdan add financial info here" line is replaced by
+  portfolio/data/memo_financial_section.txt (see scripts/build_final_memo.py).
+
+Financial model (portfolio/files/Terra-Financial-Model.xlsx)
+  Opened and recalculated in Microsoft Excel:
+    Checks!B15 "All checks pass" = TRUE
+    Base case: break-even paying individuals = 54.85 (rounds to 55); year-one cash result = -239.21;
+      margin per individual sale = 34.93; actual cost total = "unverified" (no invoices entered)
+    Bullish case: year-one cash result = 13,068.80
+  The same values were reproduced independently with the Python `formulas` package for all three scenarios.
+  The shipped file is the copy Excel saved, so previews show calculated values.
+
+Tests: see test-run-2026-12-10.txt (Python 297 of 297; Node 76 of 79).
+Live site versus repository: see ../data/live_vs_repo.csv (12 of 12 files match team/class-map-dec2).
+
+Known gaps, stated on the site:
+  - Actual costs (AI subscriptions, server, domain) have no invoices in the records. Left blank, not estimated.
+  - Per-person details for cavers C4-C9 were not recorded in the source account. Left as "not recorded".
+  - Live counts of accounts, pins and files are in the hosted database under Ian's account and were not read.

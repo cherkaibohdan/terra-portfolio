@@ -1,0 +1,9 @@
+measure,value,unit,scope,record
+Claude Code calls,156,calls,"Cave Mapping project folders on Bohdan's Mac, December 2026 only",~/.claude/projects/*Cave-Mapping*/*.jsonl
+Input tokens,312,tokens,same,same
+Output tokens,102248,tokens,same,same
+Cache-write tokens,1031409,tokens,same,same
+Cache-read tokens,12434568,tokens,same,same
+Model,claude-haiku-5-5,,same,same
+Earlier months (Sep-Nov),not available,,Logs are not on this machine; Ian's usage is on his machines,
+Runtime AI calls made by the Terra app,0,calls per customer action,The shipped app has no model API calls,apps/public_explore (no model client in requirements.txt)

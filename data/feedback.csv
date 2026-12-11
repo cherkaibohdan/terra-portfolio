@@ -1,0 +1,8 @@
+what_cavers_asked_for,status,what_we_did,record
+Type in coordinates instead of hunting on the map,Shipped,Direct coordinate entry for placing a pin,commit d3a4262 (2026-12-01) Add community pins and access cards
+See karst geology next to the terrain,Shipped,Karst layer from the USGS 2014 national compilation plus Virginia sinkhole polygons,commit cdbd1f7 (2026-11-27); docs/terra_karst_layers.md
+Hide community pins or the built-in database separately,Shipped,Separate toggles for user pins and catalog records,commit 77adac5 (2026-12-02)
+Import existing pins from Gaia,Shipped (earlier),Gaia KMZ/GPX import keeps pin colors,commit b795ab7 (2026-10-02)
+A legend and finer detail for the karst layer,Open,Not built,Terra-Traction-Evidence.docx
+Share pins privately inside a grotto,Open (top request),Not built. It was the top request and the most likely paid feature,Terra-Experiments-Failures-and-Fixes.docx
+Faster LiDAR tiles and more detail when zoomed out,Open,Retry and cached-terrain fallback shipped Oct 19; speed still a complaint,docs/32-class-launch-2026-10-19.md

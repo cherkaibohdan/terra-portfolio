@@ -1,0 +1,4 @@
+campaign,channel,status,date,invitations_sent,page_visit_rows,responses,qualified_responses,spend_usd,record
+terra-beta (free beta and feedback page),Landing page in the app,Published,2026-10-19,unknown,1 to 2 lifetime rows,0,0,0,docs/terra_launch_readiness.md; docs/terra_current_state.md
+terra-cavers-oct20 (image ad + copy for adult cavers),Studio campaign with image ad and copy bundle,Built and reviewed; never sent,2026-10-20,0 of 10 planned,0,0,0 of 3 targeted,0,docs/32-class-launch-2026-10-19.md
+Direct sharing by Ian (word of mouth),Text and phone,Done,mid-Nov 2026,3,not tracked,9,9 gave usable feedback,0,Terra-Traction-Evidence.docx
