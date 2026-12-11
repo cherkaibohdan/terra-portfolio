@@ -5,14 +5,14 @@ number,title,state,opened,merged,lines_added,lines_removed,files_changed
 4,Each lead says why the model scored it,MERGED,2026-10-05,2026-10-05,144,2,10
 5,Water hints: OpenStreetMap backup when USGS is down,MERGED,2026-10-05,2026-10-05,94,2,2
 6,"1 m vs 3 m elevation: tested, keep 3 m",MERGED,2026-10-05,2026-10-05,162,0,3
-7,Build public Terra beta and class demo workflows,OPEN,2026-10-19,,25428,1,127
-8,"Terra public app: Discover lead finder, open underground catalog, calmer design, fixes",OPEN,2026-10-20,,5216,275,23
-9,Review isolated sales and onboarding class preview,OPEN,2026-10-29,,2070,5,32
-10,Add private raw-return evidence review and launch fixes,OPEN,2026-11-16,,1091,14,24
-11,Add private-first discovery areas and raw LiDAR scanning,OPEN,2026-11-16,,4191,13,31
-12,Run a resumable source crawl and estimate sourced circles,OPEN,2026-11-16,,1141,125,18
-13,Prepare the Terra final class build,OPEN,2026-11-27,,470,19,14
-14,Put sourced search areas on Map and simplify the Terra beta,OPEN,2026-11-27,,1321,71,20
-15,Expand cave search circles and complete the simple class workflow,OPEN,2026-11-28,,2942,41,32
-16,Expand the public map to 3040 sourced search circles,OPEN,2026-11-28,,209043,468,184
-17,"Final company package: portfolio site, memo, model, traction records (call: close)",OPEN,2026-12-11,,2415,5,138
+7,Build public Terra beta and class demo workflows,MERGED,2026-10-19,2026-12-11,25428,1,127
+8,"Terra public app: Discover lead finder, open underground catalog, calmer design, fixes",MERGED,2026-10-20,2026-12-11,30369,1,137
+9,Review isolated sales and onboarding class preview,MERGED,2026-10-29,2026-12-11,32434,1,162
+10,Add private raw-return evidence review and launch fixes,MERGED,2026-11-16,2026-12-11,33513,3,175
+11,Add private-first discovery areas and raw LiDAR scanning,MERGED,2026-11-16,2026-12-11,37691,3,192
+12,Run a resumable source crawl and estimate sourced circles,MERGED,2026-11-16,2026-12-11,38707,3,197
+13,Prepare the Terra final class build,MERGED,2026-11-27,2026-12-11,39158,3,198
+14,Put sourced search areas on Map and simplify the Terra beta,MERGED,2026-11-27,2026-12-11,40408,3,207
+15,Expand cave search circles and complete the simple class workflow,MERGED,2026-11-28,2026-12-11,43309,3,223
+16,Expand the public map to 3040 sourced search circles,MERGED,2026-11-28,2026-12-11,251884,3,390
+17,"Final company package: portfolio site, memo, model, traction records (call: close)",MERGED,2026-12-11,2026-12-11,268317,22,853

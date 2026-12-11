@@ -18,7 +18,7 @@ from build_final_memo import paragraphs as memo_paragraphs  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 P = ROOT / "portfolio"
 REPO = "https://github.com/cherkaibohdan/cave-mapping"
-BR = "claude/final-package"
+BR = "main"
 APP = "https://terra-underground-map.cherishedmanta16.chatgpt.site/"
 OLD = "https://cave-mapping.cherkaibohdan.chatgpt.site/"
 
@@ -406,7 +406,7 @@ def page():
 <h3>Who built what</h3>
 <div class="scroll"><table><thead><tr><th>Who</th><th>What they did</th><th>Record</th></tr></thead><tbody>
 <tr><td><strong>Ian</strong></td><td>The caver, surveyor and technical lead. Brought the customer problem, the caving network and all nine reviewers. Found the public cave databases and imported them into the catalog. Directed the public map, the sourced search areas and the server through AI coding agents. Judged what is safe to publish. Wrote the memo and the traction and experiments accounts.</td><td>{pr(7)}, {pr(13)} to {pr(16)}, {blob("docs/terra_class_final_20261127.md")}</td></tr>
-<tr><td><strong>Bohdan</strong></td><td>The technical lead. Built the scan-to-map pipeline, the LiDAR lead finder and its trained sinkhole model, the Terra field app, the company website, the financial model and this site.</td><td>{pr(1)} to {pr(6)} (merged), {pr(8)}, {pr(17)}, {blob("docs/31-lead-model-pilot.md")}</td></tr>
+<tr><td><strong>Bohdan</strong></td><td>The technical lead. Built the scan-to-map pipeline, the LiDAR lead finder and its trained sinkhole model, the Terra field app, the company website, the financial model and this site.</td><td>{pr(1)} to {pr(6)}, {pr(8)}, {pr(17)}, {blob("docs/31-lead-model-pilot.md")}</td></tr>
 <tr><td><strong>Claude Code and Codex</strong></td><td>Wrote most of the code and tests, ran the research, reviewed each other's work, and deployed releases. A person approved direction, publication and anything touching a private location.</td><td>281 commits, 17 pull requests, agent messages in {blob("comms/messages", "comms/messages/")}</td></tr>
 </tbody></table></div>
 <p class="src">Commit authorship: 179 under Bohdan's name, 92 under Codex, 3 under Ian. Ian's work was mostly committed by the agents he directed, so the count understates it.</p>
@@ -527,7 +527,7 @@ def page():
 <div class="cols">
 <div class="card"><h4>What you get</h4><ul><li>All source, tests and history in one repository</li><li>A live map with 262,221 records and 4,781 sourced search areas</li><li>Written run instructions and release notes for every deploy</li><li>This package: memo, model, records</li></ul></div>
 <div class="card"><h4>What you must get from Ian</h4><ul><li>The ChatGPT hosting project that serves the live map</li><li>The server login, with the catalog database and backups</li><li>Introductions to the three cavers who still use it</li></ul></div>
-<div class="card"><h4>First week</h4><ul><li>Merge the team branch to main: ten pull requests are still open</li><li>Rewrite the last three failing browser-code tests</li><li>Move hosting to an account the company owns</li><li>Enter the server bill in the model's Actuals sheet</li></ul></div>
+<div class="card"><h4>First week</h4><ul><li>Rewrite the last three failing browser-code tests</li><li>Move hosting to an account the company owns</li><li>Enter the server bill in the model's Actuals sheet</li></ul></div>
 </div>
 </div></section>""")
 
@@ -585,7 +585,6 @@ def page():
 <tr><td>{OPN} <strong>LiDAR tiles load slowly</strong></td><td>Reviewers reported long waits when zoomed in. Not fixed</td></tr>
 <tr><td>{OPN} <strong>Private grotto sharing was never built</strong></td><td>It was the top request from reviewers</td></tr>
 <tr><td>{OPN} <strong>The scan-to-map pipeline misses its accuracy targets</strong></td><td>All four benchmark cases fail, with 11 known volume failures. Parked in September</td></tr>
-<tr><td>{OPN} <strong>Ten pull requests were never merged to main</strong></td><td>Main still holds the October 5 code. The live site runs from the team branch</td></tr>
 <tr><td>{OPN} <strong>Actual costs were never reconciled</strong></td><td>AI memberships are founder-stated at $200 a month each, with no receipts. The server bill is not in the records</td></tr>
 </tbody></table></div>
 </div></section>""")
@@ -606,7 +605,7 @@ def page():
 <li><a href="https://github.com/cherkaibohdan/terra-portfolio/tree/main/source">Source code and tests</a> (public): the apps, the pipeline, the test suites and the build scripts</li>
 <li><a href="{REPO}">Full GitHub repository</a>. It stays private because its history holds cave survey data and private locations, so links into it need an invitation from Bohdan</li>
 <li><a href="{REPO}/commits/{BR}">Version history</a>: 281 commits from September 18 to December 3, 2026. Readable without access: the <a href="records/commit-log.csv">full commit log</a>, with place names withheld</li>
-<li><a href="{REPO}/pulls?q=is%3Apr">All 17 pull requests</a>: 6 merged, 11 open</li>
+<li><a href="{REPO}/pulls?q=is%3Apr">All 17 pull requests</a>, all merged to main on December 10</li>
 <li><a href="{REPO}/actions">Automated test runs</a> and the <a href="records/test-run-2026-12-10.txt">December 10 test run</a> and <a href="records/verification-2026-12-10.txt">verification notes</a></li>
 <li><a href="https://github.com/cherkaibohdan/terra-portfolio">This site's source, records and build scripts</a> (public)</li></ul></div>
 </div>
