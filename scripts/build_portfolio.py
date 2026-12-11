@@ -409,7 +409,7 @@ def page():
 <tr><td><strong>Bohdan</strong></td><td>The technical lead. Built the scan-to-map pipeline, the LiDAR lead finder and its trained sinkhole model, the Terra field app, the company website, the financial model and this site.</td><td>{pr(1)} to {pr(6)}, {pr(8)}, {pr(17)}, {blob("docs/31-lead-model-pilot.md")}</td></tr>
 <tr><td><strong>Claude Code and Codex</strong></td><td>Wrote most of the code and tests, ran the research, reviewed each other's work, and deployed releases. A person approved direction, publication and anything touching a private location.</td><td>About 290 commits, 17 pull requests, agent messages in {blob("comms/messages", "comms/messages/")}</td></tr>
 </tbody></table></div>
-<p class="src">Commit authorship on December 10: about 190 under Bohdan's name (mostly written by Claude Code), 92 under Codex, 3 under Ian. Exact counts are in <a href="records/commit-stats.txt">records/commit-stats.txt</a>. Ian's work was mostly committed by the agents he directed, so the count understates it.</p>
+<p class="src">Commit authorship on December 10: about 200 under Bohdan's name (mostly written by Claude Code), 92 under Codex, 3 under Ian. Exact counts are in <a href="records/commit-stats.txt">records/commit-stats.txt</a>. Ian's work was mostly committed by the agents he directed, so the count understates it.</p>
 </div></section>""")
 
     # ---------------- model

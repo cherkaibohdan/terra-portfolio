@@ -79,7 +79,7 @@ def main():
     authors = sh("git", "shortlog", "-sn", "--all", "--no-merges")
     authors = "\n".join("  " + re.sub(r"^\s*(\d+)\s+(\S+).*$", r"\1  \2", a) for a in authors.strip().split("\n"))
     stats = [
-        "Commit statistics for cherkaibohdan/cave-mapping (private), generated 2026-12-10",
+        "Commit statistics for cherkaibohdan/cave-mapping, generated 2026-12-10",
         "",
         f"All commits on all branches (git rev-list --all --count): {sh('git', 'rev-list', '--all', '--count').strip()}",
         f"Non-merge commits: {len(days)}",
