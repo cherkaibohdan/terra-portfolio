@@ -85,11 +85,17 @@ h3{font-weight:700;font-size:1.22rem;margin:3rem 0 .6rem;letter-spacing:-.008em}
 h4{font-weight:700;font-size:.98rem;margin:0 0 .45rem}
 .ask{color:var(--mute);font-size:.95rem;margin:0 0 2.2rem;max-width:44rem}
 .lede{font-family:"Newsreader",Georgia,serif;font-size:1.42rem;line-height:1.45;max-width:35rem;color:#d6e2de}
-.hero{position:relative;overflow:hidden;padding:4.5rem 0 5rem;border-bottom:1px solid var(--line)}
-.hero .contours{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
-.hero .wrap{position:relative}
-.hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3.5rem;align-items:center}
+.hero{position:relative;overflow:hidden;min-height:min(92vh,920px);display:flex;align-items:flex-end;padding:7rem 0 4.2rem;background:#060d11;border-bottom:1px solid var(--line)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,13,17,.82) 0%,rgba(6,13,17,.35) 36%,rgba(6,13,17,0) 56%),linear-gradient(0deg,rgba(6,13,17,.9) 0%,rgba(6,13,17,0) 30%)}
+.hero .wrap{position:relative;flex:1 1 auto;min-width:0;box-sizing:border-box}
+.hero h1{font-size:clamp(2.7rem,6.2vw,5.6rem);line-height:.98;max-width:9.5em;margin-bottom:1.6rem;text-shadow:0 2px 40px rgba(6,13,17,.9)}
+.hero .lede{max-width:30em;text-shadow:0 1px 20px rgba(6,13,17,.9)}
 .hero .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+.hero .lightnote{font-size:.78rem;color:var(--mute);margin:2.2rem 0 0;opacity:.8}
+.intro{padding:4rem 0 4.5rem;border-bottom:1px solid var(--line)}
+.intro .verdict{margin-top:0}
+.intro .shot{margin-top:3rem}
 .shot{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(0,0,0,.75),0 0 0 6px rgba(76,195,164,.07);background:var(--panel)}
 .shot img{display:block;width:100%;height:auto}
 figcaption{font-size:.8rem;color:var(--mute);padding:.6rem .9rem;border-top:1px solid var(--line)}
@@ -171,8 +177,8 @@ details>.src{padding:.6rem 1.2rem 0}
 @media (max-width:900px){.flow{grid-template-columns:1fr;gap:.9rem}.flow .step:not(:last-child)::after{display:none}}
 footer{padding:2.6rem 0 4rem;font-size:.84rem;color:var(--mute)}
 footer p{max-width:46rem}
-@media (max-width:900px){.hero .grid,.verdict{grid-template-columns:1fr;gap:1.6rem}.tl{grid-template-columns:1fr 1fr;row-gap:1.4rem}.tl::before{display:none}
-section{padding:3.6rem 0}header.bar .btn{display:none}.hero{padding-top:3rem}}
+@media (max-width:900px){.verdict{grid-template-columns:1fr;gap:1.6rem}.tl{grid-template-columns:1fr 1fr;row-gap:1.4rem}.tl::before{display:none}
+section{padding:3.6rem 0}header.bar .btn{display:none}.hero{min-height:86vh;padding-bottom:3rem}.hero .shade{background:linear-gradient(0deg,rgba(6,13,17,.96) 0%,rgba(6,13,17,.55) 55%,rgba(6,13,17,.15) 100%)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{header.bar{display:none}}
 """
@@ -182,6 +188,52 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 REC = '<span class="chip rec">Record</span>'
 ASM = '<span class="chip asm">Assumption</span>'
 OPN = '<span class="chip open">Open</span>'
+
+
+def hero_script():
+    """Canvas animation: a dot map of North America with lights that bloom at random."""
+    land = (P / "data" / "hero_land.json").read_text()
+    return "<script>(function(){var L=" + land + ";" + HERO_JS + "})();</script>"
+
+
+HERO_JS = r"""
+var cv=document.getElementById('lights');if(!cv||!cv.getContext)return;
+var ctx=cv.getContext('2d'),dots=[],i,j,c;
+for(i=0;i<L.runs.length;i++){var r=L.runs[i];for(j=0;j<r.length;j+=2)for(c=r[j];c<r[j]+r[j+1];c++)dots.push([c,i]);}
+var W,H,s,ox,oy,base=document.createElement('canvas'),dpr=1;
+var COL=[[76,195,164],[76,195,164],[76,195,164],[240,169,43],[214,240,232]];
+function sprite(rgb){var k=document.createElement('canvas');k.width=k.height=128;var g=k.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);
+gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.07,'rgba('+rgb+',.95)');gr.addColorStop(.25,'rgba('+rgb+',.32)');gr.addColorStop(.6,'rgba('+rgb+',.07)');gr.addColorStop(1,'rgba('+rgb+',0)');
+g.fillStyle=gr;g.fillRect(0,0,128,128);return k;}
+var SP=COL.map(function(c){return sprite(c.join(','));});
+function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+s=W<800?H/L.rows*.8:Math.max(H/L.rows*1.04,W*.8/L.cols);
+ox=W<800?(W-L.cols*s)*.7:(W-L.cols*s)+s*4;oy=W<800?-s*8:(H-L.rows*s)*.5;
+base.width=cv.width;base.height=cv.height;var b=base.getContext('2d');b.setTransform(dpr,0,0,dpr,0,0);b.fillStyle='rgba(134,186,180,.46)';
+var rad=Math.max(.75,s*.17);for(var n=0;n<dots.length;n++){var x=ox+(dots[n][0]+.5)*s,y=oy+(dots[n][1]+.5)*s;if(x<-4||y<-4||x>W+4||y>H+4)continue;b.beginPath();b.arc(x,y,rad,0,6.2832);b.fill();}}
+var lights=[];
+function spawn(now,age){var d;if(lights.length&&Math.random()<.3){var p=lights[(Math.random()*lights.length)|0],t=0;
+do{d=dots[(Math.random()*dots.length)|0];t++;}while(t<40&&(Math.abs(d[0]-p.c)>7||Math.abs(d[1]-p.r)>7));}
+else d=dots[(Math.random()*dots.length)|0];
+var x=ox+(d[0]+.5)*s,y=oy+(d[1]+.5)*s;if(x<0||y<0||x>W||y>H)return;
+var k=(Math.random()*COL.length)|0;lights.push({c:d[0],r:d[1],k:k,t0:now-(age||0),life:2600+Math.random()*3800,z:.55+Math.random()*Math.random()*1.9});}
+function draw(now){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(base,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
+ctx.globalCompositeOperation='lighter';
+for(var n=lights.length-1;n>=0;n--){var l=lights[n],a=(now-l.t0)/l.life;if(a>=1){lights.splice(n,1);continue;}
+var x=ox+(l.c+.5)*s,y=oy+(l.r+.5)*s,up=Math.min(1,(now-l.t0)/320),e=up*up*(3-2*up)*Math.pow(1-a,1.6);
+var R=s*(2.2+5.5*l.z)*(.55+.45*up);ctx.globalAlpha=e;ctx.drawImage(SP[l.k],x-R,y-R,2*R,2*R);
+var ra=(now-l.t0)/1100;if(ra<1){ctx.globalAlpha=(1-ra)*.5;ctx.strokeStyle='rgb('+COL[l.k].join(',')+')';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,s*(.6+ra*4.2*l.z),0,6.2832);ctx.stroke();}}
+ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
+var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,on=true,last=0,acc=0;
+function frame(now){if(!on)return;var dt=Math.min(now-last,100);last=now;acc+=dt;var gap=W<800?170:95;while(acc>gap){acc-=gap;spawn(now);}draw(now);requestAnimationFrame(frame);}
+function start(){size();lights=[];var now=performance.now();for(var n=0;n<(still?90:45);n++)spawn(now,400+Math.random()*1800);
+if(still){draw(now);return;}last=now;requestAnimationFrame(frame);}
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();if(still)draw(performance.now());},150);});
+if(!still&&'IntersectionObserver' in window)new IntersectionObserver(function(en){var v=en[0].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(frame);}else if(!v)on=false;}).observe(cv);
+document.addEventListener('visibilitychange',function(){if(still)return;if(document.hidden)on=false;else if(!on){on=true;last=performance.now();requestAnimationFrame(frame);}});
+start();
+"""
+
 
 
 def contours():
@@ -286,18 +338,20 @@ def page():
 
     S = []
     S.append(f"""
-<div class="hero" id="top">{contours()}<div class="wrap">
-<div class="grid"><div>
+<div class="hero" id="top"><canvas id="lights" aria-hidden="true"></canvas><div class="shade"></div><div class="wrap">
 <h1>A map for people who go underground.</h1>
 <p class="lede">Terra puts LiDAR terrain, karst geology, 262,221 public cave and mine records, and a caver's own private pins on one map.</p>
 <div class="actions"><a class="btn" href="{APP}">Open the live map</a><a class="btn quiet" href="#memo">Read the memo</a><a class="btn quiet" href="files/Terra-Financial-Model.xlsx">Get the model</a></div>
-</div>
-<figure class="shot"><a href="{APP}"><img src="assets/terra-map.png" width="1400" height="875" alt="The Terra map of North America. Round teal markers count catalog records by region, such as 41,917 in the Southwest and 22,067 in the Appalachians. Amber diamonds mark pins that users added."></a>
-<figcaption>The live app on December 10, 2026. Teal circles count public records. Amber diamonds are pins users chose to share.</figcaption></figure></div>
+<p class="lightnote">The lights are random. They are not cave locations.</p>
+</div></div>
+<div class="intro"><div class="wrap">
 <div class="verdict"><div><p class="call">Our call</p><strong>Close.</strong></div>
 <div><p>Terra works, and three cavers still keep their pins in it. We are closing it anyway. The cavers most worth serving oppose publishing cave locations, the whole market is about 10,000 people, and breaking even would take 14% of them.</p>
 <p>This site is the full company package: what we built, what the records show, and what someone would need to pick it up.</p></div></div>
 <p class="key">How to read this site: {REC} a file, commit or log backs the claim. {ASM} our estimate, not a result. {OPN} broken, unverified or missing, and we say so. The main repository is private, so the <a href="evidence.html">evidence index</a> quotes the exact line behind each key claim.</p>
+<figure class="shot"><a href="{APP}"><img src="assets/terra-map.png" width="1400" height="875" alt="The Terra map of North America. Round teal markers count catalog records by region, such as 41,917 in the Southwest and 22,067 in the Appalachians. Amber diamonds mark pins that users added."></a>
+<figcaption>The live app on December 10, 2026. Teal circles count public records. Amber diamonds are pins users chose to share.</figcaption></figure>
+{hero_script()}
 </div></div>""")
 
     # ---------------- memo

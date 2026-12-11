@@ -31,11 +31,17 @@ h3{font-weight:700;font-size:1.22rem;margin:3rem 0 .6rem;letter-spacing:-.008em}
 h4{font-weight:700;font-size:.98rem;margin:0 0 .45rem}
 .ask{color:var(--mute);font-size:.95rem;margin:0 0 2.2rem;max-width:44rem}
 .lede{font-family:"Newsreader",Georgia,serif;font-size:1.42rem;line-height:1.45;max-width:35rem;color:#d6e2de}
-.hero{position:relative;overflow:hidden;padding:4.5rem 0 5rem;border-bottom:1px solid var(--line)}
-.hero .contours{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
-.hero .wrap{position:relative}
-.hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3.5rem;align-items:center}
+.hero{position:relative;overflow:hidden;min-height:min(92vh,920px);display:flex;align-items:flex-end;padding:7rem 0 4.2rem;background:#060d11;border-bottom:1px solid var(--line)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,13,17,.82) 0%,rgba(6,13,17,.35) 36%,rgba(6,13,17,0) 56%),linear-gradient(0deg,rgba(6,13,17,.9) 0%,rgba(6,13,17,0) 30%)}
+.hero .wrap{position:relative;flex:1 1 auto;min-width:0;box-sizing:border-box}
+.hero h1{font-size:clamp(2.7rem,6.2vw,5.6rem);line-height:.98;max-width:9.5em;margin-bottom:1.6rem;text-shadow:0 2px 40px rgba(6,13,17,.9)}
+.hero .lede{max-width:30em;text-shadow:0 1px 20px rgba(6,13,17,.9)}
 .hero .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+.hero .lightnote{font-size:.78rem;color:var(--mute);margin:2.2rem 0 0;opacity:.8}
+.intro{padding:4rem 0 4.5rem;border-bottom:1px solid var(--line)}
+.intro .verdict{margin-top:0}
+.intro .shot{margin-top:3rem}
 .shot{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(0,0,0,.75),0 0 0 6px rgba(76,195,164,.07);background:var(--panel)}
 .shot img{display:block;width:100%;height:auto}
 figcaption{font-size:.8rem;color:var(--mute);padding:.6rem .9rem;border-top:1px solid var(--line)}
@@ -117,25 +123,63 @@ details>.src{padding:.6rem 1.2rem 0}
 @media (max-width:900px){.flow{grid-template-columns:1fr;gap:.9rem}.flow .step:not(:last-child)::after{display:none}}
 footer{padding:2.6rem 0 4rem;font-size:.84rem;color:var(--mute)}
 footer p{max-width:46rem}
-@media (max-width:900px){.hero .grid,.verdict{grid-template-columns:1fr;gap:1.6rem}.tl{grid-template-columns:1fr 1fr;row-gap:1.4rem}.tl::before{display:none}
-section{padding:3.6rem 0}header.bar .btn{display:none}.hero{padding-top:3rem}}
+@media (max-width:900px){.verdict{grid-template-columns:1fr;gap:1.6rem}.tl{grid-template-columns:1fr 1fr;row-gap:1.4rem}.tl::before{display:none}
+section{padding:3.6rem 0}header.bar .btn{display:none}.hero{min-height:86vh;padding-bottom:3rem}.hero .shade{background:linear-gradient(0deg,rgba(6,13,17,.96) 0%,rgba(6,13,17,.55) 55%,rgba(6,13,17,.15) 100%)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{header.bar{display:none}}
 </style></head><body>
 <header class="bar"><div class="in"><a class="brand" href="#top"><i></i>Terra</a><nav aria-label="Sections"><a href="#memo">Investor memo</a><a href="#model">Financial model</a><a href="#traction">Traction records</a><a href="#system">System map</a><a href="#experiments">Experiments and fixes</a><a href="#code">Code and live links</a></nav><a class="btn" href="https://terra-underground-map.cherishedmanta16.chatgpt.site/">Open the live map</a></div></header>
 <main>
-<div class="hero" id="top"><svg class="contours" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#223a43" stroke-width="1.2"><polyline points="0,60 50,82 100,96 150,100 200,94 250,84 300,76 350,74 400,76 450,78 500,73 550,60 600,40 650,22 700,11 750,13 800,25 850,43 900,60 950,69 1000,71 1050,69 1100,70 1150,76 1200,88 1250,99 1300,104 1350,97 1400,80"/><polyline points="0,153 50,164 100,163 150,153 200,142 250,134 300,133 350,135 400,135 450,128 500,113 550,94 600,78 650,72 700,79 750,95 800,114 850,130 900,137 950,137 1000,134 1050,135 1100,142 1150,153 1200,162 1250,162 1300,151 1350,131 1400,108"/><polyline points="0,229 50,223 100,211 150,199 200,192 250,191 300,193 350,191 400,182 450,166 500,148 550,136 600,136 650,147 700,166 750,186 800,199 850,204 900,202 950,199 1000,201 1050,208 1100,217 1150,223 1200,219 1250,204 1300,182 1350,160 1400,146"/><polyline points="0,282 50,268 100,256 150,250 200,250 250,250 300,247 350,236 400,220 450,205 500,197 550,202 600,217 650,238 700,257 750,268 800,269 850,266 900,263 950,265 1000,272 1050,279 1100,281 1150,273 1200,255 1250,232 1300,213 1350,203 1400,205"/><polyline points="0,323 50,312 100,307 150,308 200,308 250,303 300,291 350,276 400,263 450,261 500,270 550,289 600,311 650,328 700,335 750,334 800,329 850,326 900,328 950,335 1000,340 1050,338 1100,326 1150,306 1200,284 1250,268 1300,262 1350,268 1400,281"/><polyline points="0,368 50,364 100,366 150,365 200,359 250,347 300,333 350,324 400,326 450,340 500,362 550,383 600,397 650,401 700,397 750,391 800,388 850,390 900,396 950,399 1000,394 1050,379 1100,357 1150,337 1200,324 1250,324 1300,334 1350,349 1400,362"/><polyline points="0,422 50,424 100,423 150,416 200,404 250,392 300,388 350,395 400,412 450,435 500,455 550,465 600,466 650,459 700,452 750,449 800,452 850,456 900,456 950,448 1000,430 1050,409 1100,391 1150,383 1200,388 1250,402 1300,418 1350,430 1400,435"/><polyline points="0,482 50,481 100,473 150,462 200,453 250,453 300,465 350,485 400,508 450,525 500,532 550,528 600,520 650,512 700,510 750,512 800,515 850,512 900,501 950,482 1000,462 1050,448 1100,445 1150,454 1200,471 1250,488 1300,498 1350,502 1400,500"/><polyline points="0,539 50,532 100,522 150,517 200,521 250,536 300,559 350,580 400,594 450,596 500,589 550,579 600,571 650,569 700,571 750,572 800,567 850,554 900,534 950,516 1000,507 1050,509 1100,523 1150,541 1200,558 1250,566 1300,568 1350,566 1400,567"/><polyline points="0,592 50,584 100,582 150,591 200,609 250,632 300,651 350,661 400,659 450,649 500,637 550,629 600,628 650,630 700,629 750,622 800,607 850,588 900,573 950,568 1000,576 1050,593 1100,612 1150,627 1200,634 1250,633 1300,631 1350,632 1400,639"/><polyline points="0,647 50,649 100,662 150,682 200,704 250,720 300,725 350,719 400,706 450,694 500,687 550,686 600,688 650,686 700,676 750,660 800,643 850,632 900,632 950,645 1000,664 1050,684 1100,697 1150,701 1200,698 1250,696 1300,697 1350,704 1400,713"/></g><g fill="none" stroke="#2f5b54" stroke-width="1.2"><ellipse cx="250" cy="560" rx="105" ry="70" transform="rotate(-14 250 560)"/><ellipse cx="250" cy="560" rx="72" ry="48" transform="rotate(-14 250 560)"/><ellipse cx="250" cy="560" rx="42" ry="28" transform="rotate(-14 250 560)"/><ellipse cx="250" cy="560" rx="16" ry="11" transform="rotate(-14 250 560)"/></g></svg><div class="wrap">
-<div class="grid"><div>
+<div class="hero" id="top"><canvas id="lights" aria-hidden="true"></canvas><div class="shade"></div><div class="wrap">
 <h1>A map for people who go underground.</h1>
 <p class="lede">Terra puts LiDAR terrain, karst geology, 262,221 public cave and mine records, and a caver's own private pins on one map.</p>
 <div class="actions"><a class="btn" href="https://terra-underground-map.cherishedmanta16.chatgpt.site/">Open the live map</a><a class="btn quiet" href="#memo">Read the memo</a><a class="btn quiet" href="files/Terra-Financial-Model.xlsx">Get the model</a></div>
-</div>
-<figure class="shot"><a href="https://terra-underground-map.cherishedmanta16.chatgpt.site/"><img src="assets/terra-map.png" width="1400" height="875" alt="The Terra map of North America. Round teal markers count catalog records by region, such as 41,917 in the Southwest and 22,067 in the Appalachians. Amber diamonds mark pins that users added."></a>
-<figcaption>The live app on December 10, 2026. Teal circles count public records. Amber diamonds are pins users chose to share.</figcaption></figure></div>
+<p class="lightnote">The lights are random. They are not cave locations.</p>
+</div></div>
+<div class="intro"><div class="wrap">
 <div class="verdict"><div><p class="call">Our call</p><strong>Close.</strong></div>
 <div><p>Terra works, and three cavers still keep their pins in it. We are closing it anyway. The cavers most worth serving oppose publishing cave locations, the whole market is about 10,000 people, and breaking even would take 14% of them.</p>
 <p>This site is the full company package: what we built, what the records show, and what someone would need to pick it up.</p></div></div>
 <p class="key">How to read this site: <span class="chip rec">Record</span> a file, commit or log backs the claim. <span class="chip asm">Assumption</span> our estimate, not a result. <span class="chip open">Open</span> broken, unverified or missing, and we say so. The main repository is private, so the <a href="evidence.html">evidence index</a> quotes the exact line behind each key claim.</p>
+<figure class="shot"><a href="https://terra-underground-map.cherishedmanta16.chatgpt.site/"><img src="assets/terra-map.png" width="1400" height="875" alt="The Terra map of North America. Round teal markers count catalog records by region, such as 41,917 in the Southwest and 22,067 in the Appalachians. Amber diamonds mark pins that users added."></a>
+<figcaption>The live app on December 10, 2026. Teal circles count public records. Amber diamonds are pins users chose to share.</figcaption></figure>
+<script>(function(){var L={"cols":230,"rows":168,"runs":[[79,22,123,4,134,7,144,5,154,11,193,22],[72,1,78,25,123,7,133,4,139,1,142,1,146,2,150,3,154,8,163,1,193,3,197,17],[70,6,77,27,122,9,193,2,198,15],[68,37,121,10,152,2,159,2,163,7,198,15],[69,37,122,5,128,5,140,2,146,4,151,4,158,2,161,5,168,4,196,1,198,14],[65,1,68,39,122,4,128,7,136,1,138,4,146,2,151,4,157,3,161,5,167,5,174,2,196,1,198,16],[68,1,70,38,109,2,112,4,117,1,128,10,139,2,144,5,151,2,157,3,162,17,197,17],[68,43,112,6,130,8,139,2,146,4,151,2,157,24,197,1,200,15],[68,50,120,1,128,14,147,2,151,2,157,22,180,2,198,17],[70,49,120,1,122,1,132,10,150,4,160,8,169,12,199,16],[69,55,128,5,134,8,150,4,158,11,172,10,199,15],[69,57,129,15,150,5,160,1,174,12,201,14],[68,59,131,14,150,5,162,4,173,1,175,14,202,1,204,11],[42,1,70,60,132,7,140,3,148,2,153,4,163,4,172,2,175,14,203,13],[71,60,132,5,139,1,141,3,147,4,153,4,158,1,162,3,172,2,177,12,204,13],[72,10,84,45,137,2,149,2,153,7,162,4,172,2,177,6,186,2,206,11],[47,1,72,8,82,2,85,50,138,3,148,3,152,7,162,5,177,6,188,1,207,5,213,4],[50,2,71,6,81,56,138,6,145,2,149,11,161,6,176,8,209,3,214,3],[52,2,55,1,57,3,69,9,81,5,88,49,138,13,152,14,176,11],[59,5,65,11,80,3,84,1,88,77,176,11],[63,1,66,2,77,1,85,1,88,74,164,1,173,1,175,14],[74,3,89,73,163,1,172,16],[64,1,73,4,89,70,160,1,163,2,172,3,179,5,186,3],[92,70,163,4,181,5,189,1],[93,68,162,6,182,6],[94,67,163,3,167,3,182,1,185,1],[94,64,162,4],[95,61,164,1,178,2],[96,62,167,1,173,9,191,1],[96,1,98,59,166,2,171,1,174,10,191,2],[96,59,171,1,175,10,191,2],[98,57,175,10,192,3],[97,2,100,54,175,11,191,4],[100,54,175,12,191,6],[97,1,99,1,101,52,176,12,190,7],[97,1,100,53,175,24],[97,56,175,24],[101,52,175,24],[98,1,100,53,176,26],[98,2,101,52,177,30],[98,2,101,54,178,30],[99,2,102,53,178,27,206,5],[100,56,179,25,205,6],[102,54,179,25,205,7],[97,2,101,55,158,1,174,2,179,33],[97,1,101,61,174,2,179,33],[100,63,178,33,212,1],[97,1,101,64,177,33,212,1],[102,65,168,3,176,33,212,1],[101,1,103,69,176,33,212,1],[103,1,105,67,177,31,212,1,214,1,217,2],[102,70,177,31,212,6],[103,69,177,30,212,8],[103,71,178,26,212,8],[102,71,174,1,178,23,212,10],[101,1,104,70,178,21,202,4,211,7,221,2],[101,73,178,20,212,4,218,1],[102,74,177,1,179,19,212,1,218,1],[102,3,106,92,199,4],[103,2,107,90,198,5],[103,3,107,89,197,7],[104,3,108,88,197,6,210,1],[105,2,108,87,196,7,210,3],[106,1,108,87,196,8,208,1,210,1,212,1],[105,2,108,97,206,1,208,1,211,1],[105,89,195,12,208,4],[105,2,108,97,206,5],[104,102,207,3],[104,100,205,4],[104,87,192,11,205,2],[104,98,205,2],[104,97,204,3],[103,96,205,1],[103,97],[102,97],[102,96],[102,96],[101,97],[101,97],[100,98,199,1],[101,99],[100,97],[100,96],[100,95,196,1],[99,96],[99,94],[100,94],[99,95],[99,95],[99,91,191,2],[100,92],[100,93],[100,2,103,87,192,1],[100,91,192,1],[100,91,192,1],[9,1,101,90],[101,90],[101,92],[101,91],[102,91],[102,91],[102,90],[13,1,102,91],[104,87],[103,1,105,85],[12,2,106,84],[12,2,107,81],[12,2,108,80],[108,80],[108,79],[108,78],[109,76],[108,4,113,72],[109,3,114,71],[109,3,115,69],[109,3,116,69],[110,2,116,69],[110,2,116,69],[103,1,110,3,116,54,171,1,176,3,180,6],[111,3,117,48,181,5],[112,2,117,50,182,5],[112,3,116,39,156,1,160,2,164,2,183,5],[112,3,118,37,164,1,183,5],[110,1,112,3,118,37,183,5],[111,4,119,33,184,5,195,1],[112,4,120,31,184,6,196,1],[113,4,120,30,185,5,196,1],[114,3,121,29,186,4],[115,3,122,28,186,4,199,1],[116,2,123,27,188,2],[116,2,122,28,189,1,195,1],[116,2,123,27],[116,3,124,26,196,1],[116,3,125,25,208,1],[117,3,125,25],[118,2,126,23],[119,2,127,22,186,7,196,1],[119,2,128,21,183,4,188,9,208,1],[128,21,182,3,187,13,228,1],[129,20,182,1,196,10,210,1,213,6,220,2,225,4],[130,19,181,1,185,1,197,9,209,13],[130,19,200,4,211,8],[127,1,130,19,172,2,175,1,199,1,210,1,212,6],[131,18,169,7,212,4],[131,19,167,9,208,2,215,1],[131,19,167,8],[130,21,167,8,199,4],[130,22,167,7,199,3],[131,21,167,8],[132,21,166,9],[134,20,165,8],[134,22,162,12],[136,21,158,15],[139,34],[140,34],[142,32,178,1],[144,29,180,5],[147,9,157,15,175,12,223,1],[149,6,160,27,218,2,224,4],[161,27,218,1,223,6],[162,25,216,3,221,9],[164,23,215,15],[165,22,213,7,221,9],[170,17,211,1,213,7,222,8],[176,11,210,9,222,8],[177,10,210,11,222,8],[179,8,210,20],[180,7,210,20]]};
+var cv=document.getElementById('lights');if(!cv||!cv.getContext)return;
+var ctx=cv.getContext('2d'),dots=[],i,j,c;
+for(i=0;i<L.runs.length;i++){var r=L.runs[i];for(j=0;j<r.length;j+=2)for(c=r[j];c<r[j]+r[j+1];c++)dots.push([c,i]);}
+var W,H,s,ox,oy,base=document.createElement('canvas'),dpr=1;
+var COL=[[76,195,164],[76,195,164],[76,195,164],[240,169,43],[214,240,232]];
+function sprite(rgb){var k=document.createElement('canvas');k.width=k.height=128;var g=k.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);
+gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.07,'rgba('+rgb+',.95)');gr.addColorStop(.25,'rgba('+rgb+',.32)');gr.addColorStop(.6,'rgba('+rgb+',.07)');gr.addColorStop(1,'rgba('+rgb+',0)');
+g.fillStyle=gr;g.fillRect(0,0,128,128);return k;}
+var SP=COL.map(function(c){return sprite(c.join(','));});
+function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+s=W<800?H/L.rows*.8:Math.max(H/L.rows*1.04,W*.8/L.cols);
+ox=W<800?(W-L.cols*s)*.7:(W-L.cols*s)+s*4;oy=W<800?-s*8:(H-L.rows*s)*.5;
+base.width=cv.width;base.height=cv.height;var b=base.getContext('2d');b.setTransform(dpr,0,0,dpr,0,0);b.fillStyle='rgba(134,186,180,.46)';
+var rad=Math.max(.75,s*.17);for(var n=0;n<dots.length;n++){var x=ox+(dots[n][0]+.5)*s,y=oy+(dots[n][1]+.5)*s;if(x<-4||y<-4||x>W+4||y>H+4)continue;b.beginPath();b.arc(x,y,rad,0,6.2832);b.fill();}}
+var lights=[];
+function spawn(now,age){var d;if(lights.length&&Math.random()<.3){var p=lights[(Math.random()*lights.length)|0],t=0;
+do{d=dots[(Math.random()*dots.length)|0];t++;}while(t<40&&(Math.abs(d[0]-p.c)>7||Math.abs(d[1]-p.r)>7));}
+else d=dots[(Math.random()*dots.length)|0];
+var x=ox+(d[0]+.5)*s,y=oy+(d[1]+.5)*s;if(x<0||y<0||x>W||y>H)return;
+var k=(Math.random()*COL.length)|0;lights.push({c:d[0],r:d[1],k:k,t0:now-(age||0),life:2600+Math.random()*3800,z:.55+Math.random()*Math.random()*1.9});}
+function draw(now){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(base,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
+ctx.globalCompositeOperation='lighter';
+for(var n=lights.length-1;n>=0;n--){var l=lights[n],a=(now-l.t0)/l.life;if(a>=1){lights.splice(n,1);continue;}
+var x=ox+(l.c+.5)*s,y=oy+(l.r+.5)*s,up=Math.min(1,(now-l.t0)/320),e=up*up*(3-2*up)*Math.pow(1-a,1.6);
+var R=s*(2.2+5.5*l.z)*(.55+.45*up);ctx.globalAlpha=e;ctx.drawImage(SP[l.k],x-R,y-R,2*R,2*R);
+var ra=(now-l.t0)/1100;if(ra<1){ctx.globalAlpha=(1-ra)*.5;ctx.strokeStyle='rgb('+COL[l.k].join(',')+')';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,s*(.6+ra*4.2*l.z),0,6.2832);ctx.stroke();}}
+ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
+var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,on=true,last=0,acc=0;
+function frame(now){if(!on)return;var dt=Math.min(now-last,100);last=now;acc+=dt;var gap=W<800?170:95;while(acc>gap){acc-=gap;spawn(now);}draw(now);requestAnimationFrame(frame);}
+function start(){size();lights=[];var now=performance.now();for(var n=0;n<(still?90:45);n++)spawn(now,400+Math.random()*1800);
+if(still){draw(now);return;}last=now;requestAnimationFrame(frame);}
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();if(still)draw(performance.now());},150);});
+if(!still&&'IntersectionObserver' in window)new IntersectionObserver(function(en){var v=en[0].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(frame);}else if(!v)on=false;}).observe(cv);
+document.addEventListener('visibilitychange',function(){if(still)return;if(document.hidden)on=false;else if(!on){on=true;last=performance.now();requestAnimationFrame(frame);}});
+start();
+})();</script>
 </div></div>
 <section id="memo"><div class="wrap">
 <h2>Investor memo</h2>
