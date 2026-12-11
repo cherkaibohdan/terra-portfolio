@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Owner setup · Terra</title>
+    <link rel="stylesheet" href="owner.css" />
+    <script src="owner.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <a class="brand" href="/">Terra</a>
+      <h1>One-time owner setup</h1>
+      <p>Use the invited email. If you already have an account, use its current password.</p>
+      <form id="owner-form" method="post">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required />
+        <label for="name">Name</label>
+        <input id="name" name="name" autocomplete="name" maxlength="80" required />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="200" aria-describedby="password-help" required />
+        <p id="password-help" class="hint">At least 12 characters.</p>
+        <p id="message" role="alert" aria-live="polite" hidden></p>
+        <button id="submit" type="submit" disabled>Set up owner account</button>
+      </form>
+      <noscript><p>Enable JavaScript to finish account setup.</p></noscript>
+    </main>
+  </body>
+</html>

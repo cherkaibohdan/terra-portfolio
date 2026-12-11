@@ -1,0 +1,67 @@
+TERRA — NOVEMBER 3 SALES AND ONBOARDING DEMO
+
+This is an isolated local class exercise. The current website is unchanged.
+The beta is free. The $19 offer is fictional. The payment simulator moves no
+money, contacts no payment provider, sends no email and grants no paid access.
+All exercise requests remain test records and are excluded from real responses.
+
+OPEN
+Windows: open START-SALES-DEMO.cmd in this folder. First use needs Python 3.12
+and an internet connection to install the pinned packages in a separate folder.
+Leave its window open, then open http://127.0.0.1:8814/sales.html in Edge.
+Mac/Linux: install requirements.txt in a Python 3.12 environment, then run
+run_sales_demo.py from this folder. Use the same local address.
+
+The launcher creates only its own data/private/sales-nov3-demo folder. It refuses
+an existing folder without an exercise marker. Closing/reopening preserves the
+exercise records. Another empty --data-dir gives a fresh rehearsal. Never point
+the launcher at the deployed website database. Nothing here deploys the app.
+
+WHAT TO SHOW — ABOUT FIVE MINUTES
+1. Customer -> Use this role. Send a short request about private notes/files
+   for a public visitor site. Keep the fictional paid exercise selected.
+2. Operator -> Use this role. Show the customer identity and original request.
+   Write a short scope and issue the $19 TEST plan. Save a follow-up draft;
+   explicitly say it is a draft, not a sent message.
+3. Customer -> Use this role. Accept the plan. Choose Test decline, then Test
+   success. Explain that this is a local simulator, not a real charge or Stripe.
+4. Start setup. Choose Finish setup BEFORE adding a note: show the clear error.
+   Open map in its new tab; search Mammoth, open Mammoth Cave, write a new note
+   that says "Class rehearsal only". Leave sharing off and save the note.
+   Return to Requests -> Finish setup. Completion now has a verified receipt.
+5. Ask for help. Operator reads it, writes a reply and resolves. Customer sees
+   the reply. Refresh the page; records remain. Second customer sees no requests.
+
+Optional: in the place page upload fixtures/class-rehearsal.gpx with Share this
+file switched off. It is synthetic test data, not a real visit or tunnel route.
+Do not let uploads or LiDAR slow down the main demonstration.
+
+If asked about the free beta, create a second request with Free beta setup.
+The operator issues a free plan; accepting it goes straight to Start setup,
+without payment. Each completed request needs its own fresh private note.
+The main map already has source/access links, saves, notes/files, karst and
+elevation layers. Underground waypoint connections are optional existing tools.
+
+OPERATOR RULES
+Customer access: own requests only. Operator: customer identity, inquiry, plans,
+events and support; the fulfillment receipt does not reveal private note text
+or which place it belongs to. Follow-ups stay drafts. Support replies stay in
+Terra. This exercise does not book real appointments or send messages.
+Expired plan: operator reissues, customer accepts the new revision. Payment
+attempt keys cannot be reused for a different proposal, price or outcome.
+If a request fails, read the error and refresh; keep the pending input or retry.
+If the process stops, restart the same launcher; its records persist locally.
+
+REAL PEER TEST — STILL REQUIRED, NOT DONE BY AUTOMATION
+Give another team this file and let them drive steps 1-5 without coaching.
+Have them include the failed completion before a note and successful retry.
+Record actual comments, one needed repair and the retest. Automated rehearsal
+is engineering evidence; it is not customer feedback or a peer test.
+Use PEER-TEST.txt to record it. Do not backfill invented testers or comments.
+
+PUBLIC LAUNCH
+This preview is not deployed, merged, publicly exposed or payment-provider
+verified. Stable hosting, recovery-mail delivery and the actual peer exercise
+remain launch checks. The instructor's acceptance of a local simulator instead
+of a payment-provider sandbox has not been confirmed. No provider is mandated
+by the retained syllabus wording, which says "Use test payments."

@@ -1,0 +1,24 @@
+TERRA PEER TEST — BLANK RECORD
+Status: not yet performed. Fill only with an actual team's observations.
+
+Date/time:
+Testers/team:
+Version or commit:
+Fresh exercise data folder:
+
+Could the customer send a request and recognize their plan?
+Could the operator find the customer, request and follow-up draft?
+Did decline -> new success remain clearly simulated?
+What happened when Finish setup was tried before a fresh private note?
+Could the tester add the note, return and finish?
+Could customer and operator exchange a support request/reply?
+Did refresh/restart preserve the records?
+Did Second customer see none of the first customer's requests?
+
+First confusing or failed step, exact input and visible error:
+Repair made (or reason none was required):
+Same step retested, result and version:
+One useful improvement:
+Tester confirmation:
+
+No charge, real order, customer acquisition or real delivery is claimed here.

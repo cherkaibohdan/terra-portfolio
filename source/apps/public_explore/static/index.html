@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Terra</title>
+    <meta name="description" content="Underground places, maps and notes." />
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="source_areas.css" />
+    <link rel="stylesheet" href="account_actions.css" />
+    <script src="vendor/leaflet/leaflet.js" defer></script>
+    <script src="tile_recovery.js" defer></script>
+    <script src="karst_layers.js" defer></script>
+    <script src="waypoints.js" defer></script>
+    <script src="site_groups.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="catalog.js" defer></script>
+    <script src="source_areas.js" defer></script>
+    <script src="account_actions.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#/" aria-label="Terra home"
+        ><svg class="glyph" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 8 8 15 1 8Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 5 11 8 8 11 5 8Z" fill="currentColor"/></svg
+        ><span>Terra</span></a>
+      <nav>
+        <a href="#/">Map</a><a href="#/saved">Saved</a><a href="#/mine">My places</a
+        ><a href="#/journal">Notes</a>
+      </nav>
+      <button id="add-place">Add place</button
+      ><button id="account">Sign in</button>
+    </header>
+    <p id="message" role="status" hidden></p>
+    <main class="map-browse">
+      <aside id="sidebar">
+        <section id="browse">
+          <input
+            type="search"
+            id="search"
+            aria-label="Search places"
+            placeholder="Search places"
+          />
+          <div class="filters">
+            <select id="type" aria-label="Type">
+              <option value="">All types</option>
+              <option>Cave</option>
+                <option>Tube</option><option>Sink</option><option>Dig</option>
+              <option>Lava tube</option>
+              <option>Tunnel</option>
+              <option>Storm drain</option>
+              <option>Catacomb</option>
+              <option>Mine</option>
+              <option>Other</option></select
+            ><select id="access" aria-label="Access">
+              <option value="">All access</option>
+              <option value="Tour">Tour</option>
+              <option value="Trail">Public trail</option>
+              <option value="Viewpoint">Viewpoint</option>
+              <option>Permit</option>
+              <option>Permission</option>
+              <option>Closed</option>
+              <option>Unknown</option>
+            </select>
+          </div>
+          <div class="row" id="list-tools" hidden>
+            <h1 id="list-title">Results</h1>
+            <span id="count"></span><button id="fit">Fit map</button>
+          </div>
+          <div id="results"></div>
+          <div id="source-areas-list" aria-live="polite"></div>
+          <div id="catalog-list" aria-live="polite"></div>
+          <p id="empty-search" class="muted" role="status" hidden>No matching places.</p>
+        </section>
+        <section id="detail" hidden></section>
+        <section id="editor" hidden></section>
+        <section id="journal" hidden></section>
+      </aside>
+      <section id="map-area">
+        <div id="map" aria-label="Map"></div>
+        <div id="hud" aria-live="off"><span id="hud-coord"></span><span id="hud-zoom"></span></div>
+        <div id="layers">
+          <label
+            ><span class="layers-label">Map</span>
+            <select id="basemap" aria-label="Base map">
+              <option value="street">Street</option>
+              <option value="satellite">Satellite</option>
+              <option value="elevation">Terrain</option>
+            </select></label
+          ><label title="Open-data catalog of caves, mines and tunnels"><input type="checkbox" id="catalog-toggle" checked /> Catalog</label
+          ><label><input type="checkbox" id="karst" /> Karst</label
+          ><button id="layer-info">Sources</button>
+        </div>
+        <div id="drawing" hidden>
+          <span id="drawing-status"></span
+          ><button id="finish-drawing">Finish</button
+          ><button id="cancel-drawing">Cancel</button>
+        </div>
+        <span id="map-error" role="status" hidden><span id="map-error-text"></span> <button id="retry-map" type="button">Retry</button></span>
+      </section>
+    </main>
+    <dialog id="auth">
+      <form id="auth-form">
+        <div class="row">
+          <h2 id="auth-title">Sign in</h2>
+          <button type="button" id="close-auth" aria-label="Close">×</button>
+        </div>
+        <label id="name-label" hidden
+          >Name<input
+            id="auth-name"
+            autocomplete="name"
+            maxlength="80" /></label
+        ><label id="auth-email-label"
+          >Email<input
+            id="auth-email"
+            type="email"
+            autocomplete="email"
+            required
+            maxlength="254" /></label
+        ><label
+          >Password<input
+            id="auth-password"
+            type="password"
+            autocomplete="current-password"
+            required
+            minlength="12"
+            maxlength="200"
+        /></label>
+        <p id="auth-error" role="status"></p>
+        <button type="submit" class="primary" id="auth-submit">Sign in</button
+        ><button type="button" id="auth-toggle">Create account</button
+        ><button type="button" id="forgot-password" hidden>
+          Forgot password
+        </button>
+      </form>
+    </dialog>
+    <dialog id="account-dialog">
+      <div class="row">
+        <h2>Account</h2>
+        <button id="close-account" aria-label="Close">×</button>
+      </div>
+      <p id="account-name"></p>
+      <a href="/api/export" download>Export my records</a>
+      <p><a id="studio-link" href="/studio.html" hidden>Campaigns and inquiries</a></p>
+      <form id="password-form">
+        <h3>Change password</h3>
+        <label
+          >Current password<input
+            name="current"
+            type="password"
+            autocomplete="current-password"
+            required /></label
+        ><label
+          >New password<input
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            required
+            minlength="12"
+            maxlength="200" /></label
+        ><button class="primary">Update password</button>
+        <p id="password-status" role="status"></p>
+      </form>
+      <button id="logout">Sign out</button>
+    </dialog>
+    <dialog id="source-dialog">
+      <div class="row">
+        <h2>Map sources</h2>
+        <button id="close-sources" aria-label="Close">×</button>
+      </div>
+      <p>
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noopener"
+          >OpenStreetMap</a
+        >: street map.
+      </p>
+      <p>
+        <a
+          href="https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
+          target="_blank"
+          rel="noopener"
+          >USGS 3DEP</a
+        >: bare-earth hillshade. Resolution and LiDAR coverage vary.
+      </p>
+      <p><a href="https://basemap.nationalmap.gov/arcgis/rest/services/USGSShadedReliefOnly/MapServer" target="_blank" rel="noopener">USGS cached relief</a>: used at wider zooms; detailed views use 3DEP. Coverage and resolution vary.</p>
+      <div id="karst-sources"></div>
+      <p id="karst-status" class="muted"></p>
+      <p>
+        <a
+          href="https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer"
+          target="_blank"
+          rel="noopener"
+          >USGS imagery</a
+        >: satellite / aerial map.
+      </p>
+      <div id="catalog-sources"></div>
+      <p class="muted">
+        Catalog data includes &copy;
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>,
+        available under the Open Database License (ODbL).
+      </p>
+      <p>
+        Map providers receive your IP and map area. Private records stay on
+        Terra’s server. Public contributions are reviewed.
+      </p>
+      <a href="/join.html?campaign=terra-beta">Feedback</a>
+    </dialog>
+  </body>
+</html>

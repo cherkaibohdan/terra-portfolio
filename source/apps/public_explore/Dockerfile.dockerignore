@@ -1,0 +1,8 @@
+# BuildKit reads this for apps/public_explore/Dockerfile; the context is the repo root.
+*
+!apps/public_explore/
+!src/cavemap/__init__.py
+!src/cavemap/leads/
+**/__pycache__
+**/*.pyc
+apps/public_explore/test_*

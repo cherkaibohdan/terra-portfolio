@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "source": {
+    "dataset": "Synthetic practice area", "run_id": "practice-1", "processor": "Hand-authored fixture",
+    "kind": "synthetic", "source_crs": "EPSG:32631", "horizontal_unit": "m", "vertical_unit": "m",
+    "vertical_datum": "Synthetic datum", "reference_surface": "Illustrative ground at zero"
+  },
+  "sites": [
+    {
+      "id": "Cluster", "lat": 0.1, "lon": 0.1, "stage": "raw", "letter": "A",
+      "points": [
+        {"east": -6, "north": 0, "dz": 0.1, "classification": 2, "role": "ground"},
+        {"east": 5, "north": 0, "dz": -0.1, "classification": 2, "role": "ground"},
+        {"east": 0, "north": -5, "dz": 0.05, "classification": 2, "role": "ground"},
+        {"east": 0, "north": 5, "dz": 0.12, "classification": 2, "role": "ground"},
+        {"east": 2, "north": 2, "dz": 0.7, "classification": 3, "role": "other"},
+        {"east": -0.3, "north": -0.2, "dz": -3.1, "classification": 7, "role": "low", "pulse_id": "demo-p1", "source_id": "demo-s1"},
+        {"east": 0.4, "north": 0.6, "dz": -3.8, "classification": 7, "role": "low", "pulse_id": "demo-p2", "source_id": "demo-s1"}
+      ]
+    },
+    {
+      "id": "Single-return", "lat": 0.1001, "lon": 0.1001, "stage": "raw", "letter": "B",
+      "points": [
+        {"east": -4, "north": 0, "dz": -0.3, "classification": 2, "role": "ground"},
+        {"east": 4, "north": 0, "dz": 0.3, "classification": 2, "role": "ground"},
+        {"east": 0, "north": 0, "dz": -1.6, "classification": 1, "role": "low"}
+      ]
+    },
+    {"id": "Practice-reference", "lat": 0.1002, "lon": 0.1002, "stage": "reference", "letter": "?"}
+  ]
+}

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e1113">
+<title>Terra</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cave" viewBox="0 0 24 24"><path d="M2 20h20M4 20c0-6 3.5-11 8-11s8 5 8 11M9.5 20c0-2.6 1.1-4.5 2.5-4.5s2.5 1.9 2.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trip" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-discover" viewBox="0 0 24 24"><path d="M3 17c3-1 4-5 7-5s3 3 6 3 3-4 5-4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12 9 2 2" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6M9 18h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="6" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 10.9 7.6-3.8M8.2 13.1l7.6 3.8" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 9v5M12 17v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.2.9-4.5 4.3 1.1 6.1L12 17l-5.5 2.9 1.1-6.1-4.5-4.3 6.2-.9z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="app">
+  <nav class="sidebar" aria-label="Main">
+    <a class="logo" href="#/home"><span class="mark"></span>TERRA</a>
+    <a class="navlink" data-nav="home" href="#/home"><svg><use href="#i-home"/></svg><span>Home</span></a>
+    <a class="navlink" data-nav="caves" href="#/caves"><svg><use href="#i-cave"/></svg><span>Caves</span></a>
+    <a class="navlink" data-nav="trips" href="#/trips"><svg><use href="#i-trip"/></svg><span>Trips</span><b class="navbadge hidden" id="nav-underground"></b></a>
+    <a class="navlink" data-nav="discover" href="#/discover"><svg><use href="#i-discover"/></svg><span>Discover</span></a>
+    <a class="navlink" data-nav="logbook" href="#/logbook"><svg><use href="#i-log"/></svg><span>Logbook</span></a>
+    <a class="navlink" data-nav="share" href="#/share"><svg><use href="#i-share"/></svg><span>Share</span></a>
+    <div class="sidefoot">
+      <div class="netstate" id="netstate"><i></i><span>Online</span></div>
+      <div class="muted small">Private. Your caves stay on this device until you share them.</div>
+    </div>
+  </nav>
+
+  <div class="main">
+    <div id="alert-bar" class="alertbar hidden"></div>
+
+    <!-- HOME -->
+    <section class="view" id="view-home" data-view="home"></section>
+
+    <!-- CAVES -->
+    <section class="view" id="view-caves" data-view="caves">
+      <header class="viewhead">
+        <div><h1>Caves</h1><p class="muted" id="caves-count"></p></div>
+        <div class="headactions">
+          <input type="search" id="cave-search" placeholder="Search name, region, tag…">
+          <select id="cave-kind"><option value="">All kinds</option></select>
+          <select id="cave-access"><option value="">Any access</option></select>
+          <button class="ghost" id="btn-mark-find">◎ Mark a find</button>
+          <button class="primary" id="btn-new-cave"><svg><use href="#i-plus"/></svg>New cave</button>
+        </div>
+      </header>
+      <div class="cavesplit">
+        <div class="cavelist" id="cave-list"></div>
+        <div class="cavemapwrap"><div id="caves-map" class="leafmap"></div></div>
+      </div>
+    </section>
+
+    <!-- CAVE DETAIL -->
+    <section class="view" id="view-cave" data-view="cave"></section>
+
+    <!-- TRIPS -->
+    <section class="view" id="view-trips" data-view="trips"></section>
+    <section class="view" id="view-trip" data-view="trip"></section>
+
+    <!-- LOGBOOK / SHARE -->
+    <section class="view" id="view-logbook" data-view="logbook"></section>
+    <section class="view" id="view-share" data-view="share"></section>
+
+    <!-- DISCOVER (LiDAR lead review) -->
+    <section class="view discover" id="view-discover" data-view="discover">
+      <header class="topbar">
+        <div class="brand"><strong>Discover</strong> <span>LiDAR lead review</span></div>
+        <div class="projectbar">
+          <select id="project-select" title="Open property"></select>
+          <button id="btn-new" class="ghost">New property</button>
+          <button id="btn-demo" class="ghost">Demo data</button>
+          <label class="filebtn ghost">Import Gaia / GPX / boundary
+            <input type="file" id="file-import" accept=".kml,.kmz,.gpx,.geojson,.json" hidden>
+          </label>
+        </div>
+        <div class="counters" id="counters"></div>
+      </header>
+
+      <div id="banner" class="banner hidden"></div>
+
+      <div class="discovermain">
+        <section class="mapwrap">
+          <div id="map"></div>
+          <div class="maptools">
+            <div class="toolgroup">
+              <button id="btn-draw" class="primary">Draw property boundary</button>
+              <button id="btn-finish" class="hidden primary">Finish boundary</button>
+              <button id="btn-cancel-draw" class="ghost hidden">Cancel</button>
+              <button id="btn-detect" class="primary" disabled>Find depressions</button>
+            </div>
+            <div class="toolgroup">
+              <button id="btn-locate" class="ghost solid">◎ Locate me</button>
+              <button id="btn-nearest" class="ghost solid hidden">Nearest unchecked lead</button>
+              <button id="btn-field-pack" class="ghost solid">Save for offline</button>
+              <button id="btn-add-lead" class="ghost solid">+ My own lead</button>
+            </div>
+            <details class="settings">
+              <summary>Layers &amp; detector</summary>
+              <div class="settings-grid">
+                <label><input type="radio" name="base" value="usgs-multidirectional" checked> USGS hillshade</label>
+                <label><input type="radio" name="base" value="usgs-slope"> USGS slope</label>
+                <label><input type="radio" name="base" value="imagery"> Aerial imagery</label>
+                <label><input type="radio" name="base" value="topo"> USGS topo</label>
+                <label><input type="radio" name="base" value="osm"> OpenStreetMap</label>
+                <label class="checkline"><input type="checkbox" id="toggle-local-hillshade" checked> Local hillshade (offline)</label>
+                <label class="checkline"><input type="checkbox" id="toggle-context" checked> Roads &amp; mapped water</label>
+                <label>DEM cell (m) <input type="number" id="p-cell" value="3" min="1" max="15" step="0.5"></label>
+                <label>Min depth (m) <input type="number" id="p-depth" value="0.5" min="0.1" max="10" step="0.1"></label>
+                <label>Min area (m²) <input type="number" id="p-minarea" value="25" min="1" step="5"></label>
+                <label>Max area (m²) <input type="number" id="p-maxarea" value="40000" min="100" step="500"></label>
+                <label class="checkline"><input type="checkbox" id="p-cached"> Use cached elevation</label>
+              </div>
+            </details>
+          </div>
+          <div id="map-status" class="mapstatus"></div>
+        </section>
+
+        <aside class="panel">
+          <nav class="tabs">
+            <button class="tab active" data-tab="review">Review</button>
+            <button class="tab" data-tab="list">All leads</button>
+            <button class="tab" data-tab="export">Results &amp; export</button>
+          </nav>
+
+          <section class="tabpane" id="pane-review">
+            <div id="review-empty" class="empty">
+              <h3>No leads yet</h3>
+              <p class="muted">Draw or import a property boundary, then press <strong>Find depressions</strong>.
+                Or open <strong>Demo data</strong> to try the workflow on a sample property.</p>
+            </div>
+            <div id="review-card" class="hidden">
+              <div class="cardhead">
+                <div>
+                  <h2 id="cand-title">Lead</h2>
+                  <div class="muted small" id="cand-position"></div>
+                </div>
+                <div class="statuschip" id="cand-status">unreviewed</div>
+              </div>
+
+              <div class="flags" id="cand-flags"></div>
+              <div class="fieldnav hidden" id="field-nav"></div>
+
+              <div class="chips2">
+                <figure class="chip">
+                  <img id="cand-chip" alt="terrain close-up">
+                  <figcaption>Terrain · <label class="checkline"><input type="checkbox" id="chip-wide"> wider</label></figcaption>
+                </figure>
+                <figure class="chip">
+                  <img id="cand-aerial" alt="aerial photo">
+                  <svg id="aerial-mark" class="chipmark" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                  <figcaption>Aerial photo · USGS · same area, lead at the cross</figcaption>
+                </figure>
+              </div>
+
+              <div class="metrics">
+                <div><span class="k">Depth</span><span class="v" id="m-depth">–</span></div>
+                <div><span class="k">Area</span><span class="v" id="m-area">–</span></div>
+                <div><span class="k">Width</span><span class="v" id="m-width">–</span></div>
+                <div><span class="k">Score</span><span class="v" id="m-score">–</span></div>
+                <div title="v2, trained on the Kentucky Geological Survey's LiDAR sinkhole map (docs/31), which includes the small sinkholes older topo-map inventories miss. Uses the dip's shape, size and depth, nearby roads and mapped water. How much this dip looks like a mapped sinkhole, 0-100. Not a probability that a cave is there."><span class="k">Sinkhole model <em>beta</em></span><span class="v" id="m-sinkhole">–</span></div>
+                <div class="why" id="m-why"></div>
+              </div>
+              <div class="scoreparts muted" id="m-parts"></div>
+
+              <div class="priority">
+                <span class="k">Your priority</span>
+                <div class="prio-buttons" id="prio-buttons">
+                  <button data-prio="1">1</button><button data-prio="2">2</button><button data-prio="3">3</button><button data-prio="4">4</button><button data-prio="5">5</button>
+                </div>
+                <button id="btn-reject" class="reject">Reject <kbd>R</kbd></button>
+              </div>
+
+              <label class="field">Notes
+                <textarea id="cand-notes" rows="2" placeholder="What you see, access, landowner…"></textarea>
+              </label>
+              <div class="row">
+                <button id="btn-save-notes" class="ghost small">Save notes</button>
+                <label class="filebtn ghost small">Attach photo<input type="file" id="cand-image" accept="image/*" hidden></label>
+                <button id="btn-unset" class="ghost small">Back to unreviewed</button>
+              </div>
+              <div id="cand-image-preview" class="imgpreview hidden"></div>
+
+              <div class="fieldbox">
+                <div class="k">Field check result</div>
+                <div class="fieldbuttons" id="field-buttons"></div>
+                <div class="row">
+                  <button id="btn-promote" class="ghost small">Save as cave record →</button>
+                </div>
+              </div>
+
+              <div class="navrow">
+                <button id="btn-prev" class="ghost">◀ <kbd>←</kbd></button>
+                <span id="review-progress" class="muted"></span>
+                <button id="btn-next" class="ghost"><kbd>→</kbd> ▶</button>
+              </div>
+              <label class="checkline muted small"><input type="checkbox" id="only-unreviewed" checked> Step through unreviewed only</label>
+              <p class="muted small">Keys: 1–5 priority · R reject · U unreviewed · ← → move</p>
+              <p class="disclaimer">The score ranks leads for review. It is not a cave probability.</p>
+            </div>
+          </section>
+
+          <section class="tabpane hidden" id="pane-list">
+            <div class="bulkbar" id="bulk-bar"></div>
+            <div class="listcontrols">
+              <label>Sort
+                <select id="list-sort">
+                  <option value="score">Score</option>
+                  <option value="sinkhole">Sinkhole model (beta)</option>
+                  <option value="priority">Your priority</option>
+                  <option value="depth">Depth</option>
+                  <option value="unreviewed">Unreviewed first</option>
+                  <option value="id">ID</option>
+                </select>
+              </label>
+              <label>Show
+                <select id="list-filter">
+                  <option value="all">All</option>
+                  <option value="accepted">Accepted</option>
+                  <option value="rejected">Rejected</option>
+                  <option value="unreviewed">Unreviewed</option>
+                </select>
+              </label>
+              <span class="ranknote" id="rank-note"></span>
+            </div>
+            <div class="tablewrap">
+              <table id="cand-table">
+                <thead><tr><th>ID</th><th>Prio</th><th>Score</th><th title="Trained sinkhole ranking (beta), docs/31">Model</th><th>Depth</th><th>Area</th><th>Hints</th><th>Status</th><th>Field</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="tabpane hidden" id="pane-export">
+            <div id="review-stats" class="card"></div>
+            <div id="known-check" class="card"></div>
+            <h3>Take it to the field</h3>
+            <p class="muted small">GPX loads straight into Gaia GPS. Priority is in the waypoint name (<code>P1 Lead 007</code>); notes in the description.</p>
+            <div class="row">
+              <a id="dl-gpx" class="primary button" href="#">Accepted → GPX</a>
+              <a id="dl-gpx-all" class="ghost button" href="#">All → GPX</a>
+              <a id="dl-geojson" class="ghost button" href="#">Accepted → GeoJSON</a>
+            </div>
+            <h3>Ranked accepted leads</h3>
+            <ol id="accepted-list" class="accepted"></ol>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <nav class="tabbar" aria-label="Main">
+    <a data-nav="home" href="#/home"><svg><use href="#i-home"/></svg>Home</a>
+    <a data-nav="caves" href="#/caves"><svg><use href="#i-cave"/></svg>Caves</a>
+    <a data-nav="trips" href="#/trips"><svg><use href="#i-trip"/></svg>Trips</a>
+    <a data-nav="discover" href="#/discover"><svg><use href="#i-discover"/></svg>Discover</a>
+    <a data-nav="logbook" href="#/logbook"><svg><use href="#i-log"/></svg>Log</a>
+  </nav>
+</div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modalbox" id="modal-box"></div></div>
+<div id="toast" class="toast hidden"></div>
+<div id="busy" class="busy hidden"><div class="busybox"><div class="spinner"></div><p id="busy-text">Working…</p></div></div>
+
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<script src="/static/app.js"></script>
+<script src="/static/terra.js"></script>
+</body>
+</html>

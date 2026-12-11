@@ -1,0 +1,35 @@
+{
+  "name": "Practice tunnel (fictional)",
+  "region": "Demo only",
+  "type": "Tunnel",
+  "access": "Unknown",
+  "lat": 0,
+  "lng": 0,
+  "description": "Fictional example for trying the editor. These points do not describe a real tunnel or travel route.",
+  "rules": "Demo only. No real location or access information.",
+  "source_url": "",
+  "permit_url": "",
+  "permission": "",
+  "sensitive": false,
+  "precision": "exact",
+  "geometry": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "geometry": {"type": "Point", "coordinates": [0, 0]},
+        "properties": {"id": "example-entry", "role": "entrance", "name": "Entrance A", "access": "Unknown", "confidence": "unverified"}
+      },
+      {
+        "type": "Feature",
+        "geometry": {"type": "Point", "coordinates": [0.0012, 0.0008]},
+        "properties": {"id": "example-bend", "role": "waypoint", "name": "Bend", "access": "Unknown", "confidence": "unverified"}
+      },
+      {
+        "type": "Feature",
+        "geometry": {"type": "Point", "coordinates": [0.0022, 0.0001]},
+        "properties": {"id": "example-exit", "role": "exit", "name": "Exit B", "access": "Unknown", "confidence": "unverified"}
+      }
+    ]
+  }
+}

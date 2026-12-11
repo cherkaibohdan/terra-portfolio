@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Terra studio</title>
+    <link rel="stylesheet" href="studio.css" />
+    <script src="studio.js" defer></script>
+  </head>
+  <body>
+    <header><strong>Terra studio</strong><a href="/">Map</a></header>
+    <p id="status" role="status"></p>
+    <p id="signin" hidden>
+      Admin account required. <a href="/">Sign in on the map</a>, then reload
+      this page.
+    </p>
+
+    <main id="studio" hidden>
+      <section>
+        <h2>Summary</h2>
+        <p class="hint">
+          Page requests count page loads, not people, and include your own
+          views. Responses are form submissions. Qualified is your own fit
+          assessment, not a payment or order. Test records are counted
+          separately.
+        </p>
+        <table id="summary"></table>
+      </section>
+
+      <section>
+        <h2>Campaigns</h2>
+        <table id="campaigns"></table>
+        <button id="new">New campaign</button>
+      </section>
+
+      <section id="editor" hidden>
+        <h2 id="editor-title"></h2>
+        <form id="brief">
+          <label
+            >Slug (used in the public link, cannot change later)
+            <input name="slug" required maxlength="60" pattern="[a-z0-9]+(-[a-z0-9]+)*" />
+          </label>
+          <label>Name (internal)<input name="name" required maxlength="120" /></label>
+          <label>Segment (internal)<input name="segment" required maxlength="200" /></label>
+          <label>Offer (public headline)<input name="offer" required maxlength="120" /></label>
+          <label
+            >Message (one or two sentences)
+            <textarea name="message" required maxlength="300" rows="2"></textarea>
+          </label>
+          <label>Call to action<input name="cta" required maxlength="80" /></label>
+          <label>Channel (internal)<input name="channel" required maxlength="80" /></label>
+          <label
+            >Extra text for the invitation (optional)
+            <textarea name="details" maxlength="1000" rows="3"></textarea>
+          </label>
+          <p class="hint">
+            Free beta only. No prices, guarantees, or claims Terra has not
+            verified.
+          </p>
+          <button class="primary" id="save">Save draft</button>
+          <button type="button" id="close-editor">Close</button>
+        </form>
+
+        <div id="review" hidden>
+          <h3>Review and publish</h3>
+          <p id="publish-state"></p>
+          <p class="hint">
+            Materials are fixed text templates filled from the brief, not AI
+            output. Change the brief to change them. Copy buttons use the
+            published version only.
+          </p>
+          <div id="visuals" class="visual-grid"></div>
+          <details><summary>Text materials</summary><table id="materials">
+            <thead>
+              <tr><th>Material</th><th id="draft-head">Draft</th><th id="published-head">Published</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table></details>
+          <label class="check"><input type="checkbox" id="confirm" /><span id="confirm-label"></span></label>
+          <button class="primary" id="publish">Publish</button>
+          <button id="export-png">Export reviewed PNG</button>
+          <button id="export-bundle">Export reviewed bundle</button>
+          <button id="unpublish">Unpublish</button>
+          <a class="button" id="export" download>Export published JSON</a>
+          <p class="hint">Exports do not publish or send anything. Publish makes the reviewed text and image ad public.</p>
+          <h3>History</h3>
+          <ol id="history" reversed></ol>
+        </div>
+      </section>
+
+      <section>
+        <h2>Responses</h2>
+        <label
+          >Campaign
+          <select id="lead-filter"><option value="">All campaigns</option></select>
+        </label>
+        <a class="button" href="/api/studio/leads/export" download>Export responses JSON</a>
+        <div id="leads"></div>
+      </section>
+    </main>
+  </body>
+</html>

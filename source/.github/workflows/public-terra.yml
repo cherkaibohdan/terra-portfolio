@@ -1,0 +1,35 @@
+name: Public Terra
+on:
+  push:
+    paths: ['apps/public_explore/**', 'src/cavemap/leads/**', 'scripts/terra_*.py', 'tests/test_raw_returns.py', 'tests/test_terra_*.py', 'notes/ian/public-source-pilot/**', '.github/workflows/public-terra.yml']
+  pull_request:
+    paths: ['apps/public_explore/**', 'src/cavemap/leads/**', 'scripts/terra_*.py', 'tests/test_raw_returns.py', 'tests/test_terra_*.py', 'notes/ian/public-source-pilot/**', '.github/workflows/public-terra.yml']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r apps/public_explore/requirements.txt -r apps/public_explore/requirements-test.txt
+      - run: pip install laspy==2.7.0 lazrs==0.8.2 pyproj==3.8.0 pypdf==6.21.4
+      - run: python -m pytest apps/public_explore notes/ian/public-source-pilot tests/test_raw_returns.py tests/test_terra_source_collect.py tests/test_terra_uncertainty_circle.py tests/test_terra_distance_clues.py tests/test_terra_raw_rank.py tests/test_terra_source_circle_candidates.py scripts/test_terra_karst_inventory_circles.py tests/test_terra_registry_circles.py tests/test_terra_us_map_circles.py -q
+      - run: node --test apps/public_explore/test_*.cjs
+      - run: |
+          for file in apps/public_explore/static/*.js apps/public_explore/sales_static/*.js apps/public_explore/raw_evidence_static/*.js apps/public_explore/observation_static/*.js; do node --check "$file"; done
+      - name: Start the packaged public app
+        run: |
+          docker build -f apps/public_explore/Dockerfile -t terra-ci .
+          container=$(docker run -d -e TERRA_ORIGIN=https://terra.example.test -e TERRA_RAW_EVIDENCE=1 -e TERRA_OBSERVATIONS=1 terra-ci)
+          trap 'docker logs "$container"; docker rm -f "$container"' EXIT
+          for attempt in {1..15}; do
+            if docker exec "$container" python -c "import urllib.request as u; [u.urlopen('http://127.0.0.1:8781/'+path, timeout=3) for path in ('api/health','api/session','raw-evidence.html','observations.html','account_actions.js','source_areas.js')]"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1

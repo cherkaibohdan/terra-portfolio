@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Raw-return evidence · Terra</title>
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="raw-evidence.css">
+  <script src="raw-evidence.js" defer></script>
+</head>
+<body>
+  <header><strong>Terra</strong><a href="/#/discover">Discover</a></header>
+  <main>
+    <h1>Raw-return evidence</h1>
+    <p class="hint">Experimental review of precomputed airborne LiDAR samples. Low returns can indicate openings or artifacts.</p>
+    <p id="status" role="status"></p>
+    <div id="workspace" hidden>
+      <form id="import-form">
+        <label>Import a Terra evidence JSON file<input type="file" id="import-file" accept=".json,application/json" required></label>
+        <button class="primary">Import evidence</button>
+        <button type="button" id="example">Try synthetic example</button>
+      </form>
+      <div class="evidence-layout">
+        <section aria-labelledby="batch-title">
+          <h2 id="batch-title">Your batches</h2>
+          <div id="batch-controls"></div>
+          <div id="sites"></div>
+        </section>
+        <section id="site" aria-label="Selected evidence site"></section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

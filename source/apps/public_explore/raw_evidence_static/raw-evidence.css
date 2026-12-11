@@ -1,0 +1,16 @@
+body {max-width: 78rem;}
+.evidence-layout {display: grid; grid-template-columns: minmax(14rem, 1fr) minmax(0, 3fr); gap: 1.5rem;}
+#batch-controls a {display: inline-block; margin: .4rem .65rem .4rem 0;}
+#sites ul, .evidence-warnings {padding-left: 1.2rem;}
+#sites button {width: 100%; text-align: left; margin: .2rem 0; overflow-wrap: anywhere;}
+#sites button[aria-current="true"] {border-color: var(--accent);}
+#site {min-width: 0; overflow-wrap: anywhere;}
+#import-form {max-width: 30rem;}
+.charts {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .7rem;}
+.charts figure {margin: 0;}
+.charts canvas {width: 100%; display: block; background: #242b30; border-radius: .3rem;}
+.charts figcaption {margin-bottom: .25rem;}
+#status:empty {display: none;}
+.review-controls {display: flex; gap: .7rem; flex-wrap: wrap;}
+.review-controls label {flex: 1 1 9rem;}
+@media (max-width: 690px) {.evidence-layout {grid-template-columns: minmax(0, 1fr); gap: .25rem;}}

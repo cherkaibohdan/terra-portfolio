@@ -1,0 +1,16 @@
+[Unit]
+Description=Temporary Terra HTTPS class-demo tunnel
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/terra/current
+ExecStart=/usr/bin/python3 %h/terra/current/demo_tunnel.py
+Restart=always
+RestartSec=10
+UMask=0077
+NoNewPrivileges=yes
+MemoryMax=256M
+
+[Install]
+WantedBy=default.target

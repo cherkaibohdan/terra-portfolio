@@ -1,0 +1,52 @@
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: apps/public_explore/Dockerfile
+    restart: unless-stopped
+    environment:
+      TERRA_ORIGIN: https://${TERRA_DOMAIN:?Set TERRA_DOMAIN}
+      TERRA_DATA: /data
+      TERRA_PROXY_IPS: 172.30.88.10
+      TERRA_SMTP_HOST: ${TERRA_SMTP_HOST:-}
+      TERRA_SMTP_PORT: ${TERRA_SMTP_PORT:-587}
+      TERRA_SMTP_USER: ${TERRA_SMTP_USER:-}
+      TERRA_SMTP_PASSWORD: ${TERRA_SMTP_PASSWORD:-}
+      TERRA_MAIL_FROM: ${TERRA_MAIL_FROM:-}
+      TERRA_RAW_EVIDENCE: ${TERRA_RAW_EVIDENCE:-0}
+      TERRA_OBSERVATIONS: ${TERRA_OBSERVATIONS:-0}
+    networks:
+      internal:
+        ipv4_address: 172.30.88.11
+    volumes:
+      - records:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8781/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      TERRA_DOMAIN: ${TERRA_DOMAIN:?Set TERRA_DOMAIN}
+    networks:
+      internal:
+        ipv4_address: 172.30.88.10
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    depends_on:
+      app:
+        condition: service_healthy
+networks:
+  internal:
+    ipam:
+      config:
+        - subnet: 172.30.88.0/24
+volumes:
+  records:
+  certificates:

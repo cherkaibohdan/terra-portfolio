@@ -1,0 +1,6 @@
+.env*
+__pycache__/
+test_*
+README.md
+*.sqlite3*
+files/

@@ -1,0 +1,19 @@
+[Unit]
+Description=Terra class demo app (public records only)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/terra/current
+EnvironmentFile=%h/terra/config/app.env
+EnvironmentFile=-%h/terra/config/mail.env
+ExecStart=%h/terra/venv/bin/python server.py --host 127.0.0.1 --port 8781
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+MemoryMax=512M
+CPUQuota=100%
+
+[Install]
+WantedBy=default.target

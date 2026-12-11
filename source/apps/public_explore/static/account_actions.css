@@ -1,0 +1,42 @@
+.account-extra {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.account-extra > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.account-action-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.account-action-form label {
+  display: grid;
+  gap: 5px;
+}
+.account-action-form .account-confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.account-confirm input {
+  width: auto;
+  margin-top: 4px;
+}
+.account-action-status:empty {
+  display: none;
+}
+.account-action-status {
+  color: var(--amber);
+  margin: 0;
+}
+.recovery-code-result {
+  margin-top: 12px;
+}
+.recovery-code-result textarea {
+  font-family: var(--mono);
+  resize: none;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,16 @@
+# Direct dependencies from the tested Python 3.10 environment, 2026-09-28.
+# Native Survex cavern/dump3d are separate optional verification tools.
+numpy==2.2.6
+scipy==1.15.3
+scikit-image==0.25.2
+networkx==3.4.2
+shapely==2.1.2
+trimesh==5.1.0
+laspy==2.7.0
+lazrs==0.8.2
+matplotlib==3.10.9
+open3d==0.20.0
+pytest==9.1.1
+# Added 2026-09-30 for the LiDAR lead review prototype (src/cavemap/leads, apps/lead_review):
+# decodes the float32 GeoTIFF that the USGS 3DEP ImageServer returns.
+tifffile==2026.9.20

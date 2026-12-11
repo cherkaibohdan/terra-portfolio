@@ -1,0 +1,55 @@
+{
+  "name": "DEMO - Sample Ranch (demo data, not a real customer property)",
+  "notes": "Demo project built from one public USGS 3DEP tile in the Texas Hill Country. Sample data for testing and demonstration. Candidates are terrain depressions for human review, not verified cave entrances.",
+  "is_demo": true,
+  "boundary": [
+    [
+      -98.314,
+      30.1962
+    ],
+    [
+      -98.2868,
+      30.1958
+    ],
+    [
+      -98.2862,
+      30.214
+    ],
+    [
+      -98.298,
+      30.2188
+    ],
+    [
+      -98.3138,
+      30.215
+    ]
+  ],
+  "boundary_area_m2": 6037040.9,
+  "dem": {
+    "file": "demo_property_dem.npz",
+    "bbox": [
+      -98.315,
+      30.19498844221657,
+      -98.28496984516711,
+      30.220000000000002
+    ],
+    "cell_m": 3.611,
+    "rows": 771,
+    "cols": 800,
+    "source": "USGS 3DEP ImageServer",
+    "fetched_at": "2026-10-02T07:27:34.262809+00:00"
+  },
+  "params": {
+    "min_depth_m": 0.4,
+    "depth_threshold_m": 0.25,
+    "min_area_m2": 25.0,
+    "max_area_m2": 40000.0,
+    "max_candidates": 400,
+    "smooth_cells": 0.0,
+    "drop_edge_touching": true,
+    "flat_tolerance_m": 0.02,
+    "water_flat_fraction": 0.25,
+    "water_min_flat_cells": 6
+  },
+  "expected_candidates": 21
+}

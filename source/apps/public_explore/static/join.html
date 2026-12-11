@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Terra</title>
+    <link rel="stylesheet" href="studio.css" />
+    <script src="join.js" defer></script>
+  </head>
+  <body>
+    <main class="narrow">
+      <p id="status" role="status"></p>
+      <article id="page" hidden>
+        <h1 id="title"></h1>
+        <p id="message"></p>
+        <p>
+          <a id="cta" class="button primary" href="/?register=1">Create account</a>
+          <a class="button" href="/">Open map</a>
+        </p>
+        <p class="hint" id="note"></p>
+        <details id="ad-section" hidden><summary>Image ad</summary><img id="campaign-ad" alt="" width="1200" height="1200" style="max-width:100%;height:auto" /></details>
+
+        <h2>Try Terra / send feedback</h2>
+        <form id="interest" novalidate>
+          <label
+            >What would you use it for?
+            <textarea name="use_case" rows="3" maxlength="1000" required></textarea>
+          </label>
+          <label
+            >Feedback (optional)
+            <textarea name="feedback" rows="3" maxlength="2000"></textarea>
+          </label>
+          <label
+            >Name (optional)
+            <input name="name" maxlength="80" autocomplete="name" />
+          </label>
+          <label
+            >Email (optional)
+            <input name="email" type="email" maxlength="254" autocomplete="email" />
+          </label>
+          <label class="check"
+            ><input type="checkbox" name="consent" />Terra may store my name and
+            email to contact me about the beta.</label
+          >
+          <label class="trap" aria-hidden="true"
+            >Leave this empty
+            <input name="website" tabindex="-1" autocomplete="off" />
+          </label>
+          <p class="hint">
+            Leave name and email blank to respond anonymously. Terra does not
+            save your IP address with this response.
+          </p>
+          <button class="primary" id="send">Send</button>
+        </form>
+      </article>
+    </main>
+  </body>
+</html>

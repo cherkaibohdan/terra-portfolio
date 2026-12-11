@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Requests · Terra</title><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="sales.css"><script src="sales.js" defer></script></head>
+<body><header><strong>Terra</strong><a href="/" target="_blank" rel="noopener">Map</a><a href="studio.html" id="campaign-link" hidden>Campaigns</a><span id="who"></span><button id="logout" hidden>Sign out</button></header>
+<main>
+<p id="demo-banner" class="test-banner" hidden>Class exercise · Fictional $19 offer · Local payment simulator. No charges.</p>
+<h1 id="page-title">Requests</h1><p id="intro" class="hint">Get help setting up your free Terra notebook.</p>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="signin" hidden><h2>Sign in</h2><form id="auth-form"><label id="name-label" hidden>Name<input id="auth-name" autocomplete="name" maxlength="80"></label><label>Email<input id="auth-email" type="email" required autocomplete="username"></label><label>Password<input id="auth-password" type="password" required minlength="12" autocomplete="current-password"></label><button class="primary" id="auth-submit">Sign in</button><button type="button" id="auth-toggle">Create an account</button></form></section>
+<section id="demo-roles" class="demo-roles" hidden><label>Exercise role<select id="role"><option value="demo-customer">Customer</option><option value="demo-operator">Operator</option><option value="demo-other">Second customer</option></select></label><button id="switch-role">Use this role</button></section>
+<section id="workspace" hidden>
+<div class="toolbar"><button id="new-request">New request</button><button id="refresh">Refresh</button><span id="record-count" class="hint"></span></div>
+<section id="intake-panel" hidden><h2>New request</h2><form id="intake"><label>What would you like help with?<textarea id="use-case" rows="3" required maxlength="1000" placeholder="For example, keep private notes and files for public visitor sites."></textarea></label><label id="offer-label" hidden>Exercise<select id="offer"><option value="class_test">Fictional paid setup · $19 test</option><option value="free_beta">Free beta setup</option></select></label><button class="primary">Send request</button><button type="button" id="close-intake">Cancel</button></form></section>
+<div class="request-layout"><section aria-label="Request list"><div id="request-list"></div><p id="empty" class="hint"></p></section><section id="request-detail" aria-label="Selected request"><p class="hint">Choose a request.</p></section></div>
+</section>
+</main></body></html>

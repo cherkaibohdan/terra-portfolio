@@ -1,0 +1,4 @@
+# Optional private comparison/report tooling, tested 2026-09-28.
+# Install requirements.txt first; do not expose private report outputs publicly.
+Pillow==12.3.0
+PyMuPDF==1.28.2

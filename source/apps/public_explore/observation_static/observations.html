@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Search areas · Terra</title>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/observations.css">
+  <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <script src="/tile_recovery.js" defer></script>
+  <script src="/observations.js" defer></script>
+</head>
+<body>
+  <header class="observations-nav">
+    <a class="brand-link" href="/#/">Terra</a>
+    <nav aria-label="Terra">
+      <a href="/#/">Map</a>
+      <a href="/#/discover">Discover</a>
+      <a href="/observations.html" aria-current="page">Search areas</a>
+    </nav>
+    <span id="account-state" class="hint"></span>
+  </header>
+  <main>
+    <div class="page-intro">
+      <h1>Search areas</h1>
+      <p class="hint">Find the documents behind a suggested area and record what you observe at a location.</p>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="search-workspace" class="search-workspace" hidden>
+      <aside aria-labelledby="area-list-heading">
+        <h2 id="area-list-heading">Areas</h2>
+        <label for="area-filter">Filter areas</label>
+        <input id="area-filter" type="search" placeholder="Name or kind">
+        <ul id="area-list" class="area-list"></ul>
+        <button id="more-areas" type="button" hidden>Load more areas</button>
+        <button id="start-area" type="button" hidden>Add a search area</button>
+      </aside>
+      <div class="area-workspace">
+        <section id="area-map-region" aria-label="Search area map" hidden>
+          <div class="map-heading">
+            <div>
+              <h2 id="area-title"></h2>
+              <p id="area-summary" class="hint"></p>
+            </div>
+            <div class="map-controls">
+              <label class="check"><input id="street-map" type="checkbox">Street map</label>
+              <button id="reset-map" type="button">Fit search area</button>
+            </div>
+          </div>
+          <div id="area-map" aria-label="Local map showing the uncertainty radius and observations"></div>
+          <p class="map-key hint">
+            <span class="key-radius"></span> Estimated search area
+            <span class="key-pin"></span> Reported location
+            <span class="key-private"></span> Private location
+          </p>
+          <p id="map-center" class="hint"></p>
+          <p id="map-provider-note" class="hint">Street maps request the viewed area from OpenStreetMap.</p>
+          <p id="map-layer-error" class="hint" role="status" hidden>Street map unavailable. <button id="retry-street-map" type="button">Retry</button></p>
+        </section>
+        <section id="new-area-region" aria-labelledby="new-area-heading" hidden>
+          <h2 id="new-area-heading">Add a search area</h2>
+          <form id="new-area-form">
+            <div class="form-row">
+              <label>Name <input id="new-area-name" required maxlength="140"></label>
+              <label>Kind <select id="new-area-kind"></select></label>
+            </div>
+            <details id="new-area-import" class="report-details">
+              <summary>Import evidence JSON</summary>
+              <label>Source, distance clue, or circle
+                <textarea id="new-area-import-json" rows="3" maxlength="65536" spellcheck="false" autocomplete="off" placeholder="Paste one JSON object"></textarea>
+              </label>
+              <button id="apply-area-import" type="button">Fill draft</button>
+              <p id="area-import-status" class="hint" role="status"></p>
+            </details>
+            <div class="form-row">
+              <label>Center latitude <input id="new-area-lat" type="number" required min="-85" max="85" step="any" inputmode="decimal"></label>
+              <label>Center longitude <input id="new-area-lon" type="number" required min="-180" max="180" step="any" inputmode="decimal"></label>
+              <label>Estimated radius (m) <input id="new-area-radius" type="number" required min="1" max="50000" step="any" inputmode="decimal"></label>
+            </div>
+            <div class="form-actions">
+              <button id="draw-area" type="button" aria-pressed="false">Draw radius on map</button>
+              <button id="preview-area" type="button">Preview coordinates</button>
+            </div>
+            <p id="new-area-location-status" class="hint" role="status">Enter the source’s approximate center and the distance a reader should search around it.</p>
+            <label>How did you estimate the radius?
+              <textarea id="new-area-method" maxlength="800" rows="2" required placeholder="Describe the map scale, blur, or ambiguity in the source."></textarea>
+            </label>
+            <label>What does the source say?
+              <textarea id="new-area-summary" maxlength="1800" rows="3"></textarea>
+            </label>
+            <details id="new-area-source" class="report-details">
+              <summary>Link a source</summary>
+              <input id="new-source-id" type="hidden" value="">
+              <div class="form-row">
+                <label>Source title <input id="new-source-title" maxlength="140"></label>
+                <label>Public source URL <input id="new-source-url" type="url" maxlength="1000"></label>
+              </div>
+              <div class="form-row">
+                <label>Source type <select id="new-source-kind"></select></label>
+                <label>Page, section or map reference <input id="new-source-locator" maxlength="240"></label>
+              </div>
+              <label>Private source excerpt
+                <textarea id="new-source-excerpt" maxlength="800" rows="2" placeholder="A short permitted extract or your source notes"></textarea>
+              </label>
+            </details>
+            <details id="area-circle-tools" class="report-details">
+              <summary>Estimate a circle from evidence</summary>
+              <label>Evidence <select id="circle-evidence-kind">
+                <option value="distance">Distance from a known place</option>
+                <option value="map">Marked place on an image map</option>
+              </select></label>
+              <div id="circle-distance-fields">
+                <p class="hint">Use a traceable starting place and the longest distance supported by the source.</p>
+                <div class="form-row">
+                  <label>Known place <input id="circle-anchor-role" maxlength="120" placeholder="Trailhead or visitor center"></label>
+                  <label>Latitude <input id="circle-anchor-lat" inputmode="decimal"></label>
+                  <label>Longitude <input id="circle-anchor-lon" inputmode="decimal"></label>
+                </div>
+                <div class="form-row">
+                  <label>Reported distance <input id="circle-reported-distance" maxlength="60" placeholder="0.5 or 1/2"></label>
+                  <label>Unit <select id="circle-distance-unit">
+                    <option value="m">Meters</option>
+                    <option value="km">Kilometers</option>
+                    <option value="ft">Feet</option>
+                    <option value="yd">Yards</option>
+                    <option value="mi">Miles</option>
+                  </select></label>
+                  <label>Extra uncertainty (m) <input id="circle-distance-margin" inputmode="decimal" placeholder="For rounding and map error"></label>
+                </div>
+              </div>
+              <div id="circle-image-fields" hidden>
+                <label>Map image <input id="circle-map-file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+                <p class="hint">Use a screenshot for a PDF. The image stays on this device.</p>
+                <div id="circle-image-workspace" hidden>
+                  <div class="form-actions">
+                    <button id="circle-pick-landmark" type="button" aria-pressed="true">Pick landmark</button>
+                    <button id="circle-pick-place" type="button" aria-pressed="false">Pick marked place</button>
+                  </div>
+                  <div class="circle-image-frame">
+                    <img id="circle-map-image" alt="Source map for choosing landmarks and the marked place">
+                    <div id="circle-image-markers" aria-hidden="true"></div>
+                  </div>
+                  <p id="circle-picker-status" class="hint" role="status"></p>
+                </div>
+                <p class="hint">Match four or more landmarks to known coordinates. Spread them around the mark you want to locate.</p>
+                <div class="form-row">
+                  <label>Landmark X (px) <input id="circle-control-x" inputmode="decimal"></label>
+                  <label>Landmark Y (px) <input id="circle-control-y" inputmode="decimal"></label>
+                  <label>Landmark latitude <input id="circle-control-lat" inputmode="decimal"></label>
+                  <label>Landmark longitude <input id="circle-control-lon" inputmode="decimal"></label>
+                  <button id="circle-add-landmark" type="button">Add landmark</button>
+                </div>
+                <ol id="circle-control-list" class="circle-control-list"></ol>
+                <div class="form-row">
+                  <label>Marked place X (px) <input id="circle-target-x" inputmode="decimal"></label>
+                  <label>Marked place Y (px) <input id="circle-target-y" inputmode="decimal"></label>
+                  <label>Mark uncertainty (px) <input id="circle-pin-uncertainty" inputmode="decimal" placeholder="e.g. 12"></label>
+                  <label>Landmark uncertainty (m) <input id="circle-control-accuracy" inputmode="decimal" placeholder="e.g. 20"></label>
+                </div>
+              </div>
+              <button id="circle-estimate" type="button">Preview estimated circle</button>
+              <p id="circle-estimate-status" class="hint" role="status"></p>
+            </details>
+            <label class="check"><input id="new-area-sensitive" type="checkbox"> Keep marked sensitive</label>
+            <p class="hint">New search areas start private. Sharing requires a public source and review.</p>
+            <div class="form-actions">
+              <button id="save-area" type="submit" class="primary">Save private area</button>
+              <button id="cancel-area" type="button">Cancel</button>
+            </div>
+            <p id="area-form-status" role="status"></p>
+          </form>
+        </section>
+        <section id="source-region" aria-labelledby="source-heading" hidden>
+          <h2 id="source-heading">Source evidence</h2>
+          <div id="source-list" class="records"></div>
+        </section>
+        <section id="observation-region" aria-labelledby="observation-heading" hidden>
+          <h2 id="observation-heading">Community observations</h2>
+          <div id="observation-list" class="records"></div>
+        </section>
+        <section id="contribution-region" aria-labelledby="contribution-heading" hidden>
+          <h2 id="contribution-heading">Add an observation</h2>
+          <p id="sign-in-prompt" hidden><a href="/#/discover">Sign in through Terra</a> to attach an observation to a location.</p>
+          <form id="contribution-form" hidden>
+            <div id="location-fields" class="form-row">
+              <label>Latitude <input id="latitude" name="lat" type="number" required min="-90" max="90" step="any" inputmode="decimal"></label>
+              <label>Longitude <input id="longitude" name="lon" type="number" required min="-180" max="180" step="any" inputmode="decimal"></label>
+              <button id="choose-location" type="button" aria-pressed="false">Set location on map</button>
+            </div>
+            <p id="location-status" class="hint" role="status">Enter coordinates or set a location on the map.</p>
+            <div class="form-row">
+              <label>Field status
+                <select id="field-status" name="status"></select>
+              </label>
+              <label>Reported layout
+                <select id="entrance-type" name="entrance_type"></select>
+              </label>
+              <label>Location accuracy (radius in m)
+                <input id="observation-radius" type="number" min="1" max="50000" step="any" inputmode="decimal">
+              </label>
+            </div>
+            <label>Observation or trip notes
+              <textarea id="observation-note" name="note" maxlength="3000" rows="4" placeholder="What did you observe here?"></textarea>
+            </label>
+            <details class="report-details">
+              <summary>Add reported rope information</summary>
+              <p class="hint">Record what the source or trip report says. Conditions and rigging can change.</p>
+              <div class="form-row">
+                <label>Rope lengths by section <input id="rope-lengths" placeholder="e.g. 20, 35" inputmode="decimal"></label>
+                <label>Unit
+                  <select id="rope-unit">
+                    <option value="m">Meters</option>
+                    <option value="ft">Feet</option>
+                  </select>
+                </label>
+              </div>
+            </details>
+            <div id="file-fields" hidden>
+              <label for="observation-files">Photos or source documents</label>
+              <input id="observation-files" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.txt,.gpx,.kml,.geojson,.json,.csv">
+              <p class="hint" id="file-hint"></p>
+            </div>
+            <label id="sharing-fields" class="check">
+              <input id="share-publicly" name="share" type="checkbox"> Submit for public sharing
+            </label>
+            <label id="sharing-files-fields" class="check" hidden>
+              <input id="include-files" type="checkbox"> Also submit these photos for review
+            </label>
+            <p id="sharing-status" class="hint"></p>
+            <div class="form-actions">
+              <button id="save-observation" class="primary" type="submit">Save private observation</button>
+            </div>
+            <p id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

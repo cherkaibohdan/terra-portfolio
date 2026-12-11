@@ -1,0 +1,122 @@
+[
+  {
+    "id": "mammoth-cave",
+    "name": "Mammoth Cave",
+    "region": "Kentucky",
+    "type": "Cave",
+    "access": "Tour",
+    "lat": 37.186976,
+    "lng": -86.101444,
+    "description": "Explore a limestone cave landscape through the national park’s managed tour programme.",
+    "rules": "Cave entry requires a tour ticket. Reserve ahead and check the route description before booking. Map pin: official visitor center reference, not a cave entrance.",
+    "source_url": "https://www.nps.gov/maca/planyourvisit/cave-tours.htm",
+    "permit_url": "",
+    "precision": "regional",
+    "sensitive": false,
+    "permission": "Official public visitor site; regional location only",
+    "geometry": {
+      "type": "FeatureCollection",
+      "features": []
+    }
+  },
+  {
+    "id": "carlsbad-caverns",
+    "name": "Carlsbad Caverns",
+    "region": "New Mexico",
+    "type": "Cave",
+    "access": "Tour",
+    "lat": 32.174212,
+    "lng": -104.445855,
+    "description": "A managed national park destination for discovering the underground landscape of the Chihuahuan Desert.",
+    "rules": "Check the official visitor information for entry reservations, tickets, hours, and available routes before travel. Map pin: official visitor-access reference, not a cave entrance.",
+    "source_url": "https://www.nps.gov/cave/planyourvisit/basicinfo.htm",
+    "permit_url": "",
+    "precision": "regional",
+    "sensitive": false,
+    "permission": "Official public visitor site; regional location only",
+    "geometry": {
+      "type": "FeatureCollection",
+      "features": []
+    }
+  },
+  {
+    "id": "jewel-cave",
+    "name": "Jewel Cave",
+    "region": "South Dakota",
+    "type": "Cave",
+    "access": "Tour",
+    "lat": 43.729615361111115,
+    "lng": -103.82962561111111,
+    "description": "Discover the cave through the monument’s ranger-led visitor experiences.",
+    "rules": "Review tour options, age limits, reservations, and seasonal availability with the monument. Map pin: official visitor-access reference, not a cave entrance.",
+    "source_url": "https://www.nps.gov/jeca/planyourvisit/index.htm",
+    "permit_url": "",
+    "precision": "regional",
+    "sensitive": false,
+    "permission": "Official public visitor site; regional location only",
+    "geometry": {
+      "type": "FeatureCollection",
+      "features": []
+    }
+  },
+  {
+    "id": "wind-cave",
+    "name": "Wind Cave",
+    "region": "South Dakota",
+    "type": "Cave",
+    "access": "Tour",
+    "lat": 43.55611111111111,
+    "lng": -103.47722222222222,
+    "description": "Experience a national park with a prairie landscape above and cave tours below.",
+    "rules": "Cave access is by ranger-guided tour only. Check reservations and current tour availability. Map pin: official visitor center reference, not a cave entrance.",
+    "source_url": "https://www.nps.gov/wica/planyourvisit/index.htm",
+    "permit_url": "",
+    "precision": "regional",
+    "sensitive": false,
+    "permission": "Official public visitor site; regional location only",
+    "geometry": {
+      "type": "FeatureCollection",
+      "features": []
+    }
+  },
+  {
+    "id": "staple-bend",
+    "name": "Staple Bend Tunnel",
+    "region": "Pennsylvania",
+    "type": "Tunnel",
+    "access": "Trail",
+    "lat": 40.4,
+    "lng": -78.8,
+    "description": "A restored railroad tunnel reached by a public trail in the Allegheny Portage Railroad National Historic Site.",
+    "rules": "Tunnel interior closed after rockfall; the public approach trail remains open with a bypass. The tunnel is about two miles from the Mineral Point trailhead. Check NPS for current conditions.",
+    "source_url": "https://www.nps.gov/alpo/learn/historyculture/staplebend.htm",
+    "permit_url": "",
+    "precision": "regional",
+    "sensitive": false,
+    "permission": "Official public visitor site; regional location only",
+    "geometry": {
+      "type": "FeatureCollection",
+      "features": []
+    }
+  },
+  {
+    "id": "natural-tunnel",
+    "name": "Natural Tunnel State Park",
+    "region": "Virginia",
+    "type": "Heritage site",
+    "access": "Viewpoint",
+    "lat": 36.696984,
+    "lng": -82.738577,
+    "description": "A state park with overlooks and trails around a natural tunnel used by a railway.",
+    "rules": "Use designated park visitor areas. This listing is for viewing the tunnel, not permission to enter the railway tunnel or tracks. Map pin: official visitor-access reference, not a tunnel entrance.",
+    "source_url": "https://www.dcr.virginia.gov/state-parks/natural-tunnel",
+    "permit_url": "",
+    "precision": "regional",
+    "sensitive": false,
+    "permission": "Official public visitor site; regional location only",
+    "geometry": {
+      "type": "FeatureCollection",
+      "features": []
+    }
+  }
+]
