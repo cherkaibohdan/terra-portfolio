@@ -90,7 +90,7 @@ h4{font-weight:700;font-size:.98rem;margin:0 0 .45rem}
 .wall{position:absolute;inset:0;overflow:hidden;background:#05090c}
 .track{display:grid;grid-template-columns:repeat(6,1fr);column-gap:2px;animation:roll 70s linear infinite;will-change:transform}
 .track .site{margin-bottom:2px}
-@keyframes roll{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+@keyframes roll{from{transform:translateY(-66.6667%)}to{transform:translateY(-33.3333%)}}
 .sweep{position:absolute;top:0;bottom:0;left:0;width:22vw;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.05) 70%,rgba(255,255,255,.22) 99%,#fff 100%);mix-blend-mode:screen;animation:sweep 7s linear infinite}
 @keyframes sweep{from{transform:translateX(-22vw)}to{transform:translateX(100vw)}}
 .site::before{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:glint 7s linear infinite;animation-delay:calc(var(--c) * 0.96s + 0.55s)}
@@ -145,7 +145,7 @@ figcaption{font-size:.8rem;color:var(--mute);padding:.6rem .9rem;border-top:1px 
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.15rem 1.25rem}
 .stat b{display:block;font-weight:800;font-stretch:112%;font-size:2.05rem;line-height:1.1;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:#fff}
 .stat span.t{display:block;font-size:.86rem;line-height:1.4;color:var(--mute);margin:.35rem 0 .55rem}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1.2rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1.2rem}.cols.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
 .stack>.viz{max-width:46rem}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.4rem 1.5rem}
 .card ul{margin:0;padding-left:1.1rem}.card li{margin:.4rem 0;max-width:none}
@@ -210,7 +210,7 @@ details>.src{padding:.6rem 1.2rem 0}
 @media (max-width:900px){.flow{grid-template-columns:1fr;gap:.9rem}.flow .step:not(:last-child)::after{display:none}}
 footer{padding:2.6rem 0 4rem;font-size:.84rem;color:var(--mute)}
 footer p{max-width:46rem}
-@media (max-width:900px){.verdict{grid-template-columns:1fr;gap:1.6rem}.tl{grid-template-columns:1fr 1fr;row-gap:1.4rem}.tl::before{display:none}
+@media (max-width:900px){.cols.pair{grid-template-columns:1fr}.verdict{grid-template-columns:1fr;gap:1.6rem}.tl{grid-template-columns:1fr 1fr;row-gap:1.4rem}.tl::before{display:none}
 section{padding:3.6rem 0}header.bar .btn{display:none}.hero{min-height:86vh;padding-bottom:3rem}.track{grid-template-columns:repeat(3,1fr)}.sweep{width:40vw}.readout{display:none}.hero .shade{background:linear-gradient(0deg,rgba(5,9,12,.97) 0%,rgba(5,9,12,.72) 55%,rgba(5,9,12,.25) 100%)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{header.bar{display:none}}
@@ -247,7 +247,7 @@ def hero_wall():
             out.append(f'<div class="site" style="--c:{c}"{data}><img src="assets/hero/s{k}-a.jpg" alt="" width="220" height="220"><img src="assets/hero/s{k}-b.jpg" alt="" width="220" height="220"></div>')
     one = "".join(out)
     two = re.sub(r' tabindex="0" role="button" aria-label="[^"]*"', ' tabindex="-1"', one)
-    return f'<div class="track">{one}{two}</div>'
+    return f'<div class="track">{one}{two}{two}</div>'
 
 
 HERO_JS = r"""
@@ -379,7 +379,7 @@ def page():
 <div class="actions"><a class="btn" href="{APP}">Open the live map</a><a class="btn quiet" href="#memo">Read the memo</a><a class="btn quiet" href="files/Terra-Financial-Model.xlsx">Get the model</a></div>
 <p class="lightnote">Behind this text: real LiDAR terrain from a private ranch survey. Each red cross is a spot our scanner flagged. Click a tile to see its cross-section. Coordinates are removed.</p>
 </div>
-<figure class="readout" id="readout" role="img" aria-label="Cross-sections of LiDAR points through the lit site. Ground returns form the surface line and a few returns sit well below it."><div class="px we" id="rx"></div><div class="px sn" id="rx2"></div>
+<figure class="readout" id="readout" role="img" aria-label="Cross-sections of LiDAR points through the lit site. Ground returns form the surface line and a few returns sit well below it."><div class="px we" id="rx" style="background-image:url(assets/hero/s01-x.jpg)"></div><div class="px sn" id="rx2" style="background-image:url(assets/hero/s01-x.jpg)"></div>
 <figcaption><span class="rn" id="rn">Site 1 of 14</span><b id="rd">21.6 ft</b>below the surrounding ground. <span id="rp">3 laser pulses reached it.</span></figcaption></figure>
 </div>
 <div class="intro"><div class="wrap">
@@ -410,7 +410,7 @@ def page():
 <h2>Financial model</h2>
 <p class="ask">The brief: an editable spreadsheet. Assumptions apart from actuals. What a customer costs to acquire, margin per sale, AI cost per transaction, and break-even.</p>
 <p><a class="btn" href="files/Terra-Financial-Model.xlsx">Download the spreadsheet (.xlsx)</a></p>
-<p>Every result is a live formula. Change the scenario in one cell and all sheets recalculate. Assumptions and actuals sit on separate sheets. The numbers here were checked by recalculating the workbook independently in Python. Generator: {blob("scripts/build_final_model.py")}.</p>
+<p>Every result is a live formula. Change the scenario in one cell and all sheets recalculate. Assumptions and actuals sit on separate sheets. The numbers here were checked by recalculating the workbook in Excel for all three scenarios. Generator: {blob("scripts/build_final_model.py")}.</p>
 <div class="stack" style="margin-top:1.6rem">
 <div class="viz"><h4>What breaking even would take</h4><p class="sub">Base case, cash costs only {ASM}</p>{chart_share()}</div>
 <div class="viz"><h4>Year-one cash result by scenario</h4><p class="sub">Revenue less card fees, hosting, AI subscriptions, server and marketing {ASM}</p>{chart_scenarios()}</div>
@@ -607,15 +607,17 @@ def page():
 <div class="stat"><b>76 of 79</b><span class="t">browser-code tests passing</span>{REC}</div>
 </div>
 <h3>The work we are proud of</h3>
-<div class="cols">
+<div class="cols pair">
 <div class="card pic"><a href="{APP}"><img src="assets/terra-map.png" width="1400" height="875" alt="The Terra live map, zoomed out over North America." loading="lazy"></a><div class="in"><h4>Terra public map</h4><p>Accounts, private pins and files, 262,221 records, 4,781 sourced search areas, karst and terrain layers.</p><p class="src">{blob("apps/public_explore", "apps/public_explore/")}, {blob("class-map", "class-map/")}, <a href="{APP}">live</a></p></div></div>
+<div class="card pic"><a href="{OLD}"><img src="assets/terra-site.png" width="1400" height="875" alt="The September 2026 project website for scan-to-survey software." loading="lazy"></a><div class="in"><h4>Where we started</h4><p>The September site: software that turns cave scans into survey maps, with a real scan beside a hand-drawn map.</p><p class="src"><a href="{OLD}">cave-mapping.cherkaibohdan.chatgpt.site</a></p></div></div>
+</div>
+<div class="cols" style="margin-top:1.2rem">
 <div class="card"><h4>Sinkhole lead model</h4><p>Ranks terrain dips from public elevation data, and learns from each caver's accept and reject decisions.</p><p class="src">{blob("src/cavemap/leads", "src/cavemap/leads/")}, {pr(1)}, {pr(2)}, {pr(4)}</p></div>
 <div class="card"><h4>Terra field app</h4><p>Trips with flood watch and call-out time, survey entry with loop closure, route out, offline use, export to Gaia.</p><p class="src">{blob("apps/lead_review", "apps/lead_review/")}</p></div>
 <div class="card"><h4>Scan-to-map pipeline</h4><p>Turns a cave LiDAR scan into a centerline, cross-sections and an editable survey drawing in Therion and Survex formats.</p><p class="src">{blob("src/cavemap", "src/cavemap/")}, {blob("docs/29-registered-maps-and-topology.md")}</p></div>
 <div class="card"><h4>Raw LiDAR return scanner</h4><p>Finds laser returns that came back from below the ground surface.</p><p class="src">{blob("scripts/terra_raw_returns.py")}, {blob("docs/terra_raw_detector.md")}</p></div>
 <div class="card"><h4>Source crawler and search circles</h4><p>Collects public documents, extracts distance clues, and drafts a search area with a stated radius for review.</p><p class="src">{blob("notes/ian/public-source-pilot", "notes/ian/public-source-pilot/")}, {pr(12)}, {pr(16)}</p></div>
 <div class="card"><h4>Two AI agents that check each other</h4><p>Claude Code and Codex hand off work through a written mailbox. Decisions wait for a person.</p><p class="src">{blob("comms", "comms/")}</p></div>
-<div class="card pic"><a href="{OLD}"><img src="assets/terra-site.png" width="1400" height="875" alt="The September 2026 project website for scan-to-survey software." loading="lazy"></a><div class="in"><h4>Where we started</h4><p>The September site: software that turns cave scans into survey maps, with a real scan beside a hand-drawn map.</p><p class="src"><a href="{OLD}">cave-mapping.cherkaibohdan.chatgpt.site</a></p></div></div>
 </div>
 <h3>Run it yourself</h3>
 <div class="scroll"><table><thead><tr><th>To do this</th><th>Run this from the repository folder</th></tr></thead><tbody>
